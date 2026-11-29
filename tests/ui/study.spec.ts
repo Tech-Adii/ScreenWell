@@ -146,6 +146,7 @@ test('study wizard, previewed schedule, camera-free pause/resume, saved recovery
       .getByRole('group', { name: 'Planned study duration' })
       .getByRole('button', { name: '1 hour', exact: true })
       .click();
+    await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('combobox', { name: 'Session exercise frequency' }).selectOption('30');
     await expect(page.locator('.session-review-facts')).toContainText('3 look-away rests');
     await expect(page.locator('.session-review-facts')).toContainText('2 exercise breaks');
@@ -198,6 +199,7 @@ test('study profiles survive restart and require new permission for saved camera
   let { app, page } = original;
   const profile = 'Weekend practice';
   try {
+    await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('button', { name: /Quick Review/ }).click();
     await expect(page.getByRole('spinbutton', { name: 'Custom study hours' })).toHaveValue('0.5');
     await expect(page.getByRole('combobox', { name: 'Session study block length' })).toHaveValue(
@@ -231,6 +233,7 @@ test('study profiles survive restart and require new permission for saved camera
       env: { ...process.env, SCREENWELL_DATA_DIR: dir },
     });
     page = await app.firstWindow();
+    await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('button', { name: profile, exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Check my screen distance' })).toBeChecked();
     await expect(
@@ -390,6 +393,7 @@ test('blink-only camera session initializes the local face worker with pose chec
       };
       Object.defineProperty(window, '__studyWorker', { get: () => seen });
     });
+    await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('checkbox', { name: 'Count my blinks' }).check();
     await page.locator('.session-camera-consent input').check();
     await page.getByRole('button', { name: 'Start session', exact: true }).click();
@@ -427,6 +431,7 @@ test('camera permission failure remains usable and unchecked calibrations are re
       [false, true],
       [true, true],
     ]) {
+      await page.getByText('Customize session', { exact: true }).click();
       if (blinks) await page.getByRole('checkbox', { name: 'Count my blinks' }).click();
       if (posture) await page.getByRole('checkbox', { name: 'Check my posture' }).click();
       await expect(page.getByRole('button', { name: 'Start session', exact: true })).toBeDisabled();

@@ -60,6 +60,7 @@ try {
     await window.screenwell.settings({ ...settings, theme: 'dark' });
   });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByText('Customize session', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'Count my blinks' }).check();
   await page.getByRole('checkbox', { name: 'Check my posture' }).check();
   await page.screenshot({

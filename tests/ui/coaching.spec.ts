@@ -111,8 +111,13 @@ test('six-choice reminder guides and single-owner offline speech work in foregro
       )
       .toContain('Wrist flexor stretch');
     await popup.getByRole('button', { name: 'Stop speaking', exact: true }).click();
-    await popup.getByRole('button', { name: 'Dismiss reminder' }).click();
-    expect((await page.evaluate(() => window.screenwell.snapshot())).engine.pending).toBeNull();
+    const dismiss = popup.getByRole('button', { name: 'Dismiss reminder' });
+    await dismiss.click({ trial: true });
+    // Dismissing hides the window. Observe completion from the main window.
+    await dismiss.click({ force: true, noWaitAfter: true });
+    await expect
+      .poll(async () => (await page.evaluate(() => window.screenwell.snapshot())).engine.pending)
+      .toBeNull();
   } finally {
     await app.close();
   }

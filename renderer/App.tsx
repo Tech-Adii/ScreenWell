@@ -25,6 +25,7 @@ import { Brand } from './components';
 import { useAppearance } from './useAppearance';
 import { AmbientScene } from './MotionGraphics';
 import Profile from './Profile';
+import { Welcome } from './Tutorial';
 import Hydration from './Hydration';
 import Camera from './Camera';
 import Exercises, { RoutinePlayer } from './Exercises';
@@ -73,7 +74,14 @@ const nav = [
 ] as const;
 export default function App() {
   const [data, setData] = useState<Snapshot | null>(null);
-  const [page, setPage] = useState<Page>('Study session');
+  const [route, setRoute] = useState<{ page: Page; guide: boolean }>({
+    page: 'Study session',
+    guide: false,
+  });
+  const { page } = route;
+  const setPage = (page: Page) =>
+    setRoute((current) => (current.page === page ? current : { page, guide: false }));
+  const openTutorial = () => setRoute({ page: 'Study session', guide: true });
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [now, setNow] = useState(Date.now());
@@ -255,7 +263,14 @@ export default function App() {
       </div>
     );
   if (!data.settings.onboarded)
-    return <Profile settings={data.settings} first save={save} remove={() => {}} />;
+    return (
+      <Welcome
+        finish={async (name, guide) => {
+          await save({ ...data.settings, name, onboarded: true });
+          setRoute({ page: 'Study session', guide });
+        }}
+      />
+    );
   const commands: QuickCommand[] = [
     ...nav.map((item) => ({
       id: item.name,
@@ -479,7 +494,13 @@ export default function App() {
             </div>
           )}
           {page === 'Study session' ? (
-            <StudySessionPage data={data} now={now} v={vision} />
+            <StudySessionPage
+              key={String(route.guide)}
+              data={data}
+              now={now}
+              v={vision}
+              startWithTutorial={route.guide}
+            />
           ) : page === 'Profile' ? (
             <Profile
               settings={data.settings}
@@ -487,7 +508,7 @@ export default function App() {
               remove={() => void window.screenwell.deleteData().then(setData)}
             />
           ) : page === 'Settings' ? (
-            <Settings settings={data.settings} save={save} />
+            <Settings settings={data.settings} save={save} openTutorial={openTutorial} />
           ) : page === 'Privacy' ? (
             <Privacy data={data} />
           ) : page === 'Desk setup' ? (

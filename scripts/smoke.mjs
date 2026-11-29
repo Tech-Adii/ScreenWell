@@ -15,14 +15,14 @@ const app = await electron.launch({
 try {
   const page = await app.firstWindow({ timeout: 30000 });
   page.setDefaultTimeout(15000);
-  await page.getByText('Let’s make this feel like you.').waitFor();
+  await page.getByText('Welcome to ScreenWell').waitFor();
   await page.context().setOffline(true);
   await page.reload();
   await page.getByPlaceholder('What should we call you?').fill('Packaged check');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Make room for a pause' }).click();
+  await page.getByRole('button', { name: 'Show me how' }).click();
   await page.getByRole('heading', { name: /Packaged check/ }).waitFor();
+  await page.screenshot({ path: 'test-results/packaged-study-tutorial.png', animations: 'disabled' });
+  await page.getByRole('button', { name: 'Skip tutorial' }).click();
   const snapshot = await page.evaluate(() => window.screenwell.snapshot());
   if (process.platform === 'linux') {
     expect(await page.evaluate(() => window.screenwell.platform)).toBe('linux');
@@ -41,6 +41,23 @@ try {
     const current = await page.evaluate(() => window.screenwell.snapshot());
     expect(current.notificationDelivery.message).toMatch(/Linux notifications are managed/);
   }
+  const sessionId = await page.evaluate(async () => (await window.screenwell.snapshot()).study.id);
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Open study tutorial' }).click();
+  const guide = page.getByRole('complementary', { name: /^Tutorial step/ });
+  for (const title of [
+    'Read your session timer',
+    'Use your session controls',
+    'Review your reminders and checks',
+  ]) {
+    await expect(guide.getByRole('heading', { name: title })).toBeVisible();
+    await guide.getByRole('button', { name: 'Next' }).click();
+  }
+  await expect(guide.getByRole('heading', { name: 'See what comes next' })).toBeVisible();
+  await guide.getByRole('button', { name: 'Finish tutorial' }).click();
+  const afterGuide = await page.evaluate(() => window.screenwell.snapshot());
+  expect(afterGuide.study).toMatchObject({ id: sessionId, status: 'running' });
+  expect(afterGuide.privacy.cameraOn).toBe(false);
   await page.getByRole('button', { name: 'End session', exact: true }).click();
   await page.getByRole('button', { name: 'Hydration', exact: true }).click();
   await page.getByRole('button', { name: 'I drank water', exact: true }).click();

@@ -1,5 +1,10 @@
 # ScreenWell changelog
 
+## 1.15.1 — First-session tutorial
+
+- The welcome screen offers an interactive walkthrough of the study controls. Move between tips, try a duration, or skip straight to setup. Open the guide again from Settings, including during a running session.
+- Choose a study duration and start with the camera off. Open Customize session for saved plans, reminder timings and optional camera checks.
+
 ## 1.14.1 — Linux shutdown fix
 
 - Closing ScreenWell on Linux saves the session once and closes the database after the windows finish closing. This fixes the “database is not open” dialog caused by overlapping quit events.

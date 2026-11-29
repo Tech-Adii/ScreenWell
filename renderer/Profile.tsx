@@ -1,28 +1,24 @@
 import { useState } from 'react';
-import { ArrowRight, CameraOff, ShieldCheck, Check } from 'lucide-react';
+import { CameraOff, ShieldCheck, Check } from 'lucide-react';
 import { Settings } from '../shared/types';
-import { greeting } from '../shared/defaults';
-import { Brand, Mascot, Toggle } from './components';
+
+import { Toggle } from './components';
 export default function Profile({
   settings,
-  first,
   save,
   remove,
 }: {
   settings: Settings;
-  first?: boolean;
   save: (s: Settings) => Promise<void>;
   remove: () => void;
 }) {
   const [s, set] = useState(settings);
-  const [step, setStep] = useState(0);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const update = <K extends keyof Settings>(k: K, v: Settings[K]) => set({ ...s, [k]: v });
   const submit = async () => {
     if (!s.name.trim()) {
       setError('Tell us what you’d like to be called.');
-      setStep(0);
       return;
     }
     setBusy(true);
@@ -55,7 +51,6 @@ export default function Profile({
         <label>
           Your name <span className="required">*</span>
           <input
-            autoFocus={first}
             maxLength={50}
             value={s.name}
             onChange={(e) => update('name', e.target.value)}
@@ -215,118 +210,37 @@ export default function Profile({
     </>
   );
   return (
-    <div className={first ? 'onboarding' : 'profile-view'}>
-      {first && <Brand />}
-      {first ? (
-        <div className="onboarding-layout">
-          <aside>
-            <p className="eyebrow">{greeting().toUpperCase()} · WELCOME TO A CALMER WORKDAY</p>
-            <h1>
-              Small pauses.
-              <br />A little more you.
-            </h1>
-            <p>
-              Rest your eyes. Reset your posture.
-              <br />
-              We’ll fit around your day.
-            </p>
-            <Mascot />
-            <span className="offline-pill">
-              <ShieldCheck size={14} />
-              100% offline. Always yours.
-            </span>
-          </aside>
-          <section className="onboarding-card">
-            <div className="stepper">
-              {['About you', 'Your rhythm', 'Your privacy'].map((t, i) => (
-                <span key={t} className={i <= step ? 'active' : ''}>
-                  <b>{i + 1}</b>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <h2>
-              {
-                [
-                  'Let’s make this feel like you.',
-                  'Find your own rhythm.',
-                  'A companion you can trust.',
-                ][step]
-              }
-            </h2>
-            <p className="muted">
-              {
-                [
-                  'Just your name is required. Everything else is up to you.',
-                  'Every reminder can be snoozed, skipped, or turned off.',
-                  'No accounts. No uploads. No tracking.',
-                ][step]
-              }
-            </p>
-            <div className="step-content">{[identity, reminders, privacy][step]}</div>
-            {error && (
-              <p role="alert" className="error">
-                {error}
-              </p>
-            )}
-            <div className="form-actions">
-              {step > 0 && (
-                <button className="secondary" onClick={() => setStep(step - 1)}>
-                  Back
-                </button>
-              )}
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => {
-                  if (step === 0 && !s.name.trim())
-                    setError('Tell us what you’d like to be called.');
-                  else if (step < 2) {
-                    setError('');
-                    setStep(step + 1);
-                  } else void submit();
-                }}
-              >
-                {step === 2 ? 'Make room for a pause' : 'Continue'}
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          </section>
-        </div>
-      ) : (
-        <>
-          <div className="page-title">
-            <p className="eyebrow">MAKE YOURSELF AT HOME</p>
-            <h1>Your profile</h1>
-            <p>Little preferences that make ScreenWell yours.</p>
-          </div>
-          <section className="card form-card">
-            <h2>About you</h2>
-            {identity}
-            <hr />
-            <h2>Your rhythm</h2>
-            {reminders}
-            <hr />
-            {privacy}
-            {error && (
-              <p role="alert" className="error">
-                {error}
-              </p>
-            )}
-            <button className="primary" onClick={() => void submit()} disabled={busy}>
-              Save profile
-              <Check size={17} />
-            </button>
-          </section>
-          <section className="card danger-zone">
-            <h2>Your data, your choice</h2>
-            <p>Delete your profile, history, feedback, and calibration from this computer.</p>
-            <button className="danger-button" onClick={remove}>
-              Delete all my data
-            </button>
-          </section>
-        </>
-      )}
+    <div className="profile-view">
+      <div className="page-title">
+        <p className="eyebrow">MAKE YOURSELF AT HOME</p>
+        <h1>Your profile</h1>
+        <p>Little preferences that make ScreenWell yours.</p>
+      </div>
+      <section className="card form-card">
+        <h2>About you</h2>
+        {identity}
+        <hr />
+        <h2>Your rhythm</h2>
+        {reminders}
+        <hr />
+        {privacy}
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+        <button className="primary" onClick={() => void submit()} disabled={busy}>
+          Save profile
+          <Check size={17} />
+        </button>
+      </section>
+      <section className="card danger-zone">
+        <h2>Your data, your choice</h2>
+        <p>Delete your profile, history, feedback, and calibration from this computer.</p>
+        <button className="danger-button" onClick={remove}>
+          Delete all my data
+        </button>
+      </section>
     </div>
   );
 }

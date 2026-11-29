@@ -7,7 +7,9 @@ import { useEffect } from 'react';
 export default function Settings({
   settings,
   save,
+  openTutorial,
 }: {
+  openTutorial: () => void;
   settings: SettingsType;
   save: (s: SettingsType) => Promise<void>;
 }) {
@@ -40,6 +42,11 @@ export default function Settings({
         <p className="eyebrow">YOUR DAY, YOUR WAY</p>
         <h1>Settings</h1>
         <p>Choose what feels comfortable.</p>
+      </div>
+      <div className="tutorial-replay">
+        <button className="secondary" onClick={openTutorial}>
+          Open study tutorial
+        </button>
       </div>
       <AppearanceStudio draft={s} onChange={set} apply={() => void persist(true)} busy={busy} />
       <div className="settings-grid space-top">

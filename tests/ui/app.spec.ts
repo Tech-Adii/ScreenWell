@@ -15,13 +15,26 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
   });
   try {
     const page = await app.firstWindow();
-    await expect(page.getByText('Let’s make this feel like you.')).toBeVisible();
+    await expect(page.getByText('Welcome to ScreenWell')).toBeVisible();
+    await page.context().setOffline(true);
+    await expect(page.locator('video')).toHaveCount(0);
     await page.getByPlaceholder('What should we call you?').fill('Alex');
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await expect(page.getByText('Find your own rhythm.')).toBeVisible();
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await expect(page.getByText('Camera is off by default')).toBeVisible();
-    await page.getByRole('button', { name: 'Make room for a pause' }).click();
+    await page.getByRole('button', { name: 'Show me how' }).click();
+    const tip = page.getByRole('complementary', { name: /^Tutorial step/ });
+    await expect(tip).toContainText('Choose your study time');
+    const hour = page.getByRole('button', { name: '1 hour', exact: true });
+    await hour.click();
+    await tip.getByRole('button', { name: 'Next' }).click();
+    await expect(tip).toContainText('See when to take a break');
+    await tip.getByRole('button', { name: 'Back' }).click();
+    await expect(hour).toHaveAttribute('aria-pressed', 'true');
+    await tip.getByRole('button', { name: 'Next' }).click();
+    await tip.getByRole('button', { name: 'Next' }).click();
+    await expect(tip).toContainText('Make the plan yours');
+    await tip.getByRole('button', { name: 'Next' }).click();
+    await tip.getByRole('button', { name: 'Finish tutorial' }).click();
+    await expect(tip).toHaveCount(0);
+    expect((await page.evaluate(() => window.screenwell.snapshot())).study).toBeNull();
     await expect(page.getByRole('heading', { name: /Alex/ })).toBeVisible();
     expect(
       await page.evaluate(() => window.screenwell.snapshot().then((s) => s.privacy.cameraOn)),
@@ -164,6 +177,11 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
     const files = await readdir(data, { recursive: true });
     expect(files.filter((f) => /\.(png|jpe?g|webm|mp4|avi)$/i.test(f))).toEqual([]);
     await reopened.getByRole('button', { name: 'Settings', exact: true }).click();
+    await reopened.getByRole('button', { name: 'Open study tutorial' }).click();
+    await expect(reopened.getByRole('heading', { name: 'Choose your study time' })).toBeVisible();
+    await reopened.getByRole('button', { name: 'Skip tutorial' }).click();
+    await expect(reopened.getByRole('complementary', { name: /^Tutorial step/ })).toHaveCount(0);
+    await reopened.getByRole('button', { name: 'Settings', exact: true }).click();
     await reopened.getByRole('checkbox', { name: 'High contrast', exact: true }).check();
     await reopened.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
     await reopened.getByRole('button', { name: 'Save preferences' }).click();
@@ -174,10 +192,15 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
       dialog.showMessageBox = async () => ({ response: 1, checkboxChecked: false });
     });
     await reopened.getByRole('button', { name: 'Delete all my data' }).click();
-    await expect(reopened.getByText('Let’s make this feel like you.')).toBeVisible();
+    await expect(reopened.getByText('Welcome to ScreenWell')).toBeVisible();
     expect(
       await reopened.evaluate(() => window.screenwell.snapshot().then((s) => s.events.length)),
     ).toBe(0);
+    await reopened.getByRole('button', { name: 'Skip tutorial' }).click();
+    await expect(
+      reopened.getByRole('button', { name: 'Start session', exact: true }),
+    ).toBeEnabled();
+    await expect(reopened.getByRole('complementary', { name: /^Tutorial step/ })).toHaveCount(0);
   } finally {
     await app.close();
   }

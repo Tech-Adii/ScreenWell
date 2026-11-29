@@ -36,16 +36,14 @@ try {
   browser = await chromium.connectOverCDP(endpoint);
   const context = browser.contexts()[0];
   const page = context.pages()[0] ?? (await context.waitForEvent('page'));
-  await page.getByText('Let’s make this feel like you.').waitFor();
+  await page.getByText('Welcome to ScreenWell').waitFor();
   const snap = await page.evaluate(() => window.screenwell.snapshot());
   if (!snap.privacy.dataPath.startsWith(data))
     throw new Error('Portable test profile isolation failed');
   await context.setOffline(true);
   await page.reload();
   await page.getByPlaceholder('What should we call you?').fill('Portable check');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Make room for a pause' }).click();
+  await page.getByRole('button', { name: 'Skip tutorial' }).click();
   await page.getByRole('heading', { name: /Portable check/ }).waitFor();
   if (!snap.privacy.modelReady || snap.privacy.cameraOn)
     throw new Error('Portable assets/default camera check failed');
