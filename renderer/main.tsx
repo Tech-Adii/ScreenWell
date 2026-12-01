@@ -5,6 +5,7 @@ import './styles.css';
 import './appearance.css';
 import './premium.css';
 import './session.css';
+import './workspace.css';
 import { NotificationApp } from './Reminders';
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: boolean }> {
   state = { error: false };

@@ -273,10 +273,6 @@
 .session-rhythm-preview > span:nth-of-type(2) {
   color: var(--secondary-ink);
 }
-.session-rhythm-preview > span:last-child {
-  margin-left: auto;
-  font-size: 0.51rem;
-}
 .session-preference-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
@@ -1172,9 +1168,6 @@
   }
   .study-hour-options button {
     padding: 15px 7px;
-  }
-  .session-rhythm-preview > span:last-child {
-    display: none;
   }
   .study-heading {
     align-items: flex-start;

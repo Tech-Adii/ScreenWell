@@ -61,17 +61,35 @@ type Page =
   | 'Privacy'
   | 'Settings'
   | 'Profile';
-const nav = [
-  { name: 'Study session', icon: BookOpen },
-  { name: 'Overview', icon: LayoutDashboard },
-  { name: 'Breaks & focus', icon: Coffee },
-  { name: 'Hydration', icon: Droplets },
-  { name: 'Eye Rest', icon: Eye },
-  { name: 'Camera', icon: ScanFace },
-  { name: 'Move & reset', icon: Activity },
-  { name: 'Your progress', icon: ChartNoAxesCombined },
-  { name: 'Desk setup', icon: Monitor },
+const navGroups = [
+  {
+    label: 'Workspace',
+    items: [
+      { name: 'Study session', icon: BookOpen },
+      { name: 'Overview', icon: LayoutDashboard },
+      { name: 'Your progress', icon: ChartNoAxesCombined },
+    ],
+  },
+  {
+    label: 'Breaks & habits',
+    items: [
+      { name: 'Breaks & focus', icon: Coffee },
+      { name: 'Eye Rest', icon: Eye },
+      { name: 'Move & reset', icon: Activity },
+      { name: 'Hydration', icon: Droplets },
+    ],
+  },
+  {
+    label: 'Desk & camera',
+    items: [
+      { name: 'Desk setup', icon: Monitor },
+      { name: 'Camera', icon: ScanFace },
+    ],
+  },
 ] as const;
+const nav = navGroups.flatMap<(typeof navGroups)[number]['items'][number]>((group) => [
+  ...group.items,
+]);
 export default function App() {
   const [data, setData] = useState<Snapshot | null>(null);
   const [route, setRoute] = useState<{ page: Page; guide: boolean }>({
@@ -355,29 +373,27 @@ export default function App() {
       </a>
       <aside className="sidebar">
         <Brand />
-        <p className="nav-label">YOUR WELLNESS SPACE</p>
+
         <nav aria-label="Main navigation">
-          {nav.map(({ name, icon: Icon }) => (
-            <button
-              key={name}
-              className={`nav-item ${page === name ? 'active' : ''}`}
-              onClick={() => setPage(name)}
-              aria-current={page === name ? 'page' : undefined}
-            >
-              <Icon size={20} />
-              {messages.navigation[name]}
-              {page === name && <span className="nav-dot" />}
-            </button>
+          {navGroups.map((group) => (
+            <div key={group.label} className="nav-group" role="group" aria-label={group.label}>
+              <p className="nav-label">{group.label}</p>
+              {group.items.map(({ name, icon: Icon }) => (
+                <button
+                  key={name}
+                  className={`nav-item ${page === name ? 'active' : ''}`}
+                  onClick={() => setPage(name)}
+                  aria-current={page === name ? 'page' : undefined}
+                >
+                  <Icon size={20} />
+                  {messages.navigation[name]}
+                  {page === name && <span className="nav-dot" />}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="privacy-note">
-            <ShieldCheck size={20} />
-            <div>
-              <strong>Just you. Just this device.</strong>
-              <small>Your data stays right here.</small>
-            </div>
-          </div>
           <button
             className={`nav-item ${page === 'Privacy' ? 'active' : ''}`}
             onClick={() => setPage('Privacy')}
@@ -396,7 +412,7 @@ export default function App() {
             <span className="avatar">{data.settings.name[0]?.toUpperCase()}</span>
             <span>
               <strong>{data.settings.name}</strong>
-              <small>A little better, every day</small>
+              <small>Edit profile</small>
             </span>
             <ChevronRight size={17} />
           </button>
@@ -416,7 +432,7 @@ export default function App() {
               onClick={() => setCommandOpen(true)}
             >
               <Search size={15} />
-              <span>Find your way</span>
+              <span>Search ScreenWell</span>
               <kbd>{window.screenwell.platform === 'darwin' ? '⌘ K' : 'Ctrl K'}</kbd>
             </button>
             {(vision.on || vision.loading) && (

@@ -703,91 +703,112 @@ export default function StudySessionPage({
       !Number.isInteger(config.studyMinutes),
     needsCamera = studyHasCamera(config);
   return (
-    <div className="study-page">
+    <div className="study-page session-planner">
       <div className="study-heading">
         <div>
-          <p className="eyebrow">A GOOD SESSION STARTS WITH A LITTLE PLAN</p>
           <h1>Let’s plan your study, {data.settings.name}.</h1>
-          <p>Choose your time. We’ll make room for the pauses.</p>
+          <p>Choose a duration. ScreenWell schedules the breaks.</p>
         </div>
-        <span className="session-mode-tag">
-          <ShieldCheck size={14} />
-          Your session stays on this device
-        </span>
       </div>
-      <section className="card session-time-card">
-        <div className="session-section-title">
-          <div>
-            <h2>How long are you planning to study?</h2>
-            <p>Study time excludes rests and exercise breaks.</p>
+      <div className="planner-spread">
+        <section className="card session-time-card">
+          <div className="session-section-title">
+            <div>
+              <h2>How long are you planning to study?</h2>
+              <p>Study time excludes rests and exercise breaks.</p>
+            </div>
           </div>
-        </div>
-        {tip(0)}
-        <div className="study-hour-options" role="group" aria-label="Planned study duration">
-          {[60, 120, 180].map((minutes) => (
-            <button
-              key={minutes}
-              aria-pressed={!custom && config.studyMinutes === minutes}
-              onClick={() => {
-                setCustom(false);
-                update('studyMinutes', minutes);
-              }}
-            >
-              <strong>{minutes / 60}</strong>
-              <span>{minutes === 60 ? 'hour' : 'hours'}</span>
+          {tip(0)}
+          <div className="study-hour-options" role="group" aria-label="Planned study duration">
+            {[60, 120, 180].map((minutes) => (
+              <button
+                key={minutes}
+                aria-pressed={!custom && config.studyMinutes === minutes}
+                onClick={() => {
+                  setCustom(false);
+                  update('studyMinutes', minutes);
+                }}
+              >
+                <strong>{minutes / 60}</strong>
+                <span>{minutes === 60 ? 'hour' : 'hours'}</span>
+              </button>
+            ))}
+            <button aria-pressed={custom} onClick={() => setCustom(true)}>
+              <Clock3 size={23} />
+              <span>Your timing</span>
             </button>
-          ))}
-          <button aria-pressed={custom} onClick={() => setCustom(true)}>
-            <Clock3 size={23} />
-            <span>Your timing</span>
+          </div>
+          {custom && (
+            <label className="session-custom-hours">
+              Study hours
+              <input
+                aria-label="Custom study hours"
+                type="number"
+                min={0.5}
+                max={8}
+                step={0.5}
+                value={config.studyMinutes / 60}
+                onChange={(e) => update('studyMinutes', Math.round(Number(e.target.value) * 60))}
+              />
+            </label>
+          )}
+          {tip(1)}
+          <div className="session-rhythm-preview">
+            <span>
+              <Play size={15} />
+              {config.blockMinutes} min study
+            </span>
+            <ArrowRight size={14} />
+            <span>
+              <Eye size={15} />
+              {config.restSeconds} sec look away
+            </span>
+          </div>
+          {tip(3)}
+          <button
+            className="primary session-start"
+            disabled={busy || invalid || (needsCamera && !config.cameraConsent)}
+            onClick={() => void start()}
+          >
+            <Play size={17} />
+            {busy ? 'Preparing…' : 'Start session'}
+            <ArrowRight size={17} />
           </button>
-        </div>
-        {custom && (
-          <label className="session-custom-hours">
-            Study hours
-            <input
-              aria-label="Custom study hours"
-              type="number"
-              min={0.5}
-              max={8}
-              step={0.5}
-              value={config.studyMinutes / 60}
-              onChange={(e) => update('studyMinutes', Math.round(Number(e.target.value) * 60))}
-            />
-          </label>
-        )}
-        {tip(1)}
-        <div className="session-rhythm-preview">
-          <span>
-            <Play size={15} />
-            {config.blockMinutes} min study
-          </span>
-          <ArrowRight size={14} />
-          <span>
-            <Eye size={15} />
-            {config.restSeconds} sec look away
-          </span>
-          <span>Repeat gently.</span>
-        </div>
-        {tip(3)}
-        <button
-          className="primary session-start"
-          disabled={busy || invalid || (needsCamera && !config.cameraConsent)}
-          onClick={() => void start()}
-        >
-          <Play size={17} />
-          {busy ? 'Preparing…' : 'Start session'}
-          <ArrowRight size={17} />
-        </button>
-        <p className="session-error" role="status">
-          {error || (invalid ? 'Choose between 20 minutes and 8 hours of study.' : '')}
-        </p>
-        <p className="small-print muted">
-          {needsCamera
-            ? 'Camera checks selected. Review your choices and permission under Customize session.'
-            : 'Camera off. Customize your session to add blink, posture or distance checks.'}
-        </p>
-      </section>
+          <p className="session-error" role="status">
+            {error || (invalid ? 'Choose between 20 minutes and 8 hours of study.' : '')}
+          </p>
+          <p className="small-print muted">
+            {needsCamera
+              ? 'Camera checks selected. Review your choices and permission under Customize session.'
+              : 'Camera off. Customize your session to add blink, posture or distance checks.'}
+          </p>
+        </section>
+        <section className="plan-preview" aria-label="Study plan preview">
+          <img src="./study-desk.webp" alt="" />
+          <div className="plan-preview-copy">
+            <h2>Your plan</h2>
+            {invalid ? (
+              <p>Choose a valid duration to preview your breaks.</p>
+            ) : (
+              <>
+                <p>
+                  <strong>{config.studyMinutes}</strong> minutes of study
+                </p>
+                <div className="plan-counts">
+                  <span>
+                    <Eye size={17} />
+                    {rests} eye {rests === 1 ? 'rest' : 'rests'}
+                  </span>
+                  <span>
+                    <Activity size={17} />
+                    {exerciseCount} movement {exerciseCount === 1 ? 'break' : 'breaks'}
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      </div>
       {tip(2)}
       <details className="session-customize">
         <summary>Customize session</summary>

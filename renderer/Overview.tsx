@@ -204,24 +204,17 @@ export default function Overview({
         </div>
         <button className="secondary customize-button" onClick={() => navigate('Settings')}>
           <Palette size={16} />
-          Make it yours
+          Appearance
           <ArrowUpRight size={15} />
         </button>
       </div>
       <section className="dashboard-launch card" aria-label="Session quick start">
         <div>
-          <span className="section-kicker">
-            <ShieldCheck size={14} /> YOUR STUDY COMPANION
-          </span>
-          <h2>
-            {hasStudy(data.study)
-              ? 'Your session, one click away.'
-              : 'Start here. We’ll plan the breaks.'}
-          </h2>
+          <h2>{hasStudy(data.study) ? 'Your study session' : 'Study with scheduled breaks'}</h2>
           <p>
             {hasStudy(data.study)
               ? `${data.study.status === 'running' ? 'Session running' : data.study.status === 'paused' ? 'Session paused' : 'Finish your camera setup'} · ${Math.floor(data.study.completedStudySeconds / 60)} of ${data.study.config.studyMinutes} study minutes completed.`
-              : 'Choose your study time, optional camera checks and movement schedule. Minimize the app and keep going.'}
+              : 'Pick a duration for eye rests, water reminders and movement breaks.'}
           </p>
         </div>
         <div className="dashboard-launch-actions">

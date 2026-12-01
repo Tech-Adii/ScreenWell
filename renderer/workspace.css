@@ -1,0 +1,252 @@
+/* The navigation and planner share the user's two palette colours. */
+.sidebar {
+  padding-top: 20px;
+  background: linear-gradient(
+    150deg,
+    var(--accent-soft),
+    var(--surface) 45%,
+    var(--secondary-soft)
+  );
+}
+.sidebar .brand {
+  margin-bottom: 18px;
+}
+.nav-group + .nav-group {
+  margin-top: 14px;
+}
+.nav-group .nav-label {
+  margin: 0 0 5px 12px;
+  color: var(--muted);
+  letter-spacing: 0.075em;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+}
+.sidebar .nav-item {
+  padding-block: 8px;
+  margin-bottom: 2px;
+}
+.nav-group .nav-item > svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 9px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.nav-group:nth-child(2) .nav-item > svg {
+  color: var(--secondary-ink);
+  background: var(--secondary-soft);
+}
+.nav-group:nth-child(3) .nav-item > svg {
+  color: var(--warning-ink);
+  background: var(--warning-bg);
+}
+.sidebar .nav-group .nav-item.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.sidebar .nav-item.active > svg {
+  color: var(--on-accent);
+  background: transparent;
+}
+.sidebar .nav-item.active::before,
+.sidebar .nav-dot {
+  display: none;
+}
+.sidebar-bottom {
+  padding-top: 12px;
+}
+.sidebar .profile-button {
+  padding-top: 10px;
+  margin-top: 6px;
+}
+.workspace > main {
+  padding: clamp(18px, 2.5vw, 38px);
+}
+.session-planner .study-heading p:last-child,
+.page-title > p:last-child {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.planner-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+  gap: clamp(16px, 2vw, 30px);
+  align-items: start;
+}
+.planner-spread .session-time-card,
+.plan-preview {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
+}
+.planner-spread .session-time-card {
+  padding: clamp(18px, 2.2vw, 36px);
+}
+.session-time-card .session-section-title h2 {
+  font-size: clamp(1.22rem, 1.8vw, 1.65rem);
+  line-height: 1.2;
+}
+.session-time-card .session-section-title p,
+.session-time-card .small-print {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.study-hour-options button {
+  position: relative;
+  padding-block: 16px;
+}
+.study-hour-options button span {
+  font-size: 0.82rem;
+}
+.study-hour-options button[aria-pressed='true'] {
+  background: var(--accent);
+  box-shadow: none;
+  border-color: var(--accent-ink);
+}
+.study-hour-options button[aria-pressed='true'] :is(strong, span, svg) {
+  color: var(--on-accent);
+}
+.study-hour-options button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 5px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+}
+.session-time-card .session-rhythm-preview {
+  background: var(--secondary-soft);
+  padding: 12px;
+  font-size: 0.84rem;
+}
+.session-time-card .session-start {
+  width: 100%;
+  padding-block: 13px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+.session-time-card .session-error:empty {
+  display: none;
+}
+.plan-preview {
+  overflow: hidden;
+  background: var(--secondary-soft);
+}
+.plan-preview > img {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 17vw, 248px);
+  object-fit: cover;
+}
+.plan-preview-copy {
+  padding: 18px 22px;
+}
+.plan-preview-copy h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.plan-preview-copy p {
+  margin: 5px 0 13px;
+  font-size: 0.86rem;
+}
+.plan-preview-copy strong {
+  font-size: 1.8rem;
+  letter-spacing: -0.05em;
+}
+.plan-counts {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+}
+.plan-counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+}
+.plan-counts svg {
+  color: var(--secondary-ink);
+}
+.session-customize {
+  margin-top: 16px;
+}
+.session-customize > summary {
+  font-size: .92rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  background: var(--surface);
+}
+.session-customize[open] > summary {
+  margin-bottom: 14px;
+}
+.overview-stats .stat-card {
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(145deg, var(--accent-soft), var(--surface) 74%);
+}
+.overview-stats .stat-card:nth-child(even) {
+  border-top-color: var(--secondary);
+  background: linear-gradient(145deg, var(--secondary-soft), var(--surface) 74%);
+}
+.workspace .page-title {
+  border-inline-start: 4px solid var(--accent);
+  padding-inline-start: 16px;
+}
+.tour-welcome .tour-layout {
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  padding: 0;
+  overflow: hidden;
+}
+.tour-layout > section {
+  padding: clamp(24px, 3.4vw, 52px);
+}
+.tour-welcome .tour-layout::after {
+  content: '';
+  background: url('/study-desk.webp') center / cover;
+}
+@media (max-width: 1100px) {
+  .planner-spread {
+    grid-template-columns: minmax(0, 1.65fr) minmax(200px, 1fr);
+  }
+  .study-hour-options {
+    gap: 6px;
+  }
+}
+@media (max-width: 900px) {
+  .planner-spread,
+  .tour-welcome .tour-layout {
+    grid-template-columns: 1fr;
+  }
+  .plan-preview {
+    display: grid;
+    grid-template-columns: minmax(90px, 30%) 1fr;
+  }
+  .plan-preview > img {
+    height: 100%;
+    min-height: 110px;
+  }
+}
+@media (max-height: 800px) {
+  .sidebar .brand {
+    margin-bottom: 12px;
+  }
+  .sidebar .nav-item {
+    padding-block: 5px;
+  }
+  .nav-group + .nav-group {
+    margin-top: 9px;
+  }
+}
+[data-contrast='true'] :is(.plan-preview, .overview-stats .stat-card, .sidebar) {
+  background: var(--surface);
+}

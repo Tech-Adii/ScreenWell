@@ -1,5 +1,10 @@
 # ScreenWell changelog
 
+## 1.16.0 — Study workspace refresh
+
+- Grouped navigation by task and refreshed the light and dark layouts using the selected palette.
+- Added a live break preview beside the study duration controls and simplified the dashboard session entry.
+
 ## 1.15.1 — First-session tutorial
 
 - The welcome screen offers an interactive walkthrough of the study controls. Move between tips, try a duration, or skip straight to setup. Open the guide again from Settings, including during a running session.
