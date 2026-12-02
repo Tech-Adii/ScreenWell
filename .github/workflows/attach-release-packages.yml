@@ -12,6 +12,11 @@ on:
         required: true
         type: string
 
+      mac_arm_run:
+        description: Successful macOS 15 fallback run ID
+        required: true
+        type: string
+
 permissions:
   actions: read
   contents: write
@@ -21,29 +26,37 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: '341fd9b4d5e399f7a1fd0367395bcfe0abf35164'
       - name: Verify and attach platform installers to the release draft
         env:
           GH_TOKEN: ${{ github.token }}
           LINUX_RUN: ${{ inputs.linux_run }}
           MAC_RUN: ${{ inputs.mac_run }}
+          MAC_ARM_RUN: ${{ inputs.mac_arm_run }}
         run: |
           version="$(jq -er .version package.json)"
           tag="v$version"
-          for run in "$LINUX_RUN" "$MAC_RUN"; do
+          for run in "$LINUX_RUN" "$MAC_RUN" "$MAC_ARM_RUN"; do
             [[ "$run" =~ ^[0-9]+$ ]]
           done
+          release_source=$(git rev-parse HEAD)
           verify_run() {
             gh run view "$1" --json headSha,conclusion,workflowName |
-              jq -e --arg sha "$GITHUB_SHA" --arg name "$2" '.headSha == $sha and .conclusion == "success" and .workflowName == $name'
+              jq -e --arg sha "$3" --arg name "$2" '.headSha == $sha and .conclusion == "success" and .workflowName == $name'
           }
-          verify_run "$LINUX_RUN" 'Build and test Linux packages'
-          verify_run "$MAC_RUN" 'Build Mac previews'
+          verify_run "$LINUX_RUN" 'Build and test Linux packages' "$release_source"
+          gh run view "$MAC_RUN" --json headSha,workflowName,jobs |
+            jq -e --arg sha "$release_source" '.headSha == $sha and .workflowName == "Build Mac previews" and any(.jobs[]; .name == "mac (macos-26-intel, x64)" and .conclusion == "success")'
+          # This workflow revision pins the application checkout to release_source.
+          verify_run "$MAC_ARM_RUN" 'Build Mac previews' bec9726ea1170f27944dd413348c16f89b598761
           gh release view "$tag" --json targetCommitish,isDraft |
-            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha and .isDraft'
+            jq -e --arg sha "$release_source" '.targetCommitish == $sha and .isDraft'
 
           assets="$RUNNER_TEMP/screenwell-assets"
           gh run download "$LINUX_RUN" --name ScreenWell-linux-x64 --dir "$assets"
-          gh run download "$MAC_RUN" --pattern 'ScreenWell-mac-*-preview' --dir "$RUNNER_TEMP/mac"
+          gh run download "$MAC_RUN" --name 'ScreenWell-mac-x64-preview' --dir "$RUNNER_TEMP/mac/ScreenWell-mac-x64-preview"
+          gh run download "$MAC_ARM_RUN" --name 'ScreenWell-mac-arm64-preview' --dir "$RUNNER_TEMP/mac/ScreenWell-mac-arm64-preview"
           (
             cd "$assets"
             sha256sum --check LINUX-SHA256SUMS.txt
