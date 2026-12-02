@@ -20,6 +20,8 @@ jobs:
             arch: x64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
+    env:
+      SCREENWELL_MAC_ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,8 +37,6 @@ jobs:
         run: npx electron-builder --mac dmg zip --${{ matrix.arch }} --config.mac.identity=- --config.mac.hardenedRuntime=false --publish never
       - run: node scripts/verify-mac.mjs ${{ matrix.arch }}
       - name: Launch the app from the disk image
-        env:
-          SCREENWELL_MAC_ARCH: ${{ matrix.arch }}
         run: |
           version="$(node -p "require('./package.json').version")"
           image="release/ScreenWell-${version}-mac-${SCREENWELL_MAC_ARCH}.dmg"
