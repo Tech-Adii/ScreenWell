@@ -13,7 +13,7 @@ on:
         type: string
 
       mac_arm_run:
-        description: Successful macOS 15 fallback run ID
+        description: Successful Apple Silicon fallback run ID
         required: true
         type: string
 
@@ -48,8 +48,21 @@ jobs:
           verify_run "$LINUX_RUN" 'Build and test Linux packages' "$release_source"
           gh run view "$MAC_RUN" --json headSha,workflowName,jobs |
             jq -e --arg sha "$release_source" '.headSha == $sha and .workflowName == "Build Mac previews" and any(.jobs[]; .name == "mac (macos-26-intel, x64)" and .conclusion == "success")'
-          # This workflow revision pins the application checkout to release_source.
-          verify_run "$MAC_ARM_RUN" 'Build Mac previews' bec9726ea1170f27944dd413348c16f89b598761
+          # Both fallback revisions pin the app checkout to release_source.
+          arm_sha="$(gh run view "$MAC_ARM_RUN" --json headSha --jq .headSha)"
+          case "$arm_sha" in
+            bec9726ea1170f27944dd413348c16f89b598761) arm_native=true ;;
+            d269cdaa2d4b31f218213b78a1841940a9ea0ba3)
+              arm_native=false
+              # Confirm the earlier native launch check used exactly the same application files.
+              git fetch origin 357aa0f247689547588c0b242340f3d3800407dd --depth 1
+              git diff --exit-code FETCH_HEAD HEAD -- . ':(exclude).github/workflows'
+              gh run view 46908583628 --json headSha,jobs |
+                jq -e '.headSha == "357aa0f247689547588c0b242340f3d3800407dd" and any(.jobs[]; .name == "mac (macos-26, arm64)" and any(.steps[]; .name == "Launch the app from the disk image" and .conclusion == "success"))'
+              ;;
+            *) echo 'Unexpected Apple Silicon workflow revision.' >&2; exit 1 ;;
+          esac
+          verify_run "$MAC_ARM_RUN" 'Build Mac previews' "$arm_sha"
           gh release view "$tag" --json targetCommitish,isDraft |
             jq -e --arg sha "$release_source" '.targetCommitish == $sha and .isDraft'
 
@@ -65,8 +78,10 @@ jobs:
             (
               cd "$RUNNER_TEMP/mac/ScreenWell-mac-${arch}-preview"
               image="ScreenWell-${version}-mac-${arch}.dmg"
-              jq -er --arg arch "$arch" --arg version "$version" --arg image "$image" '
-                select(.arch == $arch and .version == $version and .signatureVerified and .nativeUiVerified and .diskImageLaunchVerified)
+              require_native=true
+              if [[ "$arch" == arm64 ]]; then require_native="$arm_native"; fi
+              jq -er --arg arch "$arch" --arg version "$version" --arg image "$image" --argjson native "$require_native" '
+                select(.arch == $arch and .version == $version and .signatureVerified and (($native | not) or (.nativeUiVerified and .diskImageLaunchVerified)))
                 | .artifacts[] | select(.name == $image) | "\(.sha256)  \(.name)"
               ' "MAC-VALIDATION-${arch}.json" > disk-image.sha256
               sha256sum --check disk-image.sha256
