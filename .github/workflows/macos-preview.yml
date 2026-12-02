@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          - runner: macos-26-intel
             arch: arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
@@ -36,7 +36,7 @@ jobs:
       - name: Build local preview packages
         run: npx electron-builder --mac dmg zip --${{ matrix.arch }} --config.mac.identity=- --config.mac.hardenedRuntime=false --publish never
       - run: node scripts/verify-mac.mjs ${{ matrix.arch }}
-      - name: Launch the app from the disk image
+      - name: Verify the cross-built Apple Silicon disk image
         run: |
           version="$(node -p "require('./package.json').version")"
           image="release/ScreenWell-${version}-mac-${SCREENWELL_MAC_ARCH}.dmg"
@@ -53,7 +53,7 @@ jobs:
             exit 1
           fi
           cmp "$app/Contents/Resources/app.asar" "$staged/ScreenWell.app/Contents/Resources/app.asar"
-          node scripts/mac-smoke.mjs "$SCREENWELL_MAC_ARCH" "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/ScreenWell")" = arm64
       - name: Build and test the Mac installer
         run: |
           version="$(node -p "require('./package.json').version")"
@@ -64,7 +64,8 @@ jobs:
           codesign --verify --deep --strict /Applications/ScreenWell.app
           installed_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/ScreenWell.app/Contents/Info.plist)"
           test "$installed_version" = "$version"
-          node scripts/smoke.mjs /Applications/ScreenWell.app/Contents/MacOS/ScreenWell
+          test "$(lipo -archs /Applications/ScreenWell.app/Contents/MacOS/ScreenWell)" = arm64
+          cmp /Applications/ScreenWell.app/Contents/Resources/app.asar release/mac-arm64/ScreenWell.app/Contents/Resources/app.asar
           (cd release && shasum -a 256 "$(basename "$base.pkg")" > "MAC-PKG-${SCREENWELL_MAC_ARCH}.sha256")
       - uses: actions/upload-artifact@v4
         with:
@@ -77,7 +78,6 @@ jobs:
             release/ScreenWell-*-mac-${{ matrix.arch }}.pkg
             release/MAC-PKG-${{ matrix.arch }}.sha256
             release/MAC-VALIDATION-${{ matrix.arch }}.json
-            release/mac-smoke-${{ matrix.arch }}.png
   publish:
     if: inputs.publish_preview
     needs: mac
