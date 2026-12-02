@@ -19,6 +19,7 @@ export const studyPlanConfigSchema = z
     blinks: z.boolean(),
     posture: z.boolean(),
     distance: z.boolean().default(false),
+    stepAway: z.boolean().default(false),
     postureHoldSeconds: z.union([z.literal(20), z.literal(25), z.literal(30)]),
   })
   .strict();
@@ -183,6 +184,7 @@ export function actStudy(input: StudySession, action: StudyAction, now: number):
         blinks: false,
         posture: false,
         distance: false,
+        stepAway: false,
         cameraConsent: false,
       };
       session.cameraAuthorized = false;

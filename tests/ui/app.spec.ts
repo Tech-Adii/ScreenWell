@@ -19,6 +19,9 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
     await page.context().setOffline(true);
     await expect(page.locator('video')).toHaveCount(0);
     await page.getByPlaceholder('What should we call you?').fill('Alex');
+    const photoInput = page.locator('input[type=file]');
+    await photoInput.setInputFiles('assets/public/study-desk.webp');
+    await expect(page.getByRole('button', { name: 'Change photo' })).toBeVisible();
     await page.getByRole('button', { name: 'Show me how' }).click();
     const tip = page.getByRole('complementary', { name: /^Tutorial step/ });
     await expect(tip).toContainText('Choose your study time');
@@ -51,26 +54,24 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
     });
     const reopened = await app.firstWindow();
     await expect(reopened.getByRole('heading', { name: /Alex/ })).toBeVisible();
+    const avatar = reopened.locator('.topbar button.avatar img');
+    await expect(avatar).toBeVisible();
+    expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(192);
     expect(
       await reopened.evaluate(() => window.screenwell.snapshot().then((s) => s.settings.name)),
     ).toBe('Alex');
-    await reopened.getByRole('button', { name: 'Breaks & focus', exact: true }).click();
-    await expect(reopened.getByRole('heading', { name: 'Breaks & focus' })).toBeVisible();
-    await reopened.getByRole('button', { name: '30 min', exact: true }).click();
-    await expect(reopened.getByText('30 minutes remaining')).toBeVisible();
-    expect(
-      await reopened.evaluate(() =>
-        window.screenwell.snapshot().then((s) => s.engine.focusUntil !== null),
-      ),
-    ).toBe(true);
-    await reopened.getByRole('button', { name: 'I’m ready for reminders' }).click();
-    await reopened.getByRole('button', { name: 'Take a break', exact: true }).click();
-    await expect(reopened.getByRole('dialog', { name: 'Guided break' })).toBeVisible();
-    await reopened.getByRole('button', { name: 'Close guided break' }).click();
-    await reopened.screenshot({ path: 'test-results/phase-2-breaks.png', fullPage: true });
+    await expect(reopened.getByRole('button', { name: 'Overview', exact: true })).toHaveCount(0);
+    await expect(reopened.getByRole('button', { name: 'Breaks & focus', exact: true })).toHaveCount(
+      0,
+    );
     await reopened.getByRole('button', { name: 'Hydration', exact: true }).click();
     await reopened.getByRole('button', { name: 'I drank water', exact: true }).click();
     await expect(reopened.getByText('A little sip, a little care. Logged.')).toBeVisible();
+    await reopened.getByRole('button', { name: 'Log 2 glasses' }).click();
+    await expect(reopened.getByText('Two glasses logged.')).toBeVisible();
+    await expect(reopened.locator('.water-count')).toContainText('3');
+    await reopened.getByRole('button', { name: 'Undo last manual log' }).click();
+    await expect(reopened.getByText('Last manual log removed.')).toBeVisible();
     expect(
       await reopened.evaluate(() =>
         window.screenwell.snapshot().then((s) => s.events.filter((e) => e.type === 'water').length),
@@ -113,8 +114,8 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
     await app.evaluate(({ dialog }, filePath) => {
       dialog.showSaveDialog = async () => ({ canceled: false, filePath });
     }, pdfPath);
-    const pdfResult = await reopened.evaluate(() => window.screenwell.export('pdf', 7));
-    expect(pdfResult).toBe(pdfPath);
+    await reopened.getByRole('button', { name: 'Download PDF', exact: true }).click();
+    await expect(reopened.getByRole('status').filter({ hasText: pdfPath })).toBeVisible();
     expect((await readFile(pdfPath)).subarray(0, 4).toString()).toBe('%PDF');
     await reopened.screenshot({ path: 'test-results/phase-6-progress.png', fullPage: true });
     await reopened.getByRole('button', { name: 'Desk setup', exact: true }).click();
@@ -198,7 +199,7 @@ test('onboarding, persistent profile, camera-free features, exports, demo, offli
     ).toBe(0);
     await reopened.getByRole('button', { name: 'Skip tutorial' }).click();
     await expect(
-      reopened.getByRole('button', { name: 'Start session', exact: true }),
+      reopened.getByRole('button', { name: 'Plan a study session', exact: true }),
     ).toBeEnabled();
     await expect(reopened.getByRole('complementary', { name: /^Tutorial step/ })).toHaveCount(0);
   } finally {

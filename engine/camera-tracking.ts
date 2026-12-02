@@ -23,6 +23,11 @@ export class CameraTracking {
   private awaySince: number | null = null;
   private awayRest: AwayRest | null = null;
 
+  get awaySeconds(): number {
+    const elapsed = (this.lastFrameAt ?? 0) - (this.awaySince ?? Infinity);
+    return elapsed >= minAwayMs ? Math.floor(elapsed / 1000) : 0;
+  }
+
   interrupt(): AwayInterval | null {
     const interval = this.finishAway();
     this.lastFrameAt = null;
@@ -69,7 +74,8 @@ export class CameraTracking {
         }
       } else {
         interval ??= this.finishAway();
-        this.hasSeenUser = false;
+        // A head turn or settling frame often comes immediately before walking away.
+        if (quality === 'lighting' || quality === 'multiple') this.hasSeenUser = false;
       }
     }
     this.lastFrameAt = now;
@@ -77,9 +83,8 @@ export class CameraTracking {
   }
 
   private finishAway(): AwayInterval | null {
-    const elapsed = (this.lastFrameAt ?? 0) - (this.awaySince ?? Infinity);
-    const interval =
-      elapsed >= minAwayMs ? { seconds: Math.floor(elapsed / 1000), rest: this.awayRest } : null;
+    const seconds = this.awaySeconds;
+    const interval = seconds ? { seconds, rest: this.awayRest } : null;
     this.awaySince = null;
     this.awayRest = null;
     return interval;

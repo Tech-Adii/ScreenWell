@@ -80,7 +80,10 @@ test('foreground eye reminder opens Eye Rest and starts an animated routine; str
     await page.evaluate(() => window.screenwell.demoReminder('stretch'));
     await expect.poll(() => app.windows().some((w) => w.url().endsWith('#reminder'))).toBe(true);
     const popup = app.windows().find((w) => w.url().endsWith('#reminder'))!;
-    await popup.getByRole('button', { name: 'Do it now', exact: true }).click();
+    const startStretch = popup.getByRole('button', { name: 'Do it now', exact: true });
+    await startStretch.click({ trial: true });
+    // The action hides the reminder window and opens the main window.
+    await startStretch.click({ force: true, noWaitAfter: true });
     await expect(
       player.getByRole('heading', { name: 'Shoulder reset', exact: true }),
     ).toBeVisible();
@@ -106,6 +109,7 @@ for (const phase of ['rest', 'exercise'] as const) {
   test(`accepting session ${phase} reminder pauses the plan and starts the correct guide`, async () => {
     const { app, page } = await launch(phase);
     try {
+      await page.getByRole('button', { name: 'Open study session', exact: true }).click();
       await page.getByRole('button', { name: 'Resume study session', exact: true }).click();
       await page
         .getByRole('button', {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import { ProfilePhoto } from './ProfilePhoto';
 import { Brand } from './components';
 import './tutorial.css';
 
@@ -97,8 +98,13 @@ export function TutorialTip({
   );
 }
 
-export function Welcome({ finish }: { finish: (name: string, guide: boolean) => Promise<void> }) {
+export function Welcome({
+  finish,
+}: {
+  finish: (name: string, guide: boolean, photo: string | null) => Promise<void>;
+}) {
   const [name, setName] = useState('');
+  const [photo, setPhoto] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   return (
@@ -118,7 +124,11 @@ export function Welcome({ finish }: { finish: (name: string, guide: boolean) => 
               setBusy(true);
               try {
                 const button = (event.nativeEvent as SubmitEvent).submitter;
-                await finish(name.trim() || 'Student', button?.getAttribute('value') !== 'skip');
+                await finish(
+                  name.trim() || 'Student',
+                  button?.getAttribute('value') !== 'skip',
+                  photo,
+                );
               } catch {
                 setError('Couldn’t save your setup. Please try again.');
                 setBusy(false);
@@ -135,6 +145,7 @@ export function Welcome({ finish }: { finish: (name: string, guide: boolean) => 
                 onChange={(e) => setName(e.target.value)}
               />
             </label>
+            <ProfilePhoto name={name} photo={photo} onChange={setPhoto} compact />
             <div className="tutorial-actions">
               <button type="submit" className="primary" disabled={busy}>
                 Show me how <ArrowRight size={17} />

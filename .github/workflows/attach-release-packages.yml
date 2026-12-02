@@ -1,0 +1,65 @@
+name: Attach tested release packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      linux_run:
+        description: Successful Build and test Linux packages run ID
+        required: true
+        type: string
+      mac_run:
+        description: Successful Build Mac previews run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and attach platform installers to the release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINUX_RUN: ${{ inputs.linux_run }}
+          MAC_RUN: ${{ inputs.mac_run }}
+        run: |
+          version="$(jq -er .version package.json)"
+          tag="v$version"
+          for run in "$LINUX_RUN" "$MAC_RUN"; do
+            [[ "$run" =~ ^[0-9]+$ ]]
+          done
+          verify_run() {
+            gh run view "$1" --json headSha,conclusion,workflowName |
+              jq -e --arg sha "$GITHUB_SHA" --arg name "$2" '.headSha == $sha and .conclusion == "success" and .workflowName == $name'
+          }
+          verify_run "$LINUX_RUN" 'Build and test Linux packages'
+          verify_run "$MAC_RUN" 'Build Mac previews'
+          gh release view "$tag" --json targetCommitish,isDraft |
+            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha and .isDraft'
+
+          assets="$RUNNER_TEMP/screenwell-assets"
+          gh run download "$LINUX_RUN" --name ScreenWell-linux-x64 --dir "$assets"
+          gh run download "$MAC_RUN" --pattern 'ScreenWell-mac-*-preview' --dir "$RUNNER_TEMP/mac"
+          (
+            cd "$assets"
+            sha256sum --check LINUX-SHA256SUMS.txt
+          )
+          for arch in arm64 x64; do
+            (
+              cd "$RUNNER_TEMP/mac/ScreenWell-mac-${arch}-preview"
+              image="ScreenWell-${version}-mac-${arch}.dmg"
+              jq -er --arg arch "$arch" --arg version "$version" --arg image "$image" '
+                select(.arch == $arch and .version == $version and .signatureVerified and .nativeUiVerified and .diskImageLaunchVerified)
+                | .artifacts[] | select(.name == $image) | "\(.sha256)  \(.name)"
+              ' "MAC-VALIDATION-${arch}.json" > disk-image.sha256
+              sha256sum --check disk-image.sha256
+              sha256sum --check "MAC-PKG-${arch}.sha256"
+              cp "$image" "ScreenWell-${version}-mac-${arch}.pkg" "$assets/"
+              cat disk-image.sha256 "MAC-PKG-${arch}.sha256" >> "$assets/MAC-SHA256SUMS.txt"
+            )
+          done
+          gh release upload "$tag" "$assets"/ScreenWell-"$version"-* "$assets/LINUX-SHA256SUMS.txt" "$assets/MAC-SHA256SUMS.txt"

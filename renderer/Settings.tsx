@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Settings as SettingsType } from '../shared/types';
+import { playReminderSound } from './reminderSound';
 import { Toggle } from './components';
 import { AppearanceStudio, appearanceKeys } from './AppearanceStudio';
 import { speakOffline, stopSpeech } from './speech';
@@ -89,9 +90,18 @@ export default function Settings({
           )}
           <Toggle
             label="Gentle reminder sound"
+            description="Play a short chime when a reminder appears outside quiet hours."
             checked={s.sound}
             onChange={(v) => update('sound', v)}
           />
+          <button
+            className="secondary"
+            onClick={() =>
+              void playReminderSound().catch(() => setStatus('Couldn’t play the reminder sound.'))
+            }
+          >
+            Preview chime
+          </button>
           <Toggle
             label="Offline voice guidance"
             description="Speak reminders and exercise steps using an installed offline English system voice. Save to enable."
@@ -122,7 +132,6 @@ export default function Settings({
             onChange={(v) => update('autoDelay', v)}
           />
           <p className="muted small-print">
-            For classes, calls, exams, or another full-screen app, use Important task mode.
             ScreenWell does not monitor other apps or your keystrokes.
           </p>
         </section>

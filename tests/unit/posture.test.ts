@@ -131,6 +131,15 @@ describe('face-only distance and stable personal calibration', () => {
     expect(p.update(scale(1.1), distance, 1.25, 12000).state).toBe('comfortable');
     expect(p.update(null, distance, 1.25, 12200).state).toBe('unknown');
   });
+  it('rejects moving shoulders and mixed depth coordinates during calibration', () => {
+    const moving = Array.from({ length: 16 }, (_, index) => ({
+      ...baseline,
+      shoulderSlope: index % 2 === 0 ? -7 : 7,
+    }));
+    expect(calibratePosture(moving, 'full', 500)).toBeNull();
+    const mixed = [...Array<Baseline>(15).fill(baseline), { ...baseline, worldSpace: false }];
+    expect(calibratePosture(mixed, 'full', 500)).toBeNull();
+  });
 });
 describe('posture reliability', () => {
   it('alerts strictly below 80 after dwell, regardless of issue labels, and resets at 80', () => {

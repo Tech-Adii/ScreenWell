@@ -47,16 +47,10 @@ test('themes, custom colours, accessible motion, preview isolation and persisten
     ).toBe(16);
     await expect(page.locator('html')).toHaveAttribute('data-motion-level', 'expressive');
     await capture('appearance-studio-dark');
-    await page.getByRole('button', { name: 'Overview', exact: true }).click();
+    await page.getByRole('button', { name: 'Study session', exact: true }).click();
     await capture('appearance-sunset-dark');
-    await expect
-      .poll(() => page.locator('.hero').evaluate((el) => getComputedStyle(el).backgroundImage))
-      .toContain('linear-gradient');
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].hide());
     await expect(page.locator('html')).toHaveAttribute('data-active', 'false');
-    expect(
-      await page.locator('.orbit-rotor').evaluate((el) => getComputedStyle(el).animationPlayState),
-    ).toBe('paused');
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].show());
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('textbox', { name: 'Primary colour hex', exact: true }).fill('#ff8a66');
@@ -125,7 +119,6 @@ test('themes, custom colours, accessible motion, preview isolation and persisten
     await capture('appearance-custom-dark');
     for (const [section, saveButton] of [
       ['Hydration', 'Save water rhythm'],
-      ['Breaks & focus', 'Save rhythm'],
       ['Edit profile', 'Save profile'],
     ] as const) {
       await page.getByRole('button', { name: section, exact: true }).click();

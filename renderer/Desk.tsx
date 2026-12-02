@@ -8,8 +8,11 @@ import {
   Footprints,
   Camera,
   ArrowRight,
+  Plus,
+  ListChecks,
+  Trash2,
 } from 'lucide-react';
-import { VisionMetrics } from '../shared/types';
+import { ChecklistAction, Priority, VisionMetrics, deskItemLimit } from '../shared/types';
 const steps = [
   {
     icon: Monitor,
@@ -92,20 +95,102 @@ function DeskArt() {
   );
 }
 export default function Desk({
+  items,
   metrics,
   onCamera,
 }: {
+  items: Priority[];
   metrics: VisionMetrics;
   onCamera: () => void;
 }) {
   const [checked, setChecked] = useState<number[]>([]);
+  const [title, setTitle] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const updateChecklist = async (action: ChecklistAction) => {
+    if (saving) return;
+    setSaving(true);
+    setError('');
+    try {
+      await window.screenwell.deskChecklist(action);
+      if (action.type === 'add') setTitle('');
+    } catch {
+      setError('Couldn’t save your checklist. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
   return (
     <>
       <div className="page-title">
-        <p className="eyebrow">A SPACE THAT SUPPORTS YOU</p>
         <h1>Make yourself comfortable</h1>
-        <p>Small adjustments. A desk that fits you.</p>
+        <p>Check what you need before you study.</p>
       </div>
+      <section className="card desk-checklist" aria-labelledby="desk-checklist-title">
+        <div className="desk-checklist-heading">
+          <span className="stat-icon green">
+            <ListChecks size={21} />
+          </span>
+          <div>
+            <h2 id="desk-checklist-title">My study checklist</h2>
+            <p>
+              {items.length
+                ? `${items.filter((item) => item.done).length} of ${items.length} ready`
+                : 'Add the supplies or routines you want to remember.'}
+            </p>
+          </div>
+        </div>
+        <form
+          className="desk-item-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (title.trim()) void updateChecklist({ type: 'add', title });
+          }}
+        >
+          <input
+            aria-label="New desk item"
+            placeholder="e.g. Fill my water bottle"
+            value={title}
+            maxLength={120}
+            disabled={saving || items.length >= deskItemLimit}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+          <button
+            className="primary"
+            disabled={saving || !title.trim() || items.length >= deskItemLimit}
+          >
+            <Plus size={17} /> Add item
+          </button>
+        </form>
+        {items.length === deskItemLimit && <p className="muted">Remove an item to add another.</p>}
+        {items.length > 0 && (
+          <ul className="desk-item-list">
+            {items.map((item) => (
+              <li key={item.id}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={item.done}
+                    disabled={saving}
+                    onChange={() => void updateChecklist({ type: 'toggle', id: item.id })}
+                  />
+                  <span>{item.title}</span>
+                </label>
+                <button
+                  type="button"
+                  className="icon-button"
+                  disabled={saving}
+                  aria-label={`Remove ${item.title}`}
+                  onClick={() => void updateChecklist({ type: 'remove', id: item.id })}
+                >
+                  <Trash2 size={17} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </section>
       <section className="desk-hero">
         <div>
           <h2>Your setup can meet you halfway.</h2>
@@ -123,7 +208,6 @@ export default function Desk({
       <div className="desk-steps">
         {steps.map(({ icon: Icon, title, copy }, i) => (
           <section className="card desk-step" key={title}>
-            <span className="desk-step-number">0{i + 1}</span>
             <span className="stat-icon green">
               <Icon size={23} />
             </span>

@@ -4,6 +4,18 @@ import { VisionAlerts } from '../../engine/vision-alerts';
 import { defaults } from '../../shared/defaults';
 
 describe('camera interruption and step-away evidence', () => {
+  it('detects a sustained absence after turning without counting the turn itself', () => {
+    const tracking = new CameraTracking();
+    tracking.observe('clear', true, 0, true);
+    tracking.observe('turned', true, 500, true);
+    tracking.observe('turned', false, 1000, true);
+    for (let now = 1500; now < 6500; now += 500) tracking.observe('no-face', false, now, true);
+    expect(tracking.awaySeconds).toBe(0);
+    expect(tracking.observe('no-face', false, 6500, true).interval).toBeNull();
+    expect(tracking.awaySeconds).toBe(5);
+    expect(tracking.observe('settling', true, 7000, true).interval).toEqual({ seconds: 5, rest: null });
+    expect(tracking.awaySeconds).toBe(0);
+  });
   it('requires a previously clear view and does not join absence across dim frames or gaps', () => {
     const tracking = new CameraTracking();
     for (let now = 0; now <= 5000; now += 500) tracking.observe('no-face', false, now, true);

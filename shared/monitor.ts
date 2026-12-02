@@ -20,6 +20,7 @@ export function monitorReading(
   now: number,
   background: boolean,
   blinks?: number,
+  awaySeconds = 0,
 ): LiveMonitor {
   const fresh = cameraOn && !!packet && now >= at && now - at <= 2500,
     clear = fresh && packet!.present && packet!.quality === 'clear';
@@ -31,6 +32,7 @@ export function monitorReading(
     at,
     fresh,
     trackingPaused: cameraOn && !clear,
+    awaySeconds: fresh ? awaySeconds : 0,
     trackingMessage: !fresh
       ? 'Waiting for fresh frames. Study and reminder timers keep running.'
       : clear

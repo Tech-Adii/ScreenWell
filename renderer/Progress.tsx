@@ -37,14 +37,10 @@ function Progress({ data }: { data: Snapshot }) {
   const hasHabitScore = week.some((day) => day.score !== null);
   const focusTotal = week.reduce((sum, day) => sum + day.focusMinutes, 0);
   const focusDays = week.filter((day) => day.focusMinutes > 0).length;
-  const reportStart = week[0].day;
-  const awaySeconds = data.events.reduce(
-    (sum, event) =>
-      event.type === 'study-away' && event.day >= reportStart && event.day <= today.day
-        ? sum + event.value
-        : sum,
-    0,
-  );
+  const awaySeconds = week.reduce((sum, day) => sum + day.awaySeconds, 0);
+  const started = week.reduce((sum, day) => sum + day.sessionsStarted, 0);
+  const finished = week.reduce((sum, day) => sum + day.sessionsFinished, 0);
+  const period = days === 1 ? 'Today' : `Last ${days} days`;
   const posture = data.events
     .filter((e) => e.type === 'posture-score' && e.day === dayKey())
     .map((e) => ({
@@ -53,6 +49,7 @@ function Progress({ data }: { data: Snapshot }) {
     }));
   const chart = week.map((d) => ({
     ...d,
+    awayMinutes: Math.round(d.awaySeconds / 6) / 10,
     label: new Date(d.day + 'T12:00:00').toLocaleDateString([], {
       weekday: 'short',
       day: 'numeric',
@@ -75,9 +72,8 @@ function Progress({ data }: { data: Snapshot }) {
     <>
       <div className="page-title progress-title">
         <div>
-          <p className="eyebrow">SMALL MOMENTS ADD UP</p>
           <h1>Your progress, at your pace</h1>
-          <p>A little reflection. No pressure to be perfect.</p>
+          <p>Review your activity or save a report for the selected period.</p>
         </div>
         <div className="export-controls">
           <select
@@ -88,6 +84,7 @@ function Progress({ data }: { data: Snapshot }) {
           >
             <option value={1}>Today</option>
             <option value={7}>Last 7 days</option>
+            <option value={30}>Last 30 days</option>
           </select>
           <button
             className="secondary"
@@ -99,7 +96,7 @@ function Progress({ data }: { data: Snapshot }) {
           </button>
           <button className="primary" disabled={exporting} onClick={() => void exportReport('pdf')}>
             <Download size={15} />
-            PDF
+            Download PDF
           </button>
         </div>
       </div>
@@ -158,7 +155,7 @@ function Progress({ data }: { data: Snapshot }) {
       </div>
       <section className="card chart-card focus-activity space-top" aria-label="Focus activity">
         <div className="focus-activity-heading">
-          <CardHeading eyebrow={days === 1 ? 'TODAY' : 'LAST 7 DAYS'} title="Study & focus time" />
+          <CardHeading eyebrow={period.toUpperCase()} title="Study time" />
           <div className="focus-activity-total">
             <strong>{focusTotal.toLocaleString([], { maximumFractionDigits: 1 })} min</strong>
             <span>
@@ -205,22 +202,97 @@ function Progress({ data }: { data: Snapshot }) {
               </ResponsiveContainer>
             </div>
             <p className="muted focus-activity-caption">
-              Includes logged study blocks and focus timers.
+              Counts logged timer minutes, including any time you stepped away.
             </p>
           </>
         ) : (
-          <Empty>Finish a study block or focus timer to see your time here.</Empty>
-        )}
-        {awaySeconds > 0 && (
-          <p className="muted focus-activity-caption">
-            Time out of camera view during guided study · {Math.floor(awaySeconds / 60)} min{' '}
-            {awaySeconds % 60} sec
-          </p>
+          <Empty>Finish a study block to see your time here.</Empty>
         )}
       </section>
+      <div className="two-col space-top study-analysis">
+        <section className="card chart-card">
+          <CardHeading eyebrow={period.toUpperCase()} title="Study sessions" />
+          {started || finished ? (
+            <>
+              <p className="muted">
+                {started} started · {finished} finished
+              </p>
+              <div
+                role="img"
+                aria-label="Study sessions started and finished by day. Values are in the report table."
+              >
+                <ResponsiveContainer width="100%" height={170}>
+                  <BarChart data={chart}>
+                    <CartesianGrid strokeDasharray="3 5" vertical={false} />
+                    <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                    <YAxis allowDecimals={false} width={30} tick={{ fontSize: 10 }} />
+                    <Tooltip
+                      contentStyle={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                    />
+                    <Bar
+                      dataKey="sessionsStarted"
+                      name="Started"
+                      fill="var(--chart-a)"
+                      isAnimationActive={animate}
+                    />
+                    <Bar
+                      dataKey="sessionsFinished"
+                      name="Finished"
+                      fill="var(--chart-b)"
+                      isAnimationActive={animate}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="chart-legend">
+                <span>Started</span>
+                <span>Finished</span>
+              </div>
+            </>
+          ) : (
+            <Empty>Start a study session to see your activity here.</Empty>
+          )}
+        </section>
+        <section className="card chart-card">
+          <CardHeading eyebrow={period.toUpperCase()} title="Time out of camera view" />
+          {awaySeconds > 0 ? (
+            <>
+              <p className="muted">
+                {Math.floor(awaySeconds / 60)} min {awaySeconds % 60} sec observed
+              </p>
+              <div
+                role="img"
+                aria-label="Time out of camera view by day. Values are in the report table."
+              >
+                <ResponsiveContainer width="100%" height={170}>
+                  <BarChart data={chart}>
+                    <CartesianGrid strokeDasharray="3 5" vertical={false} />
+                    <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                    <YAxis width={34} tick={{ fontSize: 10 }} />
+                    <Tooltip
+                      formatter={(value) => `${value} min`}
+                      contentStyle={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                    />
+                    <Bar
+                      dataKey="awayMinutes"
+                      name="Out of view"
+                      fill="var(--chart-b)"
+                      isAnimationActive={animate}
+                      maxBarSize={44}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <small className="muted">Minutes observed during camera-enabled sessions.</small>
+            </>
+          ) : (
+            <Empty>Camera-enabled sessions log sustained time out of view here.</Empty>
+          )}
+        </section>
+      </div>
       <div className="two-col space-top">
         <section className="card chart-card">
-          <CardHeading eyebrow={days === 1 ? 'TODAY' : 'LAST 7 DAYS'} title="Breaks & water" />
+          <CardHeading eyebrow={period.toUpperCase()} title="Breaks & water" />
           {hasBreaksOrWater ? (
             <>
               <div
@@ -355,7 +427,7 @@ function Progress({ data }: { data: Snapshot }) {
           )}
         </section>
         <section className="card chart-card">
-          <CardHeading eyebrow={days === 1 ? 'TODAY' : 'LAST 7 DAYS'} title="Habit score trend" />
+          <CardHeading eyebrow={period.toUpperCase()} title="Habit score trend" />
           {hasHabitScore ? (
             <div className="chart" role="img" aria-label="Habit score trend">
               <ResponsiveContainer width="100%" height={220}>
@@ -422,33 +494,41 @@ function Progress({ data }: { data: Snapshot }) {
       </div>
       <details className="card space-top accessible-data">
         <summary>View the report as a table</summary>
-        <table>
-          <caption>Daily habit summaries</caption>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Focus (min)</th>
-              <th>Breaks</th>
-              <th>Water</th>
-              <th>Posture</th>
-              <th>Blinks/min</th>
-              <th>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {week.map((d) => (
-              <tr key={d.day}>
-                <td>{d.day}</td>
-                <td>{d.focusMinutes.toLocaleString([], { maximumFractionDigits: 1 })}</td>
-                <td>{d.breaks}</td>
-                <td>{d.water}</td>
-                <td>{d.posture === null ? 'Not observed' : Math.round(d.posture)}</td>
-                <td>{d.blink === null ? 'Not observed' : Math.round(d.blink)}</td>
-                <td>{d.score ?? 'No activity'}</td>
+        <div className="study-data-scroll">
+          <table>
+            <caption>Daily habit summaries</caption>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Focus (min)</th>
+                <th>Breaks</th>
+                <th>Water</th>
+                <th>Started</th>
+                <th>Finished</th>
+                <th>Out of view (min)</th>
+                <th>Posture</th>
+                <th>Blinks/min</th>
+                <th>Score</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {week.map((d) => (
+                <tr key={d.day}>
+                  <td>{d.day}</td>
+                  <td>{d.focusMinutes.toLocaleString([], { maximumFractionDigits: 1 })}</td>
+                  <td>{d.breaks}</td>
+                  <td>{d.water}</td>
+                  <td>{d.sessionsStarted}</td>
+                  <td>{d.sessionsFinished}</td>
+                  <td>{(d.awaySeconds / 60).toLocaleString([], { maximumFractionDigits: 1 })}</td>
+                  <td>{d.posture === null ? 'Not observed' : Math.round(d.posture)}</td>
+                  <td>{d.blink === null ? 'Not observed' : Math.round(d.blink)}</td>
+                  <td>{d.score ?? 'No activity'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </>
   );

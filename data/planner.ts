@@ -1,28 +1,34 @@
 import { z } from 'zod';
-import { DailyPlan } from '../shared/types';
-export const planActionSchema = z.discriminatedUnion('type', [
+import { ChecklistAction, DailyPlan, Priority, deskItemLimit } from '../shared/types';
+
+const checklistActions = [
   z.object({ type: z.literal('add'), title: z.string().trim().min(1).max(120) }).strict(),
   z.object({ type: z.literal('toggle'), id: z.string().uuid() }).strict(),
   z.object({ type: z.literal('remove'), id: z.string().uuid() }).strict(),
+] as const;
+const checklistSchema = z.discriminatedUnion('type', checklistActions);
+export const planActionSchema = z.discriminatedUnion('type', [
+  ...checklistActions,
   z.object({ type: z.literal('goal'), minutes: z.number().int().min(15).max(360) }).strict(),
 ]);
-export function updateDailyPlan(plan: DailyPlan, input: unknown, newId: string): DailyPlan {
-  const action = planActionSchema.parse(input);
+
+function updateTasks(tasks: Priority[], action: ChecklistAction, newId: string, limit: number) {
   switch (action.type) {
     case 'add':
-      if (plan.tasks.length >= 5)
-        throw new Error('Keep a little space: five priorities is the daily limit.');
-      return { ...plan, tasks: [...plan.tasks, { id: newId, title: action.title, done: false }] };
+      if (tasks.length >= limit) throw new Error(`This checklist can hold up to ${limit} items.`);
+      return [...tasks, { id: newId, title: action.title, done: false }];
     case 'toggle':
-      return {
-        ...plan,
-        tasks: plan.tasks.map((task) =>
-          task.id === action.id ? { ...task, done: !task.done } : task,
-        ),
-      };
+      return tasks.map((task) => (task.id === action.id ? { ...task, done: !task.done } : task));
     case 'remove':
-      return { ...plan, tasks: plan.tasks.filter((task) => task.id !== action.id) };
-    case 'goal':
-      return { ...plan, focusGoal: action.minutes };
+      return tasks.filter((task) => task.id !== action.id);
   }
+}
+export function updateDailyPlan(plan: DailyPlan, input: unknown, newId: string) {
+  const action = planActionSchema.parse(input);
+  return action.type === 'goal'
+    ? { ...plan, focusGoal: action.minutes }
+    : { ...plan, tasks: updateTasks(plan.tasks, action, newId, 5) };
+}
+export function updateDeskChecklist(tasks: Priority[], input: unknown, newId: string) {
+  return updateTasks(tasks, checklistSchema.parse(input), newId, deskItemLimit);
 }

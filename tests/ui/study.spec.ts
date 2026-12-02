@@ -33,6 +33,7 @@ async function launch(seed: boolean | ((session: StudySession) => void) = false)
     }),
     page = await app.firstWindow();
   await expect(page.getByRole('heading', { name: /Sam/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Study session', exact: true }).click();
   return { app, page, dir };
 }
 test('Windows taskbar countdown advances while the study window is minimized', async () => {
@@ -111,7 +112,9 @@ test('dim tracking stays on and time out of view only counts as a rest after con
     await feed('clear', 2);
     expect((await snapshot()).monitor?.trackingPaused).toBe(false);
 
+    await feed('turned');
     await feed('no-face', 12);
+    await expect(page.getByText('Step-away detected', { exact: true })).toBeVisible();
     await feed('clear', 3);
     const unconfirmed = await snapshot();
     expect(unconfirmed.study?.index).toBe(1);
@@ -182,6 +185,7 @@ test('study wizard, previewed schedule, camera-free pause/resume, saved recovery
       env: { ...process.env, SCREENWELL_DATA_DIR: path.dirname(dataDir) },
     });
     page = await app.firstWindow();
+    await page.getByRole('button', { name: 'Open study session', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Resume study session' })).toBeVisible();
     expect((await page.evaluate(() => window.screenwell.snapshot())).privacy.cameraOn).toBe(false);
     await page.getByRole('button', { name: 'Resume study session' }).click();
@@ -233,6 +237,7 @@ test('study profiles survive restart and require new permission for saved camera
       env: { ...process.env, SCREENWELL_DATA_DIR: dir },
     });
     page = await app.firstWindow();
+    await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
     await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('button', { name: profile, exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Check my screen distance' })).toBeChecked();
@@ -366,6 +371,7 @@ test('blink-only camera session initializes the local face worker with pose chec
   try {
     const page = await app.firstWindow();
     await expect(page.getByRole('heading', { name: /Sam/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Study session', exact: true }).click();
     await page.context().setOffline(true);
     await useTestCamera(page, true);
     await page.evaluate(() => {

@@ -389,7 +389,9 @@ export function useVision(
               : !selected.current.posture
                 ? selected.current.blinks
                   ? 'Blink tracking is active. Posture checks are off for this session.'
-                  : 'Screen-distance tracking is active. Blink and posture checks are off.'
+                  : selected.current.distance
+                    ? 'Screen-distance tracking is active.'
+                    : 'Step-away detection is active.'
                 : !result.baseline
                   ? 'Keep your shoulders in view for posture checks.'
                   : !latest.current.baseline

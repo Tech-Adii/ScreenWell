@@ -124,7 +124,19 @@ self.onmessage = async (event: MessageEvent<Message>) => {
       )
         quality = 'lighting';
     }
-    if (quality === 'no-face' && (!lightContext || p?.landmarks.length)) quality = 'turned';
+    const body = p?.landmarks[0];
+    const visibleShoulders = [11, 12].every((index) => {
+      const point = body?.[index];
+      return (
+        point &&
+        Math.min(point.visibility ?? 0, point.presence ?? 1) >= cfg.minVisibility &&
+        point.x >= 0 &&
+        point.x <= 1 &&
+        point.y >= 0 &&
+        point.y <= 1
+      );
+    });
+    if (quality === 'no-face' && (!lightContext || visibleShoulders)) quality = 'turned';
     const center =
       largest && measured ? { x: largest[1].x, y: largest[1].y, size: measured.faceSize } : null;
     const jumped = !!(
@@ -144,12 +156,13 @@ self.onmessage = async (event: MessageEvent<Message>) => {
     }
     previousFace = center;
     lastFrame = m.timestamp;
-    const body = p?.landmarks[0],
-      world = p?.worldLandmarks[0] ?? [];
+    const world = p?.worldLandmarks[0] ?? [];
     const matched =
       largest &&
+      measured &&
       body &&
-      Math.hypot((largest[1].x - body[0].x) * aspect, largest[1].y - body[0].y) < 0.18;
+      Math.hypot((largest[1].x - body[0].x) * aspect, largest[1].y - body[0].y) <
+        Math.min(0.18, measured.faceHeight * 0.48);
     const reliable = quality === 'clear';
     const baseline =
       selection.posture && reliable && matched

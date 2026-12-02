@@ -1,8 +1,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import { defaults, dayKey } from '../shared/defaults';
-import { EngineState, EventRecord, Settings, DailyPlan } from '../shared/types';
+import { EngineState, EventRecord, Settings, DailyPlan, Priority } from '../shared/types';
 import { randomUUID } from 'node:crypto';
-import { updateDailyPlan } from './planner';
+import { updateDailyPlan, updateDeskChecklist } from './planner';
 import { readStudyPresets, updateStudyPresets } from '../engine/study-presets';
 export class Store {
   private db: DatabaseSync;
@@ -47,6 +47,12 @@ export class Store {
   updateStudyPreset(input: unknown) {
     this.set('study-presets', updateStudyPresets(this.studyPresets(), input, randomUUID()));
   }
+  deskItems(): Priority[] {
+    return this.get<Priority[]>('desk-checklist') ?? [];
+  }
+  updateDeskItems(input: unknown) {
+    this.set('desk-checklist', updateDeskChecklist(this.deskItems(), input, randomUUID()));
+  }
   plan(now = Date.now()): DailyPlan {
     const day = dayKey(now);
     return (
@@ -74,6 +80,13 @@ export class Store {
     this.db
       .prepare('INSERT INTO events(type,at,day,value,detail) VALUES(?,?,?,?,?)')
       .run(type, at, dayKey(at), value, detail);
+  }
+  undoWater(id: number, now = Date.now()) {
+    this.db
+      .prepare(
+        "DELETE FROM events WHERE id = ? AND type = 'water' AND detail = 'Manual log' AND day = ?",
+      )
+      .run(id, dayKey(now));
   }
   events(days = 365): EventRecord[] {
     return this.db

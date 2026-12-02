@@ -57,7 +57,7 @@ export function measurePosture(
     [0, 11, 12].some(
       (i) => Math.min(pose[i].visibility ?? 0, pose[i].presence ?? 1) < cfg.minVisibility,
     ) ||
-    Math.min(pose[7].visibility ?? 0, pose[8].visibility ?? 0) < 0.5
+    [7, 8].some((i) => Math.min(pose[i].visibility ?? 0, pose[i].presence ?? 1) < 0.5)
   )
     return null;
   const [nose, earL, earR, l, r] = [pose[0], pose[7], pose[8], pose[11], pose[12]];
@@ -274,11 +274,20 @@ export function calibratePosture(
   model: VisionMode,
   at: number,
 ): Baseline | null {
+  const varies = (key: 'tilt' | 'lean' | 'shoulderSlope' | 'headPitch', limit: number) => {
+    const values = samples.map((sample) => sample[key] ?? 0);
+    const middle = median(values);
+    return median(values.map((value) => Math.abs(value - middle))) > limit;
+  };
   if (
     samples.length < cfg.baselineMinSamples ||
+    samples.some((sample) => !!sample.worldSpace !== !!samples[0].worldSpace) ||
     relativeMAD(samples.map((s) => s.faceSize)) > cfg.maxSizeMADRatio ||
     relativeMAD(samples.map((s) => s.neckLength ?? 0)) > 0.08 ||
-    median(samples.map((s) => Math.abs(s.tilt - median(samples.map((b) => b.tilt))))) > 3
+    varies('tilt', 3) ||
+    varies('lean', 0.04) ||
+    varies('shoulderSlope', 3) ||
+    varies('headPitch', 4)
   )
     return null;
   const baseline = medianBaseline(samples);

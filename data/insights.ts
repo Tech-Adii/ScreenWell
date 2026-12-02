@@ -68,6 +68,9 @@ export function dailySummary(events: EventRecord[], settings: Settings, day = da
     breaks,
     skipped,
     water,
+    awaySeconds: count('study-away'),
+    sessionsStarted: rows.filter((event) => event.type === 'study-session-started').length,
+    sessionsFinished: rows.filter((event) => event.type === 'study-session-complete').length,
     blink,
     posture,
     focus: focus.reduce((longest, minutes) => Math.max(longest, minutes), 0),
@@ -94,7 +97,7 @@ export function weeklyInsight(events: EventRecord[]): string {
     }
     const [hour, count] = [...hours].sort((a, b) => b[1] - a[1])[0];
     if (count >= 3)
-      return `You skipped ${count} reminders around ${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}. Important task mode or a longer interval may give you more space then.`;
+      return `You skipped ${count} reminders around ${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}. A longer reminder interval may give you more space then.`;
   }
   const breaks = recent.filter((e) => e.type === 'break-complete').length;
   return breaks

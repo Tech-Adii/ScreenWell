@@ -106,6 +106,7 @@ describe('honest dashboard timing', () => {
       },
       plan: { day: dayKey(now), tasks: [], focusGoal: 90 },
       study: null,
+      deskItems: [],
       studyPresets: [],
     };
   };

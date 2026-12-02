@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Droplets, Plus, Check, Flame, Clock3 } from 'lucide-react';
+import { Droplets, Plus, Check, Flame, Clock3, Undo2 } from 'lucide-react';
 import { Settings, Snapshot } from '../shared/types';
 import { dayKey } from '../shared/defaults';
-import { hydrationStreak } from '../data/insights';
+import { hydrationStreak, weekSummary } from '../data/insights';
+import { hasStudy } from '../shared/study';
+import { upcomingReminders } from '../engine/scheduler';
 import { Toggle } from './components';
 import { CelebrationBurst } from './MotionGraphics';
 export default function Hydration({
@@ -13,21 +15,39 @@ export default function Hydration({
   save: (s: Settings) => Promise<void>;
 }) {
   const today = data.events.filter((e) => e.day === dayKey() && e.type === 'water');
+  const latestManual = today.filter((event) => event.detail === 'Manual log').at(-1);
+  const week = weekSummary(data.events, data.settings);
+  const nextWater = upcomingReminders(data.engine, data.settings, Date.now()).find(
+    (entry) => entry.type === 'water',
+  );
+  const peak = Math.max(data.settings.waterGoal, ...week.map((day) => day.water));
   const count = today.reduce((a, e) => a + e.value, 0);
   const goal = data.settings.waterGoal;
   const [s, set] = useState(data.settings);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [celebration, setCelebration] = useState(0);
-  const drink = async () => {
+  const logWater = async (glasses: number) => {
     if (busy) return;
     setBusy(true);
     try {
-      await window.screenwell.water();
+      await window.screenwell.water(glasses);
       setCelebration((n) => n + 1);
-      setStatus('A little sip, a little care. Logged.');
+      setStatus(glasses === 1 ? 'A little sip, a little care. Logged.' : 'Two glasses logged.');
     } catch {
-      setStatus('Couldn’t log this glass. Try again.');
+      setStatus('Couldn’t log water. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const undo = async (id: number) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await window.screenwell.undoWater(id);
+      setStatus('Last manual log removed.');
+    } catch {
+      setStatus('Couldn’t undo this log. Try again.');
     } finally {
       setBusy(false);
     }
@@ -66,9 +86,14 @@ export default function Hydration({
               ? 'You made room for your water goal today. Nicely done.'
               : 'Little sips add up. Follow what feels right for you.'}
           </p>
-          <button className="primary" onClick={() => void drink()} disabled={busy}>
-            <Plus size={19} />I drank water
-          </button>
+          <div className="water-log-actions">
+            <button className="primary" onClick={() => void logWater(1)} disabled={busy}>
+              <Plus size={19} /> I drank water
+            </button>
+            <button className="secondary" onClick={() => void logWater(2)} disabled={busy}>
+              Log 2 glasses
+            </button>
+          </div>
           <p className="status-text" role="status">
             {status}
           </p>
@@ -95,7 +120,16 @@ export default function Hydration({
             </p>
           </section>
           <section className="card water-log">
-            <h2>Today’s little sips</h2>
+            <h2>Today’s water log</h2>
+            {latestManual && (
+              <button
+                className="text-button"
+                disabled={busy}
+                onClick={() => void undo(latestManual.id)}
+              >
+                <Undo2 size={15} /> Undo last manual log
+              </button>
+            )}
             {today.length ? (
               <ul>
                 {today
@@ -105,7 +139,7 @@ export default function Hydration({
                     <li key={e.id}>
                       <span>
                         <Droplets size={16} />
-                        One glass
+                        {e.value === 1 ? 'One glass' : `${e.value} glasses`}
                       </span>
                       <time>
                         {new Date(e.at).toLocaleTimeString([], {
@@ -127,10 +161,45 @@ export default function Hydration({
       </div>
       <section className="card space-top">
         <div className="card-heading">
+          <h2>Water this week</h2>
+        </div>
+        <ul className="water-week" aria-label="Glasses logged each day">
+          {week.map((day) => (
+            <li key={day.day}>
+              <time dateTime={day.day}>
+                {new Date(day.day + 'T12:00:00').toLocaleDateString([], {
+                  weekday: 'short',
+                  day: 'numeric',
+                })}
+              </time>
+              <span className="water-week-track" aria-hidden="true">
+                <i style={{ width: `${(day.water / peak) * 100}%` }} />
+              </span>
+              <strong>
+                {day.water} {day.water === 1 ? 'glass' : 'glasses'}
+              </strong>
+            </li>
+          ))}
+        </ul>
+        <p className="muted">
+          Reached your current goal on {week.filter((day) => day.water >= goal).length} of 7 days.
+        </p>
+      </section>
+      <section className="card space-top">
+        <div className="card-heading">
           <h2>
             <Clock3 size={19} /> Your water rhythm
           </h2>
         </div>
+        <p className="muted">
+          {hasStudy(data.study)
+            ? data.study.config.water
+              ? 'Your study plan schedules water reminders after eye rests.'
+              : 'Water reminders are off for this study plan.'
+            : nextWater
+              ? `Next reminder around ${new Date(Math.max(Date.now(), nextWater.at)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`
+              : 'Water reminders follow your active hours and quiet hours.'}
+        </p>
         <div className="form-row">
           <label>
             Daily goal (glasses)

@@ -115,6 +115,7 @@ function snapshot(): Snapshot {
     ...state,
     events: store.events(),
     plan: store.plan(),
+    deskItems: store.deskItems(),
     studyPresets: store.studyPresets(),
     monitor: monitorReading(
       latestMonitor,
@@ -124,6 +125,7 @@ function snapshot(): Snapshot {
       Date.now(),
       !!win && (!win.isFocused() || win.isMinimized()),
       hasStudy(state.study) ? state.study.blinks : undefined,
+      cameraTracking.awaySeconds,
     ),
     notificationDelivery: { ...desktopDelivery.status },
     privacy: {
@@ -153,6 +155,7 @@ function publishMonitor() {
     Date.now(),
     !win.isFocused() || win.isMinimized(),
     hasStudy(state.study) ? state.study.blinks : undefined,
+    cameraTracking.awaySeconds,
   );
   for (const target of [win, popup])
     if (target && !target.isDestroyed()) target.webContents.send('monitor', monitor);
@@ -362,6 +365,7 @@ async function boot() {
     engine: store.engine() ?? createEngine(settings),
     events: [],
     plan: store.plan(),
+    deskItems: store.deskItems(),
     studyPresets: store.studyPresets(),
     study: recoverStudy(store.get('study'), Date.now()),
     demo: false,
@@ -445,6 +449,7 @@ async function boot() {
       webSecurity: true,
       spellcheck: false,
       backgroundThrottling: true,
+      autoplayPolicy: 'no-user-gesture-required',
     },
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -564,6 +569,10 @@ async function boot() {
   });
   handle('plan', (input) => {
     store.updatePlan(input);
+    return emit();
+  });
+  handle('desk-checklist', (input) => {
+    store.updateDeskItems(input);
     return emit();
   });
   handle('study-preset', (input) => {
@@ -791,12 +800,18 @@ async function boot() {
     }
     return emit();
   });
-  handle('water', () => {
-    store.log('water', 1, 'Manual log');
+  handle('water', (value) => {
+    const glasses = z.number().int().min(1).max(2).default(1).parse(value);
+    store.log('water', glasses, 'Manual log');
     state.engine.nextDue.water = Date.now() + intervalMs('water', state.settings);
     if (state.engine.pending?.type === 'water') state.engine.pending = null;
     persist();
     void syncPopup();
+    return emit();
+  });
+  handle('undo-water', (value) => {
+    const id = z.number().int().positive().parse(value);
+    store.undoWater(id);
     return emit();
   });
   handle('export', async (f, d) => {
@@ -806,7 +821,7 @@ async function boot() {
       title: 'Save your ScreenWell report',
       defaultPath: path.join(
         app.getPath('documents'),
-        `ScreenWell-${days === 1 ? 'daily' : 'weekly'}-${new Date().toISOString().slice(0, 10)}.${format}`,
+        `ScreenWell-${days === 1 ? 'daily' : days === 7 ? 'weekly' : `${days}-day`}-${dayKey()}.${format}`,
       ),
       filters: [
         { name: format === 'pdf' ? 'PDF document' : 'CSV spreadsheet', extensions: [format] },
@@ -1012,6 +1027,7 @@ async function boot() {
       const settings = {
         ...state.settings,
         name: 'Alex',
+        profilePhoto: null,
         onboarded: true,
         cameraConsent: false,
         baseline: null,
@@ -1190,7 +1206,12 @@ const settingsSchema = z.object({
   onboarded: z.boolean(),
   name: z.string().trim().min(1).max(50),
   ageGroup: z.string().max(30),
-  course: z.string().max(100),
+  profilePhoto: z
+    .string()
+    .max(90000)
+    .regex(/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/)
+    .nullable()
+    .default(null),
   screenHours: z.string().max(30),
   glasses: z.string().max(10),
   device: z.string().max(30),

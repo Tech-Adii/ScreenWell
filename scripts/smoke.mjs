@@ -21,8 +21,14 @@ try {
   await page.getByPlaceholder('What should we call you?').fill('Packaged check');
   await page.getByRole('button', { name: 'Show me how' }).click();
   await page.getByRole('heading', { name: /Packaged check/ }).waitFor();
-  await page.screenshot({ path: 'test-results/packaged-study-tutorial.png', animations: 'disabled' });
+  await page.screenshot({
+    path: 'test-results/packaged-study-tutorial.png',
+    animations: 'disabled',
+  });
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
+  await page.getByRole('button', { name: 'Home', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Today at a glance' })).toBeVisible();
+  await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
   const snapshot = await page.evaluate(() => window.screenwell.snapshot());
   if (process.platform === 'linux') {
     expect(await page.evaluate(() => window.screenwell.platform)).toBe('linux');
@@ -59,6 +65,9 @@ try {
   expect(afterGuide.study).toMatchObject({ id: sessionId, status: 'running' });
   expect(afterGuide.privacy.cameraOn).toBe(false);
   await page.getByRole('button', { name: 'End session', exact: true }).click();
+  await page.getByRole('button', { name: 'Home', exact: true }).click();
+  await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Start session', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Hydration', exact: true }).click();
   await page.getByRole('button', { name: 'I drank water', exact: true }).click();
   const after = await page.evaluate(() => window.screenwell.snapshot());
@@ -71,8 +80,8 @@ try {
   await page.evaluate(() => window.screenwell.export('pdf', 7));
   if ((await readFile(pdfPath)).subarray(0, 4).toString() !== '%PDF')
     throw new Error('Packaged local PDF export failed');
-  await page.getByRole('button', { name: 'Overview', exact: true }).click();
-  await page.screenshot({ path: 'test-results/packaged-overview.png', fullPage: true });
+  await page.getByRole('button', { name: 'Your progress', exact: true }).click();
+  await page.screenshot({ path: 'test-results/packaged-progress.png', fullPage: true });
   await mainWindow.evaluate((win) => win.setSize(1060, 800));
   for (const theme of ['light', 'dark']) {
     await page.evaluate(async (theme) => {

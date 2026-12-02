@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useState, useRef, useMemo } from 'react';
 import {
-  LayoutDashboard,
-  Coffee,
   Droplets,
   ScanFace,
   Activity,
@@ -12,8 +10,8 @@ import {
   Moon,
   Sun,
   Search,
+  House,
   Wind,
-  Play,
   Palette,
   ChevronRight,
   BookOpen,
@@ -25,6 +23,9 @@ import { Brand } from './components';
 import { useAppearance } from './useAppearance';
 import { AmbientScene } from './MotionGraphics';
 import Profile from './Profile';
+import Home from './Home';
+import { Avatar } from './ProfilePhoto';
+import { playReminderSound } from './reminderSound';
 import { Welcome } from './Tutorial';
 import Hydration from './Hydration';
 import Camera from './Camera';
@@ -37,11 +38,10 @@ import Privacy from './Privacy';
 import { messages } from '../shared/i18n/en';
 import { useVision } from './useVision';
 import { defaults } from '../shared/defaults';
-import Breaks, { GuidedBreak } from './Breaks';
+import { GuidedBreak } from './Breaks';
 import { ReminderCard } from './Reminders';
-import { isFocused } from '../engine/scheduler';
+import { isFocused, isQuiet } from '../engine/scheduler';
 import Settings from './Settings';
-import Overview from './Overview';
 import Breathing from './Breathing';
 import CommandMenu, { QuickCommand } from './CommandMenu';
 import StudySessionPage from './StudySession';
@@ -49,9 +49,8 @@ import { hasStudy, studySettings, studyVisionSelection } from '../shared/study';
 import { speakOffline, stopSpeech } from './speech';
 import { reminderSpeech } from '../shared/voice';
 type Page =
+  | 'Home'
   | 'Study session'
-  | 'Overview'
-  | 'Breaks & focus'
   | 'Hydration'
   | 'Camera'
   | 'Eye Rest'
@@ -65,15 +64,14 @@ const navGroups = [
   {
     label: 'Workspace',
     items: [
+      { name: 'Home', icon: House },
       { name: 'Study session', icon: BookOpen },
-      { name: 'Overview', icon: LayoutDashboard },
       { name: 'Your progress', icon: ChartNoAxesCombined },
     ],
   },
   {
     label: 'Breaks & habits',
     items: [
-      { name: 'Breaks & focus', icon: Coffee },
       { name: 'Eye Rest', icon: Eye },
       { name: 'Move & reset', icon: Activity },
       { name: 'Hydration', icon: Droplets },
@@ -92,8 +90,8 @@ const nav = navGroups.flatMap<(typeof navGroups)[number]['items'][number]>((grou
 ]);
 export default function App() {
   const [data, setData] = useState<Snapshot | null>(null);
-  const [route, setRoute] = useState<{ page: Page; guide: boolean }>({
-    page: 'Study session',
+  const [route, setRoute] = useState<{ page: Page; guide: boolean; plan?: boolean }>({
+    page: 'Home',
     guide: false,
   });
   const { page } = route;
@@ -166,7 +164,8 @@ export default function App() {
     }
     if (data.engine.pending && data.engine.pending.id !== lastSound.current) {
       lastSound.current = data.engine.pending.id;
-      if (data.settings.sound) void new Audio('screenwell://app/chime.wav').play().catch(() => {});
+      if (data.settings.sound && !isQuiet(data.settings, Date.now()))
+        void playReminderSound().catch(() => {});
     }
   }, [data]);
   const startRoutine = async (items: Exercise[]) => {
@@ -204,23 +203,6 @@ export default function App() {
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
   }, [data?.settings.onboarded, commandOpen]);
-  const runFocus = async (minutes: number | null) => {
-    if (hasStudy(data?.study)) {
-      setPage('Study session');
-      setToast('Your study session has its own timer. Use its Pause or End controls.');
-      return;
-    }
-    try {
-      setData(await window.screenwell.focus(minutes));
-      setToast(
-        minutes
-          ? 'Your focus space is open. All reminders are paused.'
-          : 'A little room to return. Reminders resumed.',
-      );
-    } catch {
-      setToast('Couldn’t update focus mode. Please try again.');
-    }
-  };
   const save = useCallback(async (s: SettingsType) => {
     setData(await window.screenwell.settings(s));
     setToast('All set. Your preferences are saved.');
@@ -283,9 +265,9 @@ export default function App() {
   if (!data.settings.onboarded)
     return (
       <Welcome
-        finish={async (name, guide) => {
-          await save({ ...data.settings, name, onboarded: true });
-          setRoute({ page: 'Study session', guide });
+        finish={async (name, guide, profilePhoto) => {
+          await save({ ...data.settings, name, profilePhoto, onboarded: true });
+          setRoute({ page: guide ? 'Study session' : 'Home', guide });
         }}
       />
     );
@@ -294,31 +276,13 @@ export default function App() {
       id: item.name,
       title: item.name,
       detail:
-        item.name === 'Overview'
-          ? 'Your focus, priorities and daily rhythm'
-          : item.name === 'Camera'
-            ? 'Optional local camera controls'
-            : `Open ${item.name.toLowerCase()}`,
-      keywords: item.name === 'Overview' ? 'home dashboard priorities plan' : 'navigate page',
+        item.name === 'Camera'
+          ? 'Optional local camera controls'
+          : `Open ${item.name.toLowerCase()}`,
+      keywords: 'navigate page',
       icon: item.icon,
       run: () => setPage(item.name),
     })),
-    {
-      id: 'focus',
-      title: 'Start 25-minute focus',
-      detail: 'Make room for your work. All reminders pause.',
-      keywords: 'pomodoro concentrate study timer',
-      icon: Play,
-      run: () => void runFocus(25),
-    },
-    {
-      id: 'resume',
-      title: 'Resume reminders',
-      detail: 'Finish focus mode and return to your rhythm.',
-      keywords: 'stop focus end pause',
-      icon: Coffee,
-      run: () => void runFocus(null),
-    },
     {
       id: 'water',
       title: 'Log a glass of water',
@@ -409,7 +373,7 @@ export default function App() {
             Settings
           </button>
           <button className="profile-button" onClick={() => setPage('Profile')}>
-            <span className="avatar">{data.settings.name[0]?.toUpperCase()}</span>
+            <Avatar name={data.settings.name} photo={data.settings.profilePhoto} />
             <span>
               <strong>{data.settings.name}</strong>
               <small>Edit profile</small>
@@ -469,7 +433,7 @@ export default function App() {
               )}
             </button>
             <button className="avatar" aria-label="Edit profile" onClick={() => setPage('Profile')}>
-              {data.settings.name[0]?.toUpperCase()}
+              <Avatar name={data.settings.name} photo={data.settings.profilePhoto} />
             </button>
           </div>
         </header>
@@ -486,7 +450,7 @@ export default function App() {
           </div>
         )}
         <main id="main" tabIndex={-1} key={page}>
-          {hasStudy(data.study) && page !== 'Study session' && (
+          {hasStudy(data.study) && page !== 'Study session' && page !== 'Home' && (
             <div className="session-active-ribbon">
               <BookOpen size={17} />
               <span>
@@ -509,13 +473,23 @@ export default function App() {
               </button>
             </div>
           )}
-          {page === 'Study session' ? (
+          {page === 'Home' ? (
+            <Home
+              data={data}
+              now={now}
+              navigate={setPage}
+              openStudy={() =>
+                setRoute({ page: 'Study session', guide: false, plan: !hasStudy(data.study) })
+              }
+            />
+          ) : page === 'Study session' ? (
             <StudySessionPage
               key={String(route.guide)}
               data={data}
               now={now}
               v={vision}
               startWithTutorial={route.guide}
+              openPlanner={route.plan}
             />
           ) : page === 'Profile' ? (
             <Profile
@@ -528,7 +502,11 @@ export default function App() {
           ) : page === 'Privacy' ? (
             <Privacy data={data} />
           ) : page === 'Desk setup' ? (
-            <Desk metrics={vision.metrics} onCamera={() => setPage('Camera')} />
+            <Desk
+              items={data.deskItems}
+              metrics={vision.metrics}
+              onCamera={() => setPage('Camera')}
+            />
           ) : page === 'Your progress' ? (
             <Progress data={data} />
           ) : page === 'Move & reset' ? (
@@ -543,28 +521,6 @@ export default function App() {
             )
           ) : page === 'Hydration' ? (
             <Hydration data={data} save={save} />
-          ) : page === 'Breaks & focus' ? (
-            <Breaks
-              data={data}
-              save={save}
-              now={now}
-              startBreak={(seconds, eye = false) => setGuided({ seconds, eye })}
-            />
-          ) : page === 'Overview' ? (
-            <Overview
-              data={data}
-              now={now}
-              metrics={vision.metrics}
-              cameraOn={vision.on}
-              navigate={setPage}
-              focus={runFocus}
-              breathe={() => setBreathing(true)}
-              eyeRest={() => {
-                setPage('Eye Rest');
-                void startRoutine([coachRoutine('eyes')[0]]);
-              }}
-              notify={setToast}
-            />
           ) : null}
         </main>
       </div>

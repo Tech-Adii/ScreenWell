@@ -30,6 +30,7 @@ test('Linux window close saves the running session and tolerates an overlapping 
       await window.screenwell.settings({ ...settings, onboarded: true, name: 'Shutdown check' });
       await window.screenwell.water();
     });
+    await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
     await page.getByRole('button', { name: 'Start session', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Pause session', exact: true })).toBeVisible();
     const sessionId = await page.evaluate(

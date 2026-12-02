@@ -22,11 +22,19 @@ export function LiveMonitor({ data, compact = false }: { data: Snapshot; compact
     >
       <div className="monitor-title">
         <Activity size={15} />
-        <strong>{m.trackingPaused ? 'Camera check paused' : 'Live camera readings'}</strong>
+        <strong>
+          {m.awaySeconds
+            ? 'Step-away detected'
+            : m.trackingPaused
+              ? 'Camera check paused'
+              : 'Live camera readings'}
+        </strong>
         <span>{m.background ? 'Background monitoring' : 'On-device processing'}</span>
       </div>
       <p className="monitor-tip" role="status">
-        {m.trackingMessage}
+        {m.awaySeconds
+          ? 'You are out of camera view. Your timer keeps running and this time is logged when you return.'
+          : m.trackingMessage}
       </p>
       <div className="monitor-values">
         <div>

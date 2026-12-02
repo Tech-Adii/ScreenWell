@@ -33,6 +33,7 @@ try {
     await window.screenwell.plan({ type: 'add', title: 'Make space for a mindful pause' });
   });
   await expect(page.getByRole('heading', { name: /Nova/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 1100));
   const skipLink = await page.locator('.skip-link').evaluate((el) => ({
     focused: el === document.activeElement,
@@ -79,27 +80,26 @@ try {
   });
   await page.getByRole('button', { name: 'End session', exact: true }).click();
   await page.getByRole('button', { name: 'Plan another session' }).click();
-  await page.getByRole('button', { name: 'Overview', exact: true }).click();
+  await page.getByRole('button', { name: 'Study session', exact: true }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: `${output}/dashboard-dark.png`,
     fullPage: true,
     animations: 'disabled',
   });
-  await page
-    .locator('.focus-hero')
-    .screenshot({ path: `${output}/focus-preview.png`, animations: 'disabled' });
   await page.getByRole('button', { name: 'Open command menu' }).click();
   await page.screenshot({ path: `${output}/command-menu.png`, animations: 'disabled' });
   await page.getByRole('button', { name: 'Close command menu' }).click();
-  await page.getByRole('button', { name: 'Take a breath', exact: true }).click();
+  await page.getByRole('button', { name: 'Open command menu' }).click();
+  await page.getByRole('combobox', { name: 'Search commands' }).fill('breathing');
+  await page.keyboard.press('Enter');
   await page.screenshot({ path: `${output}/breathing.png`, animations: 'disabled' });
   await page.getByRole('button', { name: 'Close breathing reset' }).click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page
     .locator('.appearance-studio')
     .screenshot({ path: `${output}/appearance-studio.png`, animations: 'disabled' });
-  await page.getByRole('button', { name: 'Overview', exact: true }).click();
+  await page.getByRole('button', { name: 'Study session', exact: true }).click();
   await page.evaluate(async () => {
     const { settings } = await window.screenwell.snapshot();
     await window.screenwell.settings({ ...settings, theme: 'light' });
@@ -123,7 +123,6 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [label, filename] of [
     ['Study session', 'study-profiles'],
-    ['Breaks & focus', 'breaks-focus'],
     ['Hydration', 'hydration'],
     ['Eye Rest', 'eye-rest'],
     ['Camera', 'camera-off'],

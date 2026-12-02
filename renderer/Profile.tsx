@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CameraOff, ShieldCheck, Check } from 'lucide-react';
 import { Settings } from '../shared/types';
 
+import { ProfilePhoto } from './ProfilePhoto';
 import { Toggle } from './components';
 export default function Profile({
   settings,
@@ -28,7 +29,7 @@ export default function Profile({
         name: s.name.trim(),
         onboarded: true,
         ageGroup: s.ageGroup,
-        course: s.course,
+        profilePhoto: s.profilePhoto,
         screenHours: s.screenHours,
         glasses: s.glasses,
         device: s.device,
@@ -71,15 +72,6 @@ export default function Profile({
       </div>
       <div className="form-row">
         <label>
-          Year / branch <span className="optional">optional</span>
-          <input
-            maxLength={100}
-            value={s.course}
-            placeholder="e.g. Year 2, Computer Science"
-            onChange={(e) => update('course', e.target.value)}
-          />
-        </label>
-        <label>
           Daily screen time <span className="optional">optional</span>
           <select value={s.screenHours} onChange={(e) => update('screenHours', e.target.value)}>
             <option value="">Choose an estimate</option>
@@ -92,7 +84,7 @@ export default function Profile({
       </div>
       <div className="form-row">
         <label>
-          Do you wear glasses?
+          Do you wear glasses? <span className="optional">optional</span>
           <select value={s.glasses} onChange={(e) => update('glasses', e.target.value)}>
             <option value="">Prefer not to say</option>
             <option>Yes</option>
@@ -212,16 +204,22 @@ export default function Profile({
   return (
     <div className="profile-view">
       <div className="page-title">
-        <p className="eyebrow">MAKE YOURSELF AT HOME</p>
         <h1>Your profile</h1>
-        <p>Little preferences that make ScreenWell yours.</p>
+        <p>Manage your photo and optional details.</p>
       </div>
       <section className="card form-card">
         <h2>About you</h2>
+        <ProfilePhoto
+          name={s.name}
+          photo={s.profilePhoto}
+          onChange={(photo) => update('profilePhoto', photo)}
+        />
         {identity}
         <hr />
-        <h2>Your rhythm</h2>
-        {reminders}
+        <details className="profile-reminders">
+          <summary>Reminder preferences and quiet hours</summary>
+          {reminders}
+        </details>
         <hr />
         {privacy}
         {error && (

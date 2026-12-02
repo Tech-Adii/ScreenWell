@@ -18,6 +18,7 @@ export const defaultStudyConfig: StudyConfig = {
   blinks: false,
   posture: false,
   distance: false,
+  stepAway: false,
   postureHoldSeconds: 25,
   cameraConsent: false,
 };
@@ -146,7 +147,7 @@ export function studyReady(session: StudySession): boolean {
   );
 }
 export const studyHasCamera = (config: StudyConfig) =>
-  config.blinks || config.posture || !!config.distance;
+  config.blinks || config.posture || !!config.distance || !!config.stepAway;
 export function studyNotice(
   session: StudySession,
   kind: 'rest' | 'water' | 'exercise' | 'finished',

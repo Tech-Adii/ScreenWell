@@ -80,6 +80,11 @@ export function SessionTracking({
               {session.config.posture ? 'Posture tracking selected' : 'Posture tracking off'}
             </span>
           </div>
+          {session.config.stepAway && (
+            <div className="session-check-badges">
+              <span className="selected">Step-away detection selected</span>
+            </div>
+          )}
           {session.config.distance && (
             <div className="session-check-badges">
               <span className="selected">Screen-distance tracking selected</span>
@@ -283,17 +288,19 @@ export default function StudySessionPage({
   now,
   v,
   startWithTutorial = false,
+  openPlanner = false,
 }: {
   data: Snapshot;
   now: number;
   v: VisionController;
   startWithTutorial?: boolean;
+  openPlanner?: boolean;
 }) {
   const [config, setConfig] = useState<StudyConfig>({ ...defaultStudyConfig }),
     [selectedPreset, setSelectedPreset] = useState<string | null>('balanced-study'),
     [custom, setCustom] = useState(false),
     [review, setReview] = useState(false),
-    [planning, setPlanning] = useState(startWithTutorial && !hasStudy(data.study)),
+    [planning, setPlanning] = useState((startWithTutorial || openPlanner) && !hasStudy(data.study)),
     [tourStep, setTourStep] = useState<number | null>(startWithTutorial ? 0 : null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState('');
@@ -309,7 +316,13 @@ export default function StudySessionPage({
     if (key !== 'cameraConsent') setSelectedPreset(null);
     setConfig((previous) => {
       const next = { ...previous, [key]: value };
-      if (key === 'blinks' || key === 'posture' || key === 'distance' || !studyHasCamera(next)) {
+      if (
+        key === 'blinks' ||
+        key === 'posture' ||
+        key === 'distance' ||
+        key === 'stepAway' ||
+        !studyHasCamera(next)
+      ) {
         next.cameraConsent = false;
       }
       return next;
@@ -694,6 +707,17 @@ export default function StudySessionPage({
             Plan another session
             <ArrowRight size={16} />
           </button>
+          <button
+            className="secondary"
+            onClick={() => {
+              setPlanning(true);
+              setSelectedPreset(null);
+              setCustom(![60, 120, 180].includes(session.config.studyMinutes));
+              setConfig({ ...session.config, cameraConsent: false });
+            }}
+          >
+            Repeat this plan
+          </button>
         </section>
       </div>
     );
@@ -780,7 +804,7 @@ export default function StudySessionPage({
           <p className="small-print muted">
             {needsCamera
               ? 'Camera checks selected. Review your choices and permission under Customize session.'
-              : 'Camera off. Customize your session to add blink, posture or distance checks.'}
+              : 'Camera off. Customize your session to add step-away detection or other camera checks.'}
           </p>
         </section>
         <section className="plan-preview" aria-label="Study plan preview">
@@ -888,6 +912,12 @@ export default function StudySessionPage({
                   </p>
                 </div>
               </div>
+              <Toggle
+                label="Detect when I step away"
+                description="Use the camera to log time out of view. Requires no calibration."
+                checked={!!config.stepAway}
+                onChange={(value) => update('stepAway', value)}
+              />
               <Toggle
                 label="Count my blinks"
                 description="Count observed blinks and check blink rhythm on this device."

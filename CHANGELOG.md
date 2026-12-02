@@ -1,5 +1,23 @@
 # ScreenWell changelog
 
+## 1.19.0 — Home dashboard
+
+- Home opens after setup and on later launches. See today’s activity, a seven-day study chart and shortcuts to daily tools.
+- Plan a session from Home or reopen the current session with its time remaining.
+
+## 1.18.0 — Step-away detection and study analytics
+
+- Detect sustained absences even after a head turn and show a live step-away status. Camera-enabled sessions still run on their planned timers.
+- Log one or two glasses, undo manual entries, and see a seven-day hydration chart.
+- Review study sessions and time out of camera view over up to 30 days, and reuse a previous study plan.
+
+## 1.17.0 — Simplified study workspace
+
+- Open directly to Study session with Progress beside it. Removed Overview and the separate Breaks & Focus page.
+- Choose an optional local profile photo and keep a reusable desk checklist.
+- Added a chime preview and enabled gentle reminder sounds by default for new profiles.
+- Redesigned PDF progress reports and tightened posture calibration checks.
+
 ## 1.16.0 — Study workspace refresh
 
 - Grouped navigation by task and refreshed the light and dark layouts using the selected palette.

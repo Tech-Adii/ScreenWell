@@ -20,6 +20,11 @@ export function seedDemo(store: Store, settings: Settings) {
       );
       store.log('blink-rate', 10 + ((n + ago) % 8), 'DEMO: sample blinks', at + n * 45 * 60000);
     }
+    store.log('study-session-started', 60, 'DEMO: study plan', at);
+    if (ago % 3 !== 1)
+      store.log('study-session-complete', 60, 'DEMO: completed plan', at + 110 * 60000);
+    if (ago % 2 === 0)
+      store.log('study-away', 40 + ago * 20, 'DEMO: time out of view', at + 35 * 60000);
     store.log('focus-complete', 25 + (ago % 3) * 15, 'DEMO: sample focus', at + 90 * 60000);
   }
 }

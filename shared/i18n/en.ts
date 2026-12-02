@@ -11,6 +11,7 @@ export const en = {
   cameraPrivacy: 'Video stays on your computer. Nothing is saved or sent anywhere.',
   exerciseSafety: 'Stop if you feel pain. This is general wellness guidance, not medical advice.',
   navigation: {
+    Home: 'Home',
     'Study session': 'Study session',
     Overview: 'Overview',
     'Breaks & focus': 'Breaks & focus',

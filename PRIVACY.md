@@ -9,7 +9,8 @@ The SQLite database is `screenwell.sqlite` inside Electron's ScreenWell user-dat
 - Name and optional profile answers, reminder/accessibility preferences, explicit camera consent, numerical calibration, scheduler deadlines and focus state.
 - Timestamped water logs, reminder choices, completed breaks/exercises/focus sessions, breathing-session completions and posture check-ins.
 - Numerical blink-rate and posture summaries, at most every 15 seconds while a clear face is observed.
-- Daily priority text, completion and personal focus goals, scoped to each local day. Command-menu queries are not saved or transmitted.
+- Optional profile photo, resized before saving, and desk checklist text and completion. ScreenWell keeps these on your device.
+- Prior daily plans and focus goals from earlier versions. Command-menu queries stay in memory.
 - Saved study profile names, study and break timing, reminder preferences and selected camera checks. Each session asks for fresh camera permission. Deleting all app data also removes saved study profiles.
 - User-written feedback, saved locally for the next design-thinking cycle.
 - The latest guided study plan, selected camera checks, session-only numeric calibration, remaining time, observed blink total and posture average. These support progress and paused recovery. Unselected checks are not computed, saved or used for session alerts. Camera summaries are collected only during study blocks, not rests or exercise.
@@ -39,7 +40,7 @@ The privacy screen reports blocked request attempts. It does not invent a networ
 
 **Your progress** exports CSV or PDF to a user-chosen local path. PDFs use a bundled font. CSV cells are quoted and formula prefixes are neutralised. Exported files are outside the app's history and remain until you delete them yourself.
 
-**Profile → Delete all my data** asks once, then deletes profile, daily priorities and focus goals, events, calibration, and local feedback; clears SQLite WAL contents; vacuums the database; disables start-with-Windows; stops the camera; and returns to onboarding. It cannot erase copies in exports, backups, or operating-system storage snapshots. Demo data uses an in-memory database and cannot overwrite personal history. Deleting all data while in demo also clears the personal database.
+**Profile → Delete all my data** asks once, then deletes your profile and optional photo, desk checklist, prior daily plans, events, calibration, and local feedback; clears SQLite WAL contents; vacuums the database; disables start-with-Windows; stops the camera; and returns to onboarding. It cannot erase copies in exports, backups, or operating-system storage snapshots. Demo data uses an in-memory database and cannot overwrite personal history. Deleting all data while in demo also clears the personal database.
 
 Feedback is never sent to anyone. You can view local feedback in SQLite if you choose; no service receives it. No special-category inferences are made from optional demographic answers.
 

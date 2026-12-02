@@ -50,7 +50,7 @@ export interface Settings {
   onboarded: boolean;
   name: string;
   ageGroup: string;
-  course: string;
+  profilePhoto: string | null;
   screenHours: string;
   glasses: string;
   device: string;
@@ -149,6 +149,7 @@ export interface LiveMonitor {
   at: number;
   fresh: boolean;
   trackingPaused?: boolean;
+  awaySeconds?: number;
   trackingMessage?: string;
   background: boolean;
   cameraOn: boolean;
@@ -187,6 +188,7 @@ export interface Snapshot {
   privacy: PrivacyStatus;
   demo: boolean;
   plan: DailyPlan;
+  deskItems: Priority[];
   study: StudySession | null;
   studyPresets: StudyPreset[];
   monitor?: LiveMonitor;
@@ -208,6 +210,7 @@ export interface StudyConfig {
   posture: boolean;
   postureHoldSeconds: number;
   distance?: boolean;
+  stepAway?: boolean;
   cameraConsent: boolean;
 }
 export type StudyPlanConfig = Omit<StudyConfig, 'cameraConsent'>;
@@ -271,11 +274,10 @@ export interface DailyPlan {
   tasks: Priority[];
   focusGoal: number;
 }
-export type PlanAction =
-  | { type: 'add'; title: string }
-  | { type: 'toggle'; id: string }
-  | { type: 'remove'; id: string }
-  | { type: 'goal'; minutes: number };
+export const deskItemLimit = 20;
+export type ChecklistAction =
+  { type: 'add'; title: string } | { type: 'toggle'; id: string } | { type: 'remove'; id: string };
+export type PlanAction = ChecklistAction | { type: 'goal'; minutes: number };
 export type ReminderAction = 'now' | 'snooze5' | 'snooze10' | 'snooze15' | 'skip' | 'off';
 export interface ScreenWellAPI {
   platform: 'darwin' | 'win32' | 'linux' | 'other';
@@ -284,6 +286,7 @@ export interface ScreenWellAPI {
   speak(text: string | null): Promise<void>;
   onSpeak(callback: (text: string | null) => void): () => void;
   plan(action: PlanAction): Promise<Snapshot>;
+  deskChecklist(action: ChecklistAction): Promise<Snapshot>;
   startStudy(config: StudyConfig): Promise<Snapshot>;
   studyPreset(action: StudyPresetAction): Promise<Snapshot>;
   studyAction(action: StudyAction): Promise<Snapshot>;
@@ -291,7 +294,8 @@ export interface ScreenWellAPI {
   calibration(update: CalibrationUpdate): Promise<Snapshot>;
   focus(minutes: number | null): Promise<Snapshot>;
   reminder(action: ReminderAction, expectedId?: string): Promise<Snapshot>;
-  water(): Promise<Snapshot>;
+  water(glasses?: number): Promise<Snapshot>;
+  undoWater(id: number): Promise<Snapshot>;
   event(
     type: 'break-complete' | 'posture-check' | 'exercise-complete' | 'breathing-complete',
     value: number,

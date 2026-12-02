@@ -21,7 +21,7 @@ const research = [
   [
     'Space for important work',
     '70.3% skipped breaks because of focus, workload, or classes.',
-    'Important task mode pauses all reminders.',
+    'Pause your study session whenever you need to stop.',
   ],
   [
     'Camera that stays optional',
@@ -216,7 +216,7 @@ export default function Privacy({ data }: { data: Snapshot }) {
           )}
           <ol>
             <li>Show the dashboard and explain the research.</li>
-            <li>Preview a reminder. Snooze it, then show Important task mode.</li>
+            <li>Preview a reminder. Use Snooze to delay it.</li>
             <li>Log water, open a short exercise, and show the progress charts.</li>
             <li>Show privacy and export a sample report. Camera use is optional.</li>
           </ol>

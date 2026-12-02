@@ -33,6 +33,7 @@ try {
       quietEnabled: false,
     });
   });
+  await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start session', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Start session', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Pause session', exact: true })).toBeVisible();
