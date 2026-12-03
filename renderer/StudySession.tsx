@@ -32,6 +32,7 @@ import {
   studyHasCamera,
 } from '../shared/study';
 import { formatCountdown } from '../shared/wellness';
+import { storyBreakSeconds } from '../shared/break-stories';
 import { VisionController } from './useVision';
 import { Toggle } from './components';
 import ExerciseArt from './ExerciseArt';
@@ -40,6 +41,7 @@ import { LiveMonitor, BackgroundStatus } from './LiveMonitor';
 import { TutorialTip } from './Tutorial';
 import StudyProfiles from './StudyProfiles';
 import AwayRestReview from './AwayRestReview';
+import BreakStories from './BreakStories';
 const duration = (seconds: number) =>
   seconds < 60
     ? `${seconds} sec`
@@ -382,7 +384,7 @@ export default function StudySessionPage({
             <h1>Your study session, {data.settings.name}.</h1>
             <p>
               {session.config.studyMinutes} minutes of study · {session.config.blockMinutes}-minute
-              blocks · {session.config.restSeconds}-second eye rests
+              blocks · {duration(session.config.restSeconds)} eye rests
             </p>
           </div>
           <span className="session-mode-tag">
@@ -423,7 +425,7 @@ export default function StudySessionPage({
                   : step.kind === 'study'
                     ? 'Your plan will remind you to rest, drink water and move. Keep a comfortable pace.'
                     : step.kind === 'rest'
-                      ? `Stop looking at the screen. Look at something in the distance for ${session.config.restSeconds} seconds.`
+                      ? `Take ${duration(step.seconds)} to look away from the screen.`
                       : 'Follow the illustrated movements below. Posture alerts rest while you exercise.'}
             </p>
             {tip(1)}
@@ -551,6 +553,13 @@ export default function StudySessionPage({
           {error}
         </p>
         {!data.engine.pending && <AwayRestReview session={session} />}
+        {!data.engine.pending &&
+          session.status === 'running' &&
+          step.kind === 'rest' &&
+          step.seconds >= storyBreakSeconds &&
+          left > 0 && (
+            <BreakStories key={`${session.id}-${step.id}`} remainingMs={left} />
+          )}
         {session.status === 'running' && step.kind === 'exercise' && (
           <SessionExercise key={step.id} session={session} now={now} v={v} />
         )}
@@ -785,7 +794,7 @@ export default function StudySessionPage({
             <ArrowRight size={14} />
             <span>
               <Eye size={15} />
-              {config.restSeconds} sec look away
+              {duration(config.restSeconds)} look away
             </span>
           </div>
           {tip(3)}
@@ -872,11 +881,13 @@ export default function StudySessionPage({
                     value={config.restSeconds}
                     onChange={(e) => update('restSeconds', Number(e.target.value))}
                   >
-                    {[...new Set([20, 30, 60, config.restSeconds])]
+                    {[...new Set([20, 30, 60, storyBreakSeconds, config.restSeconds])]
                       .sort((a, b) => a - b)
                       .map((value) => (
                         <option key={value} value={value}>
-                          {value} seconds
+                          {value === storyBreakSeconds
+                            ? '3 minutes · includes stories'
+                            : duration(value)}
                         </option>
                       ))}
                   </select>

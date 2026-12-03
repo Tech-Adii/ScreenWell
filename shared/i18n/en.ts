@@ -18,6 +18,7 @@ export const en = {
     Hydration: 'Hydration',
     Camera: 'Camera',
     'Eye Rest': 'Eye Rest',
+    Stories: 'Stories',
     'Move & reset': 'Move & reset',
     'Your progress': 'Your progress',
     'Desk setup': 'Desk setup',

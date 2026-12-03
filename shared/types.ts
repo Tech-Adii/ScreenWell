@@ -278,7 +278,14 @@ export const deskItemLimit = 20;
 export type ChecklistAction =
   { type: 'add'; title: string } | { type: 'toggle'; id: string } | { type: 'remove'; id: string };
 export type PlanAction = ChecklistAction | { type: 'goal'; minutes: number };
-export type ReminderAction = 'now' | 'snooze5' | 'snooze10' | 'snooze15' | 'skip' | 'off';
+export type ReminderAction =
+  | 'now'
+  | 'snooze5'
+  | 'snooze10'
+  | 'snooze15'
+  | 'skip'
+  | 'off'
+  | import('./break-stories').StudyBreakChoice;
 export interface ScreenWellAPI {
   platform: 'darwin' | 'win32' | 'linux' | 'other';
   snapshot(): Promise<Snapshot>;

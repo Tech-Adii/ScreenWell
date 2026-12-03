@@ -16,6 +16,7 @@ import {
   ChevronRight,
   BookOpen,
   Eye,
+  Headphones,
 } from 'lucide-react';
 import { Snapshot, Settings as SettingsType } from '../shared/types';
 
@@ -45,7 +46,9 @@ import Settings from './Settings';
 import Breathing from './Breathing';
 import CommandMenu, { QuickCommand } from './CommandMenu';
 import StudySessionPage from './StudySession';
-import { hasStudy, studySettings, studyVisionSelection } from '../shared/study';
+import BreakStories from './BreakStories';
+import { hasStudy, studyRemaining, studySettings, studyVisionSelection } from '../shared/study';
+import { currentStudyRest, stretchBreakSeconds } from '../shared/break-stories';
 import { speakOffline, stopSpeech } from './speech';
 import { reminderSpeech } from '../shared/voice';
 type Page =
@@ -54,6 +57,7 @@ type Page =
   | 'Hydration'
   | 'Camera'
   | 'Eye Rest'
+  | 'Stories'
   | 'Move & reset'
   | 'Your progress'
   | 'Desk setup'
@@ -73,6 +77,7 @@ const navGroups = [
     label: 'Breaks & habits',
     items: [
       { name: 'Eye Rest', icon: Eye },
+      { name: 'Stories', icon: Headphones },
       { name: 'Move & reset', icon: Activity },
       { name: 'Hydration', icon: Droplets },
     ],
@@ -90,7 +95,7 @@ const nav = navGroups.flatMap<(typeof navGroups)[number]['items'][number]>((grou
 ]);
 export default function App() {
   const [data, setData] = useState<Snapshot | null>(null);
-  const [route, setRoute] = useState<{ page: Page; guide: boolean; plan?: boolean }>({
+  const [route, setRoute] = useState<{ page: Page; guide: boolean; plan?: boolean; breakId?: string }>({
     page: 'Home',
     guide: false,
   });
@@ -104,7 +109,7 @@ export default function App() {
   const [guided, setGuided] = useState<{ seconds: number; eye: boolean } | null>(null);
   const [breathing, setBreathing] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-  const [routine, setRoutine] = useState<{ id: string; items: Exercise[] } | null>(null);
+  const [routine, setRoutine] = useState<{ id: string; items: Exercise[]; breakId?: string } | null>(null);
   const bootAt = useRef(Date.now());
   const lastAccepted = useRef(0);
   const lastSound = useRef('');
@@ -147,7 +152,20 @@ export default function App() {
       .at(-1);
     if (accepted && accepted.id > lastAccepted.current) {
       lastAccepted.current = accepted.id;
-      if (['eyes', 'study-eyes', 'stretch', 'study-stretch'].includes(accepted.detail)) {
+      if (accepted.detail === 'study-story' || accepted.detail === 'study-stretch-break') {
+        const rest = currentStudyRest(data.study, Date.now());
+        if (rest && accepted.detail === 'study-story') {
+          setRoute({ page: 'Stories', guide: false, breakId: rest.id });
+        } else if (rest) {
+          const items = coachRoutine('stretch').slice(0, 4);
+          setPage('Study session');
+          setRoutine({
+            breakId: rest.id,
+            id: String(accepted.id),
+            items: items.map((item) => ({ ...item, seconds: stretchBreakSeconds / items.length })),
+          });
+        }
+      } else if (['eyes', 'study-eyes', 'stretch', 'study-stretch'].includes(accepted.detail)) {
         const eyes = accepted.detail.endsWith('eyes');
         setGuided(null);
         setPage(eyes ? 'Eye Rest' : 'Move & reset');
@@ -168,6 +186,15 @@ export default function App() {
         void playReminderSound().catch(() => {});
     }
   }, [data]);
+  const activeRest = currentStudyRest(data?.study ?? null, now);
+  const activeRestId = activeRest?.id;
+  const storyBreakId = route.breakId;
+  const stretchBreakId = routine?.breakId;
+  useEffect(() => {
+    if (storyBreakId && storyBreakId !== activeRestId)
+      setRoute({ page: 'Study session', guide: false });
+    if (stretchBreakId && stretchBreakId !== activeRestId) setRoutine(null);
+  }, [activeRestId, storyBreakId, stretchBreakId]);
   const startRoutine = async (items: Exercise[]) => {
     try {
       if (data?.study?.status === 'running') {
@@ -513,6 +540,11 @@ export default function App() {
             <Exercises data={data} start={(items) => void startRoutine(items)} />
           ) : page === 'Eye Rest' ? (
             <EyeRest start={(items) => void startRoutine(items)} />
+          ) : page === 'Stories' ? (
+            <BreakStories
+              key={route.breakId ?? 'library'}
+              remainingMs={route.breakId ? (activeRest ? studyRemaining(activeRest.session, now) : 0) : undefined}
+            />
           ) : page === 'Camera' ? (
             hasStudy(data.study) ? (
               <StudySessionPage data={data} now={now} v={vision} />
@@ -526,7 +558,7 @@ export default function App() {
       </div>
       {commandOpen && <CommandMenu commands={commands} close={() => setCommandOpen(false)} />}
       {breathing && <Breathing close={() => setBreathing(false)} />}
-      {routine && (
+      {routine && (!routine.breakId || routine.breakId === activeRestId) && (
         <RoutinePlayer
           key={routine.id}
           items={routine.items}

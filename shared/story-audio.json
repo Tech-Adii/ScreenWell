@@ -1,0 +1,422 @@
+{
+  "the-clockmaker": {
+    "en": {
+      "file": "the-clockmaker.ogg",
+      "seconds": 128
+    },
+    "hi": {
+      "file": "hi/the-clockmaker.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/the-clockmaker.ogg",
+      "seconds": 122
+    }
+  },
+  "the-library-window": {
+    "en": {
+      "file": "the-library-window.ogg",
+      "seconds": 139
+    },
+    "hi": {
+      "file": "hi/the-library-window.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/the-library-window.ogg",
+      "seconds": 122
+    }
+  },
+  "the-spare-key": {
+    "en": {
+      "file": "the-spare-key.ogg",
+      "seconds": 151
+    },
+    "hi": {
+      "file": "hi/the-spare-key.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/the-spare-key.ogg",
+      "seconds": 122
+    }
+  },
+  "bent-bench": {
+    "en": {
+      "file": "en/bent-bench.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/bent-bench.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/bent-bench.ogg",
+      "seconds": 122
+    }
+  },
+  "bus-stop-shade": {
+    "en": {
+      "file": "en/bus-stop-shade.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/bus-stop-shade.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/bus-stop-shade.ogg",
+      "seconds": 122
+    }
+  },
+  "two-maps": {
+    "en": {
+      "file": "en/two-maps.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/two-maps.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/two-maps.ogg",
+      "seconds": 122
+    }
+  },
+  "borrowed-umbrella": {
+    "en": {
+      "file": "en/borrowed-umbrella.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/borrowed-umbrella.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/borrowed-umbrella.ogg",
+      "seconds": 122
+    }
+  },
+  "chalk-line": {
+    "en": {
+      "file": "en/chalk-line.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/chalk-line.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/chalk-line.ogg",
+      "seconds": 122
+    }
+  },
+  "rice-pan": {
+    "en": {
+      "file": "en/rice-pan.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/rice-pan.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/rice-pan.ogg",
+      "seconds": 122
+    }
+  },
+  "seed-label": {
+    "en": {
+      "file": "en/seed-label.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/seed-label.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/seed-label.ogg",
+      "seconds": 122
+    }
+  },
+  "quiet-team": {
+    "en": {
+      "file": "en/quiet-team.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/quiet-team.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/quiet-team.ogg",
+      "seconds": 122
+    }
+  },
+  "cracked-cup": {
+    "en": {
+      "file": "en/cracked-cup.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/cracked-cup.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/cracked-cup.ogg",
+      "seconds": 122
+    }
+  },
+  "midnight-lamp": {
+    "en": {
+      "file": "en/midnight-lamp.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/midnight-lamp.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/midnight-lamp.ogg",
+      "seconds": 122
+    }
+  },
+  "empty-tin": {
+    "en": {
+      "file": "en/empty-tin.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/empty-tin.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/empty-tin.ogg",
+      "seconds": 122
+    }
+  },
+  "garden-gate": {
+    "en": {
+      "file": "en/garden-gate.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/garden-gate.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/garden-gate.ogg",
+      "seconds": 122
+    }
+  },
+  "sudama-rice": {
+    "en": {
+      "file": "en/sudama-rice.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/sudama-rice.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/sudama-rice.ogg",
+      "seconds": 122
+    }
+  },
+  "govardhana-shelter": {
+    "en": {
+      "file": "en/govardhana-shelter.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/govardhana-shelter.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/govardhana-shelter.ogg",
+      "seconds": 122
+    }
+  },
+  "yashoda-sky": {
+    "en": {
+      "file": "en/yashoda-sky.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/yashoda-sky.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/yashoda-sky.ogg",
+      "seconds": 122
+    }
+  },
+  "kaliya-yamuna": {
+    "en": {
+      "file": "en/kaliya-yamuna.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/kaliya-yamuna.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/kaliya-yamuna.ogg",
+      "seconds": 122
+    }
+  },
+  "damodara-rope": {
+    "en": {
+      "file": "en/damodara-rope.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/damodara-rope.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/damodara-rope.ogg",
+      "seconds": 122
+    }
+  },
+  "arjuna-focus": {
+    "en": {
+      "file": "en/arjuna-focus.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/arjuna-focus.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/arjuna-focus.ogg",
+      "seconds": 122
+    }
+  },
+  "yaksha-lake": {
+    "en": {
+      "file": "en/yaksha-lake.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/yaksha-lake.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/yaksha-lake.ogg",
+      "seconds": 122
+    }
+  },
+  "krishna-choice": {
+    "en": {
+      "file": "en/krishna-choice.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/krishna-choice.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/krishna-choice.ogg",
+      "seconds": 122
+    }
+  },
+  "bhima-tail": {
+    "en": {
+      "file": "en/bhima-tail.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/bhima-tail.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/bhima-tail.ogg",
+      "seconds": 122
+    }
+  },
+  "savitri-walk": {
+    "en": {
+      "file": "en/savitri-walk.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/savitri-walk.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/savitri-walk.ogg",
+      "seconds": 122
+    }
+  },
+  "gajendra-lotus": {
+    "en": {
+      "file": "en/gajendra-lotus.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/gajendra-lotus.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/gajendra-lotus.ogg",
+      "seconds": 122
+    }
+  },
+  "dhruva-forest": {
+    "en": {
+      "file": "en/dhruva-forest.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/dhruva-forest.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/dhruva-forest.ogg",
+      "seconds": 122
+    }
+  },
+  "prahlada-pillar": {
+    "en": {
+      "file": "en/prahlada-pillar.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/prahlada-pillar.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/prahlada-pillar.ogg",
+      "seconds": 122
+    }
+  },
+  "ocean-churning": {
+    "en": {
+      "file": "en/ocean-churning.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/ocean-churning.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/ocean-churning.ogg",
+      "seconds": 122
+    }
+  },
+  "matsya-fish": {
+    "en": {
+      "file": "en/matsya-fish.ogg",
+      "seconds": 122
+    },
+    "hi": {
+      "file": "hi/matsya-fish.ogg",
+      "seconds": 122
+    },
+    "kn": {
+      "file": "kn/matsya-fish.ogg",
+      "seconds": 122
+    }
+  }
+}

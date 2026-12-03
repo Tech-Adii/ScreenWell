@@ -44,8 +44,34 @@ for (const file of [
   'fonts/nunito-sans-400.woff2',
   'icon.png',
   'chime.wav',
+  'fonts/NotoSansDevanagari-Regular.ttf',
+  'fonts/NotoSansKannada-Regular.ttf',
 ])
   await readFile(path.join('dist/renderer', file));
+const stories = JSON.parse(await readFile('shared/stories.json', 'utf8'));
+const recordings = JSON.parse(await readFile('shared/story-audio.json', 'utf8'));
+if (stories.length !== 30 || new Set(stories.map((story) => story.id)).size !== 30)
+  throw new Error('Expected 30 distinct story titles.');
+const storyFiles = new Set();
+for (const story of stories) {
+  for (const language of ['en', 'hi', 'kn']) {
+    const text = story.translations[language];
+    const recording = recordings[story.id]?.[language];
+    if (
+      !text?.title ||
+      !text.paragraphs?.length ||
+      !recording ||
+      recording.seconds < 120 ||
+      recording.seconds > 180 ||
+      storyFiles.has(recording.file)
+    )
+      throw new Error(`Incomplete or duplicate story: ${story.id}/${language}`);
+    const clip = await readFile(path.join('dist/renderer/stories', recording.file));
+    if (clip.length < 10000 || clip.toString('ascii', 0, 4) !== 'OggS')
+      throw new Error(`Invalid story audio: ${recording.file}`);
+    storyFiles.add(recording.file);
+  }
+}
 console.log(
   'Offline build check passed: no remote runtime loads. Session network firewall is also active.',
 );

@@ -1610,3 +1610,82 @@
   margin: 0;
   justify-content: flex-start;
 }
+.break-stories {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  margin-block: 12px;
+}
+.break-story-heading,
+.break-story-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.break-story-heading h1,
+.break-story-heading p,
+.break-story-status {
+  margin: 0;
+}
+.break-story-controls {
+  align-items: end;
+  flex-wrap: wrap;
+}
+.break-story-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.break-story-controls select {
+  max-width: 100%;
+}
+.break-story-transcript {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.break-story-transcript summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.break-story-transcript p {
+  max-width: 66ch;
+  line-height: 1.65;
+}
+.break-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 12px 0;
+}
+.break-choice-grid button {
+  justify-content: flex-start;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+}
+.break-story-selection h2,
+.break-story-selection p {
+  margin: 0;
+}
+.break-story-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+@font-face {
+  font-family: 'ScreenWell Devanagari';
+  src: url('/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ScreenWell Kannada';
+  src: url('/fonts/NotoSansKannada-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.break-stories :lang(hi) {
+  font-family: 'ScreenWell Devanagari', sans-serif;
+}
+.break-stories :lang(kn) {
+  font-family: 'ScreenWell Kannada', sans-serif;
+}

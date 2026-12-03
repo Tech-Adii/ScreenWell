@@ -39,6 +39,12 @@ import {
 } from '../engine/study';
 import { hasStudy, studyCameraAllowed, studySettings, studyVisionSelection } from '../shared/study';
 import { studyHasCamera } from '../shared/study';
+import {
+  currentStudyRest,
+  storyBreakSeconds,
+  stretchBreakSeconds,
+  studyBreakChoices,
+} from '../shared/break-stories';
 import { monitorReading, MonitorPacket } from '../shared/monitor';
 import { DesktopDelivery, readWindowsNotificationSetting } from './notifications';
 import { createTaskbarCountdown } from './taskbar';
@@ -418,15 +424,37 @@ async function boot() {
         '.webp': 'image/webp',
         '.svg': 'image/svg+xml',
         '.wav': 'audio/wav',
+        '.ogg': 'audio/ogg',
+        '.ttf': 'font/ttf',
       };
-      return new Response(content, {
-        headers: {
-          'Content-Type': mime[ext] ?? 'application/octet-stream',
-          'Content-Security-Policy': csp,
-          'Cross-Origin-Opener-Policy': 'same-origin',
-          'Cross-Origin-Resource-Policy': 'same-origin',
-        },
+      const headers = new Headers({
+        'Content-Type': mime[ext] ?? 'application/octet-stream',
+        'Content-Security-Policy': csp,
+        'Cross-Origin-Opener-Policy': 'same-origin',
+        'Cross-Origin-Resource-Policy': 'same-origin',
       });
+      if (ext === '.ogg') {
+        // Chromium reads the end of an Ogg file to determine its duration and support replay.
+        headers.set('Accept-Ranges', 'bytes');
+        const range = request.headers.get('Range');
+        if (range) {
+          const parts = /^bytes=(\d*)-(\d*)$/.exec(range);
+          const last = content.length - 1;
+          const start = parts?.[1]
+            ? Number(parts[1])
+            : Math.max(0, content.length - Number(parts?.[2]));
+          const end = parts?.[1] && parts[2] ? Math.min(last, Number(parts[2])) : last;
+          if (!Number.isSafeInteger(start) || start > end) {
+            headers.set('Content-Range', `bytes */${content.length}`);
+            return new Response(null, { status: 416, headers });
+          }
+          headers.set('Content-Range', `bytes ${start}-${end}/${content.length}`);
+          headers.set('Content-Length', String(end - start + 1));
+          return new Response(content.subarray(start, end + 1), { status: 206, headers });
+        }
+        headers.set('Content-Length', String(content.length));
+      }
+      return new Response(content, { headers });
     } catch {
       return new Response('Not found', { status: 404 });
     }
@@ -736,12 +764,36 @@ async function boot() {
     return emit();
   });
   handle('reminder', (value, expectedId) => {
-    const action = z.enum(['now', 'skip', 'off', 'snooze5', 'snooze10', 'snooze15']).parse(value);
+    const action = z
+      .enum(['now', ...studyBreakChoices, 'skip', 'off', 'snooze5', 'snooze10', 'snooze15'])
+      .parse(value);
     if (
       !state.engine.pending ||
       (expectedId !== undefined && state.engine.pending.id !== expectedId)
     )
       return snapshot();
+    if (action === 'story' || action === 'stretch-break' || action === 'step-away' || action === 'rest-eyes') {
+      const reminder = state.engine.pending;
+      const now = Date.now();
+      const rest = currentStudyRest(state.study, now);
+      if (reminder.reason !== 'study-rest' || !rest || rest.session.id !== reminder.studyId)
+        return snapshot();
+      state.engine.pending = null;
+      store.log('study-break-choice', 1, action);
+      if (action === 'story' || action === 'stretch-break') {
+        const minimum = action === 'story' ? storyBreakSeconds : stretchBreakSeconds;
+        const deadline = rest.session.deadline!;
+        const extension = Math.max(0, now + minimum * 1000 - deadline);
+        rest.session.deadline = deadline + extension;
+        rest.step.seconds += Math.ceil(extension / 1000);
+        store.log('reminder-accepted', 1, `study-${action}`);
+        if (win.isMinimized()) win.restore();
+        win.show();
+      }
+      persist();
+      void syncPopup();
+      return emit();
+    }
     const type = state.engine.pending?.type;
     if (
       action === 'now' &&

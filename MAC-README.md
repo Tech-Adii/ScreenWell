@@ -3,12 +3,12 @@
 ## Install the preview
 
 1. Open **Apple menu → About This Mac** and check **Chip** or **Processor**.
-2. Download the matching `.pkg`. [Apple Silicon installer](https://github.com/Tech-Adii/ScreenWell/releases/download/v1.19.0/ScreenWell-1.19.0-mac-arm64.pkg) · [Intel installer](https://github.com/Tech-Adii/ScreenWell/releases/download/v1.19.0/ScreenWell-1.19.0-mac-x64.pkg)
+2. Download the matching `.pkg`. [Apple Silicon installer](https://github.com/Tech-Adii/ScreenWell/releases/download/v1.20.0/ScreenWell-1.20.0-mac-arm64.pkg) · [Intel installer](https://github.com/Tech-Adii/ScreenWell/releases/download/v1.20.0/ScreenWell-1.20.0-mac-x64.pkg)
 3. Open the package and follow macOS Installer's prompts. Then open **ScreenWell** from **Applications**.
 
 GitHub requires access to this private repository. The installers contain ad-hoc signed apps and may be blocked on computers that require Apple notarization. [Apple Developer ID and notarization](https://developer.apple.com/developer-id/)
 
-If your Mac is already running ScreenWell, quit it before running the installer. The Mac release also has disk images with drag-to-Applications setup. [Mac release](https://github.com/Tech-Adii/ScreenWell/releases/tag/v1.19.0)
+If your Mac is already running ScreenWell, quit it before running the installer. The Mac release also has disk images with drag-to-Applications setup. [Mac release](https://github.com/Tech-Adii/ScreenWell/releases/tag/v1.20.0)
 
 ## Build on a Mac
 

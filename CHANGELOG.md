@@ -1,5 +1,11 @@
 # ScreenWell changelog
 
+## 1.20.0 — Multilingual story breaks
+
+- Open Stories from the sidebar to browse 30 stories narrated in English, Hindi and Kannada. All 90 recordings and transcripts are available offline.
+- Choose a moral story, a Krishna story, a Mahabharata retelling, a Purana retelling or a random selection.
+- Choose how to spend a scheduled break. Step away, rest your eyes, start a guided stretch or listen to a story.
+
 ## 1.19.0 — Home dashboard
 
 - Home opens after setup and on later launches. See today’s activity, a seven-day study chart and shortcuts to daily tools.

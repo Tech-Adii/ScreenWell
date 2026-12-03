@@ -65,6 +65,24 @@ try {
   expect(afterGuide.study).toMatchObject({ id: sessionId, status: 'running' });
   expect(afterGuide.privacy.cameraOn).toBe(false);
   await page.getByRole('button', { name: 'End session', exact: true }).click();
+  await page.getByRole('button', { name: 'Stories', exact: true }).click();
+  const language = page.getByRole('combobox', { name: 'Language', exact: true });
+  const storyAudio = page.locator('.break-stories audio');
+  for (const locale of ['en', 'hi', 'kn']) {
+    await language.selectOption(locale);
+    await expect(
+      page.getByRole('combobox', { name: 'Story', exact: true }).locator('option'),
+    ).toHaveCount(31);
+    await page.getByRole('button', { name: 'Play a random story', exact: true }).click();
+    await expect.poll(() => storyAudio.evaluate((clip) => clip.currentTime)).toBeGreaterThan(0);
+    const length = await storyAudio.evaluate((clip) => clip.duration);
+    expect(length).toBeGreaterThanOrEqual(120);
+    expect(length).toBeLessThanOrEqual(180);
+    await page.getByRole('button', { name: 'Stop story', exact: true }).click();
+    await expect(
+      page.getByRole('button', { name: 'Play a random story', exact: true }),
+    ).toBeEnabled();
+  }
   await page.getByRole('button', { name: 'Home', exact: true }).click();
   await page.getByRole('button', { name: 'Plan a study session', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start session', exact: true })).toBeEnabled();
@@ -109,6 +127,7 @@ try {
         studySession: true,
         compactLightAndDark: true,
         offlineReload: true,
+        offlineStoryLanguages: ['en', 'hi', 'kn'],
         localModels: true,
         cameraOff: true,
         waterLogged: true,

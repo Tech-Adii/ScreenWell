@@ -6,6 +6,7 @@ import path from 'node:path';
 import { Store } from '../../data/store';
 import { defaults } from '../../shared/defaults';
 import { defaultStudyConfig } from '../../shared/study';
+import { storyBreakSeconds, stretchBreakSeconds } from '../../shared/break-stories';
 import { createStudy } from '../../engine/study';
 import type { StudySession, TrackingQuality } from '../../shared/types';
 import { useTestCamera } from './camera-fixture';
@@ -36,6 +37,87 @@ async function launch(seed: boolean | ((session: StudySession) => void) = false)
   await page.getByRole('button', { name: 'Study session', exact: true }).click();
   return { app, page, dir };
 }
+test('the multilingual library is in the sidebar and timed stories stop with the break', async () => {
+  const { app, page } = await launch(true);
+  try {
+    await page.context().setOffline(true);
+    await page.getByRole('button', { name: 'Stories', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Stories', exact: true })).toBeVisible();
+    const language = page.getByRole('combobox', { name: 'Language', exact: true });
+    for (const voice of ['en', 'hi', 'kn']) {
+      await language.selectOption(voice);
+      await expect(
+        page.getByRole('combobox', { name: 'Story', exact: true }).locator('option'),
+      ).toHaveCount(31);
+    }
+    await page.getByRole('button', { name: 'Study session', exact: true }).click();
+    await page.getByRole('button', { name: 'Resume study session' }).click();
+    const choices = page.getByRole('group', { name: 'Choose a break activity' });
+    await expect(choices.getByRole('button', { name: 'Step away' })).toBeVisible();
+    await expect(choices.getByRole('button', { name: 'Rest my eyes' })).toBeVisible();
+    await expect(choices.getByRole('button', { name: /Stretch/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Listen to a story' }).click();
+    await expect(page.getByRole('heading', { name: 'Story break' })).toBeVisible();
+    const snapshot = () => page.evaluate(() => window.screenwell.snapshot());
+    const chosenBreak = (await snapshot()).study!;
+    expect(chosenBreak.config.restSeconds).toBe(30);
+    expect(chosenBreak.steps[chosenBreak.index].seconds).toBeGreaterThanOrEqual(storyBreakSeconds);
+    const audio = page.locator('.break-stories audio');
+    expect(await audio.evaluate((element: HTMLAudioElement) => element.paused)).toBe(true);
+    await expect(page.getByRole('button', { name: 'Play a random story' })).toBeDisabled();
+    await language.selectOption('hi');
+    await page.getByRole('combobox', { name: 'Category' }).selectOption('krishna');
+    await page.getByRole('button', { name: 'Play a random story' }).click();
+    await expect(page.getByRole('button', { name: 'Stop story' })).toBeVisible();
+    await expect(page.getByText(/Retelling from Śrīmad Bhāgavatam 10\./)).toBeVisible();
+    expect(await audio.evaluate((element: HTMLAudioElement) => element.src)).toContain(
+      '/stories/hi/',
+    );
+    await expect
+      .poll(() => audio.evaluate((element: HTMLAudioElement) => element.currentTime))
+      .toBeGreaterThan(0);
+    const duration = await audio.evaluate((element: HTMLAudioElement) => element.duration);
+    expect(duration).toBeGreaterThanOrEqual(120);
+    expect(duration).toBeLessThanOrEqual(180);
+    await page.getByRole('button', { name: 'Stop story' }).click();
+    await expect
+      .poll(() => audio.evaluate((element: HTMLAudioElement) => element.paused))
+      .toBe(true);
+    await language.selectOption('kn');
+    await page.getByRole('combobox', { name: 'Category' }).selectOption('moral');
+    await page.getByRole('button', { name: 'Play a random story' }).click();
+    await expect(page.getByRole('button', { name: 'Stop story' })).toBeVisible();
+    expect(await audio.evaluate((element: HTMLAudioElement) => element.src)).toContain(
+      '/stories/kn/',
+    );
+    const playingAudio = await audio.elementHandle();
+    await page.evaluate(() => window.screenwell.studyAction({ type: 'skip' }));
+    await expect(page.getByRole('heading', { name: 'Story break' })).toHaveCount(0);
+    expect(await playingAudio!.evaluate((element) => (element as HTMLAudioElement).paused)).toBe(
+      true,
+    );
+  } finally {
+    await app.close();
+  }
+});
+test('the scheduled stretch choice keeps the break timer running', async () => {
+  const { app, page } = await launch(true);
+  try {
+    await page.getByRole('button', { name: 'Resume study session' }).click();
+    await page.getByRole('button', { name: 'Stretch · 2 min', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Guided exercise' })).toBeVisible();
+    const snapshot = () => page.evaluate(() => window.screenwell.snapshot());
+    const active = (await snapshot()).study!;
+    expect(active.status).toBe('running');
+    expect(active.steps[active.index].kind).toBe('rest');
+    expect(active.steps[active.index].seconds).toBeGreaterThanOrEqual(stretchBreakSeconds);
+    await page.evaluate(() => window.screenwell.studyAction({ type: 'skip' }));
+    await expect(page.getByRole('dialog', { name: 'Guided exercise' })).toHaveCount(0);
+    expect((await snapshot()).study?.steps[active.index + 1].kind).toBe('study');
+  } finally {
+    await app.close();
+  }
+});
 test('Windows taskbar countdown advances while the study window is minimized', async () => {
   test.skip(process.platform !== 'win32', 'Windows taskbar integration');
   const { app, page } = await launch();
@@ -151,6 +233,10 @@ test('study wizard, previewed schedule, camera-free pause/resume, saved recovery
       .click();
     await page.getByText('Customize session', { exact: true }).click();
     await page.getByRole('combobox', { name: 'Session exercise frequency' }).selectOption('30');
+    const eyeRest = page.getByRole('combobox', { name: 'Session eye-rest duration' });
+    await eyeRest.selectOption(String(storyBreakSeconds));
+    await expect(page.locator('.session-review-facts')).toContainText('73 min including resets');
+    await eyeRest.selectOption('30');
     await expect(page.locator('.session-review-facts')).toContainText('3 look-away rests');
     await expect(page.locator('.session-review-facts')).toContainText('2 exercise breaks');
     await expect(page.locator('.session-review-facts')).toContainText(

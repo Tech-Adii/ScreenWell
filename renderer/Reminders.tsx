@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Coffee, Droplets, Eye, Activity, X, Clock3, ScanFace } from 'lucide-react';
+import { Coffee, Droplets, Eye, Activity, X, Clock3, Headphones, Footprints, ScanFace } from 'lucide-react';
 import { Snapshot, ReminderAction } from '../shared/types';
 import { defaults, labels } from '../shared/defaults';
 import { useAppearance } from './useAppearance';
@@ -10,6 +10,7 @@ import { studySettings } from '../shared/study';
 import ReminderGuide from './ReminderGuide';
 import { reminderSpeech } from '../shared/voice';
 import AwayRestReview from './AwayRestReview';
+import { currentStudyRest } from '../shared/break-stories';
 function SessionReminderArt({ kind }: { kind: string }) {
   return (
     <div className={`session-reminder-art art-${kind}`} aria-hidden="true">
@@ -60,6 +61,7 @@ export function ReminderCard({
   if (!r) return null;
   const action = (choice: ReminderAction) =>
     void window.screenwell.reminder(choice, r.id).then(onUpdate);
+  const pickBreak = r.reason === 'study-rest' && currentStudyRest(data.study, now);
   const session = r.source === 'session',
     kind =
       r.reason === 'study-water'
@@ -91,7 +93,7 @@ export function ReminderCard({
         exercise: `You’ve completed another ${data.study?.config.exerciseEveryMinutes ?? 60} minutes of study. Step away for a short walk or follow this gentle movement break.`,
         finished:
           'Your planned study time is up. Step away from the screen and take a little time for yourself.',
-        rest: `Stop looking at the screen. Look at something in the distance for ${data.study?.config.restSeconds ?? 30} seconds.`,
+        rest: 'How would you like to spend this break?',
       }[kind]
     : r.reason === 'distance'
       ? `You’ve been closer than your calibrated position for ${studySettings(data.settings, data.study).distanceHoldSeconds} seconds. Gently sit back and give yourself a little more space.`
@@ -170,7 +172,24 @@ export function ReminderCard({
           {voiceStatus ||
             'Voice uses an installed offline English system voice. Written steps are always available.'}
         </small>
-        {(r.type === 'eyes' || r.type === 'stretch') && (
+        {pickBreak && (
+          <div className="break-choice-grid" role="group" aria-label="Choose a break activity">
+            <button className="secondary" onClick={() => action('step-away')}>
+              <Footprints size={16} aria-hidden="true" /> Step away
+            </button>
+            <button className="secondary" onClick={() => action('rest-eyes')}>
+              <Eye size={16} aria-hidden="true" /> Rest my eyes
+            </button>
+            <button className="secondary" onClick={() => action('stretch-break')}>
+              <Activity size={16} aria-hidden="true" /> Stretch · 2 min
+            </button>
+            <button className="primary" onClick={() => action('story')}>
+              <Headphones size={16} aria-hidden="true" /> Listen to a story
+            </button>
+          </div>
+        )}
+        {pickBreak && <p className="session-reminder-caption">A story gives you up to 3 minutes from now.</p>}
+        {!pickBreak && (r.type === 'eyes' || r.type === 'stretch') && (
           <ReminderGuide key={r.id} eyes={r.type === 'eyes'} voice={data.settings.voice} />
         )}
         {r.source === 'vision' && <LiveMonitor data={data} compact />}
@@ -189,7 +208,7 @@ export function ReminderCard({
             <span>{kind === 'rest' ? 'look-away rest' : 'gentle movement'}</span>
           </div>
         )}
-        {session && (
+        {session && !pickBreak && (
           <p className="session-reminder-caption">
             {r.type === 'eyes' || r.type === 'stretch'
               ? 'Starting exercises pauses your study plan. Resume your session when ready. Snooze or dismiss leaves its timer running.'
@@ -199,7 +218,7 @@ export function ReminderCard({
       </div>
       <div className="reminder-footer">
         <div className="reminder-actions">
-          <button className="primary" onClick={() => action('now')}>
+          <button className={pickBreak ? 'secondary' : 'primary'} onClick={() => action('now')}>
             {r.type === 'eyes'
               ? 'Start eye exercises'
               : r.type === 'stretch'

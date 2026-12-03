@@ -1,0 +1,941 @@
+[
+  {
+    "id": "the-clockmaker",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Clockmaker’s Kite",
+        "paragraphs": [
+          "Every Saturday, Mina carried her grandfather a cup of tea while he repaired clocks. He could hear a loose spring from across the room. He could also, Mina discovered, forget his tea until it was cold.",
+          "One windy morning, she put the cup down and spread a torn kite on his workbench. “Can you fix this?” she asked.",
+          "Her grandfather turned the kite over. The paper was split beside the crossbar. “We can,” he said. “But first, show me what the wind did.”",
+          "They went outside. Mina held a scrap of paper above her head. It pulled to the left. A moment later, it fluttered back toward her wrist. She tried at the gate, then beside the wall. Behind the wall, the paper hung almost still.",
+          "“I kept pulling harder,” she said. “I thought the kite needed more string.”",
+          "Her grandfather nodded. “Now you know another spot to try.”",
+          "Back inside, they mended the tear with thin paper. Mina reached for the kite before the glue had set. Her grandfather slid the tea tray between them. This time, they both drank while it was warm.",
+          "At the park, Mina walked to the open side of the field. She waited for the wind to steady, then let out a little string. The kite rose and dipped. She let her hand follow it instead of tugging. A moment later it climbed above the trees.",
+          "In the grass, her grandfather was trying to hang the empty spool from his coat button. He missed twice. Mina laughed, and he bowed as if he had meant to put on a show.",
+          "They stayed there until the shadows reached the path. Back at the shop, the kettle clicked off. Mina put out two cups. This time, her grandfather turned away from the clocks before she had to call him."
+        ],
+        "legacy": true
+      },
+      "hi": {
+        "title": "घड़ीसाज़ की पतंग",
+        "paragraphs": [
+          "मीना हर शनिवार अपने दादा के लिए चाय लाती थी जब वे घड़ियाँ ठीक करते थे। हवा वाले एक दिन वह फटी पतंग भी लाई। दादा ने पूछा कि हवा ने क्या किया था। फाटक के पास कागज़ बाईं ओर खिंचा, लेकिन दीवार की ओट में लगभग स्थिर रहा।",
+          "दोनों ने पतंग जोड़ी और गोंद सूखने तक इंतज़ार किया। मीना समय से पहले पतंग उठाने वाली थी। दादा ने उनके बीच चाय की थाली रख दी। उस दिन दोनों ने गरम चाय पी।",
+          "मैदान में मीना ने खुली जगह चुनी और हाथ को हवा के साथ चलने दिया। पतंग पेड़ों के ऊपर उठी। लौटते समय उसे याद आया कि असली मरम्मत दुकान के बाहर शुरू हुई थी।"
+        ]
+      },
+      "kn": {
+        "title": "ಗಡಿಯಾರಗಾರನ ಗಾಳಿಪಟ",
+        "paragraphs": [
+          "ಮೀನಾ ಪ್ರತಿ ಶನಿವಾರ ಗಡಿಯಾರ ಸರಿಪಡಿಸುತ್ತಿದ್ದ ತನ್ನ ತಾತನಿಗೆ ಚಹಾ ತರುತ್ತಿದ್ದಳು. ಗಾಳಿ ಇದ್ದ ಒಂದು ದಿನ ಹರಿದ ಗಾಳಿಪಟವನ್ನೂ ತಂದಳು. ಗಾಳಿ ಏನು ಮಾಡಿತೆಂದು ತಾತ ಕೇಳಿದರು. ಗೇಟಿನ ಬಳಿ ಕಾಗದ ಎಡಕ್ಕೆ ಎಳೆಯಿತು. ಗೋಡೆಯ ಮರೆಯಲ್ಲಿ ಅದು ಬಹುತೇಕ ಸುಮ್ಮನಿತ್ತು.",
+          "ಇಬ್ಬರೂ ಹರಿದ ಭಾಗವನ್ನು ಅಂಟಿಸಿ ಒಣಗಲು ಕಾದರು. ಮೀನಾ ಗಾಳಿಪಟವನ್ನು ಬೇಗ ಎತ್ತಿಕೊಳ್ಳಲು ಹೊರಟಳು. ತಾತ ಅವರಿಬ್ಬರ ನಡುವೆ ಚಹಾದ ತಟ್ಟೆಯನ್ನಿಟ್ಟರು. ಆ ದಿನ ಚಹಾ ಬಿಸಿಯಾಗಿರುವಾಗಲೇ ಕುಡಿದರು.",
+          "ಮೈದಾನದಲ್ಲಿ ಮೀನಾ ತೆರೆದ ಜಾಗ ಆರಿಸಿ ಗಾಳಿಯ ಜೊತೆಗೆ ಕೈ ಸಾಗಲು ಬಿಟ್ಟಳು. ಪಟ ಮರಗಳ ಮೇಲೆ ಏರಿತು. ಮನೆಗೆ ಹೋಗುವಾಗ ಅದರ ದುರಸ್ತಿ ಅಂಗಡಿಯ ಹೊರಗೇ ಆರಂಭವಾಗಿತ್ತು ಎಂದು ನೆನಪಿಸಿಕೊಂಡಳು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "the-library-window",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Library Window",
+        "paragraphs": [
+          "On the first rainy day of term, Leela found a folded paper boat on the library windowsill. Someone had written three words on its sail. “For the puddle.”",
+          "Below the window, rain had turned a shallow dip in the courtyard into a little lake. Leela pictured the boat sailing there, then pictured its paper going soft in ten seconds. She left it where it was.",
+          "The next afternoon, there were two boats. The smaller one had a blue stripe and a note tucked beneath it. “The big one needs company.”",
+          "Leela had been coming to the library alone since her friend changed schools. She liked the quiet, but sometimes she set her bag on the chair next to hers before she remembered why.",
+          "She took an old timetable from her pocket and folded it into a third boat. It leaned badly to one side. On the sail, she wrote, “This one might need help.”",
+          "The next day, a boy at the window was trying to balance a pencil along the crooked boat. He looked up and said, “It needs a smaller sail. Want to try?”",
+          "They spent five minutes making a better boat. His name was Arun. He said he had started leaving them when the rain canceled his afternoon cricket practice.",
+          "By Friday, the courtyard was dry. Leela and Arun put their boats on the sill in a row. A younger student paused on her way past. “Are these for anyone?” she asked.",
+          "“Yes,” Leela said. “Can you fold one?” The student sat down and showed them a shape with two sails. It used every corner of the page.",
+          "That afternoon, when Leela reached her usual table, she put her bag under the chair. She left the seat beside her free."
+        ],
+        "legacy": true
+      },
+      "hi": {
+        "title": "पुस्तकालय की खिड़की",
+        "paragraphs": [
+          "लीला को पुस्तकालय की खिड़की पर कागज़ की नाव मिली। किसी ने उस पर लिखा था कि वह पानी के गड्ढे के लिए है। अगले दिन नीली पट्टी वाली दूसरी नाव आई। लीला ने अपनी पुरानी समय-सारणी से तीसरी नाव बनाई जो एक ओर झुकी हुई थी।",
+          "अगली दोपहर अरुण उस नाव को पेंसिल से संतुलित करने की कोशिश कर रहा था। दोनों ने साथ मिलकर बेहतर नाव बनाई। बारिश ने अरुण का क्रिकेट अभ्यास रद्द कर दिया था, इसलिए उसने नावें बनानी शुरू की थीं।",
+          "आँगन सूख गया, तो उन्होंने नावें खिड़की पर सजा दीं। एक छोटी छात्रा ने उन्हें दो पाल वाली नाव बनाना सिखाया। अपनी मेज़ पर लीला ने बस्ता नीचे रखा और बगल की कुर्सी खाली छोड़ दी।"
+        ]
+      },
+      "kn": {
+        "title": "ಗ್ರಂಥಾಲಯದ ಕಿಟಕಿ",
+        "paragraphs": [
+          "ಲೀಲಾಗೆ ಗ್ರಂಥಾಲಯದ ಕಿಟಕಿಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಕಾಗದದ ದೋಣಿ ಸಿಕ್ಕಿತು. ಅದು ನೀರಿನ ಗುಂಡಿಗೆ ಎಂದು ಯಾರೋ ಬರೆದಿದ್ದರು. ಮರುದಿನ ನೀಲಿ ಪಟ್ಟಿಯ ಎರಡನೇ ದೋಣಿ ಬಂತು. ಲೀಲಾ ಹಳೆಯ ವೇಳಾಪಟ್ಟಿಯಿಂದ ಒಂದು ಬದಿಗೆ ವಾಲಿದ ಮೂರನೇ ದೋಣಿ ಮಾಡಿದಳು.",
+          "ಮರುದಿನ ಅರುಣ ಆ ದೋಣಿಯನ್ನು ಪೆನ್ಸಿಲ್‌ನಿಂದ ಸಮತೋಲನ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದನು. ಇಬ್ಬರೂ ಸೇರಿ ಉತ್ತಮ ದೋಣಿ ಮಾಡಿದರು. ಮಳೆಯಿಂದ ಕ್ರಿಕೆಟ್ ಅಭ್ಯಾಸ ರದ್ದಾದಾಗ ಅರುಣ ದೋಣಿ ಮಾಡತೊಡಗಿದ್ದನು.",
+          "ಅಂಗಳ ಒಣಗಿದಾಗ ದೋಣಿಗಳನ್ನು ಕಿಟಕಿಯ ಮೇಲೆ ಸಾಲಾಗಿ ಇಟ್ಟರು. ಒಬ್ಬ ಚಿಕ್ಕ ವಿದ್ಯಾರ್ಥಿನಿ ಎರಡು ಹಾಯಿ ಇರುವ ದೋಣಿ ಮಾಡಲು ಕಲಿಸಿದಳು. ಲೀಲಾ ತನ್ನ ಚೀಲವನ್ನು ನೆಲದ ಮೇಲೆ ಇಟ್ಟು ಪಕ್ಕದ ಕುರ್ಚಿಯನ್ನು ಖಾಲಿ ಬಿಟ್ಟಳು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "the-spare-key",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Spare Key",
+        "paragraphs": [
+          "Rohan found the key while sweeping the steps outside his aunt’s bicycle shop. It was small and brass, with a loop of faded green thread. He put it beside the cash box and made a sign. “Found a key.”",
+          "The first person to ask about it was a delivery rider. Her missing key was silver. The second was a child who wanted it to open a treasure chest. The child had no chest yet, but spoke confidently about finding one.",
+          "By closing time the key was still there. Rohan’s aunt picked it up and turned it in her hand.",
+          "“I’ve seen that thread,” she said. Across the lane, a man named Iqbal was watering the plants outside an old tea stall. Every morning, he tied the stems of his tomato plants with green thread from a wooden spool.",
+          "Rohan carried the key across. Iqbal checked his pockets, then laughed. “My cupboard key. I thought I’d left it at home.”",
+          "He led Rohan inside and opened a narrow drawer. It held a dented tin and a stack of old photographs. One showed a boy standing beside a red bicycle. The bicycle looked almost new, but a length of cord held the seat in place.",
+          "“That was mine,” said Iqbal. “Your aunt found me a bolt that fit. I was too proud to ask at first, so she said she needed someone to test the seat.”",
+          "Rohan looked across at the shop. His aunt had already turned off the sign, but she was still outside, holding a pump for the delivery rider.",
+          "Before Rohan left, Iqbal pulled a tomato from the fullest plant and put it in his hand. It was warm from the afternoon sun.",
+          "Rohan took it across to his aunt. She fetched a knife and two plates. They ate it on the steps, where the key had been that morning."
+        ],
+        "legacy": true
+      },
+      "hi": {
+        "title": "अतिरिक्त चाबी",
+        "paragraphs": [
+          "रोहन को अपनी बुआ की साइकिल की दुकान की सीढ़ी पर हरे धागे वाली पीतल की चाबी मिली। उसने सूचना लगाई। एक सामान पहुँचाने वाली महिला आई, लेकिन उसकी चाबी चाँदी के रंग की थी। एक बच्चा उसे ऐसे ख़ज़ाने के संदूक के लिए चाहता था जो अभी मिला ही नहीं था।",
+          "बुआ ने धागा पहचान लिया। गली के उस पार इक़बाल उसी धागे से टमाटर की बेल बाँधते थे। चाबी उनकी अलमारी की थी। इक़बाल ने उसमें रखी पुरानी साइकिल की तस्वीर दिखाई जिसकी टूटी सीट बुआ ने कभी ठीक की थी।",
+          "इक़बाल ने रोहन को बगीचे से धूप में गरम हुआ टमाटर दिया। दुकान बंद करते समय बुआ अभी भी उस महिला को पंप दे रही थीं। रोहन ने टमाटर उसी सीढ़ी पर बुआ के साथ बाँटा।"
+        ]
+      },
+      "kn": {
+        "title": "ಹೆಚ್ಚುವರಿ ಕೀಲಿ",
+        "paragraphs": [
+          "ರೋಹನ್ ತನ್ನ ಅತ್ತೆಯ ಸೈಕಲ್ ಅಂಗಡಿಯ ಮೆಟ್ಟಿಲಲ್ಲಿ ಹಸಿರು ದಾರ ಕಟ್ಟಿದ ಹಿತ್ತಾಳೆಯ ಕೀಲಿ ಕಂಡನು. ಅವನು ಸೂಚನೆ ಬರೆದಿಟ್ಟನು. ಸಾಮಾನು ತಲುಪಿಸುವ ಮಹಿಳೆಯ ಕೀಲಿ ಬೆಳ್ಳಿ ಬಣ್ಣದ್ದಾಗಿತ್ತು. ಇನ್ನೂ ಸಿಕ್ಕಿರದ ನಿಧಿಯ ಪೆಟ್ಟಿಗೆಗಾಗಿ ಆ ಕೀಲಿ ಬೇಕೆಂದು ಹುಡುಗನೊಬ್ಬ ಕೇಳಿದನು.",
+          "ಅತ್ತೆ ದಾರವನ್ನು ಗುರುತಿಸಿದಳು. ಬೀದಿಯ ಆಚೆಯ ಇಕ್ಬಾಲ್ ಟೊಮೆಟೊ ಬಳ್ಳಿಗಳನ್ನು ಅದೇ ದಾರದಿಂದ ಕಟ್ಟುತ್ತಿದ್ದನು. ಕೀಲಿ ಅವನ ಕಪಾಟಿನದಾಗಿತ್ತು. ಅತ್ತೆ ಹಿಂದೆ ರಿಪೇರಿ ಮಾಡಿದ್ದ ತನ್ನ ಸೈಕಲ್ ಸೀಟಿನ ಚಿತ್ರವನ್ನು ಇಕ್ಬಾಲ್ ರೋಹನ್‌ಗೆ ತೋರಿಸಿದನು.",
+          "ಇಕ್ಬಾಲ್ ತೋಟದಿಂದ ಬಿಸಿಲಿಗೆ ಬೆಚ್ಚಗಿದ್ದ ಟೊಮೆಟೊ ಕೊಟ್ಟನು. ಅಂಗಡಿ ಮುಚ್ಚುವಾಗಲೂ ಅತ್ತೆ ಆ ಮಹಿಳೆಗೆ ಗಾಳಿ ತುಂಬುವ ಪಂಪ್ ನೀಡುತ್ತಿದ್ದಳು. ಕೀಲಿ ಸಿಕ್ಕಿದ ಅದೇ ಮೆಟ್ಟಿಲಲ್ಲಿ ರೋಹನ್ ಅತ್ತೆಯೊಡನೆ ಟೊಮೆಟೊ ಹಂಚಿಕೊಂಡನು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "bent-bench",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Wobbly Bench",
+        "paragraphs": [
+          "Asha volunteered to fix the reading bench. She tightened every screw she could find, but it still rocked. A younger student slid a folded scrap beneath one foot. Asha nearly removed it until the bench stood still for the first time that day.",
+          "They measured the feet and found that the stone underneath was uneven. Together they fitted a thin piece of wood and checked that the bench no longer moved.",
+          "In the repair register Asha wrote both their names. She also wrote what the younger student had noticed. The next time a bench rocked, the caretaker looked at the floor before reaching for a screwdriver."
+        ]
+      },
+      "hi": {
+        "title": "डगमगाती बेंच",
+        "paragraphs": [
+          "आशा ने पढ़ने वाली बेंच ठीक करने की ज़िम्मेदारी ली। उसने सभी पेंच कस दिए, पर बेंच हिलती रही। एक छोटे छात्र ने एक पाये के नीचे मुड़ा हुआ कागज़ रख दिया। आशा उसे हटाने वाली थी कि उसने देखा बेंच आज पहली बार स्थिर थी।",
+          "उन्होंने पायों की जाँच की तो नीचे का पत्थर ऊबड़-खाबड़ निकला। दोनों ने लकड़ी का पतला टुकड़ा लगाया और फिर देखा कि बेंच हिलती नहीं थी।",
+          "आशा ने मरम्मत की किताब में दोनों के नाम लिखे और उस छात्र की बात भी दर्ज की। अगली बार बेंच हिली तो देखभाल करने वाले ने पेचकस उठाने से पहले नीचे की ज़मीन देखी।"
+        ]
+      },
+      "kn": {
+        "title": "ಅಲುಗಾಡಿದ ಬೆಂಚು",
+        "paragraphs": [
+          "ಓದುವ ಬೆಂಚನ್ನು ಸರಿಪಡಿಸುವ ಜವಾಬ್ದಾರಿಯನ್ನು ಆಶಾ ತೆಗೆದುಕೊಂಡಳು. ಎಲ್ಲ ತಿರುಪುಗಳನ್ನು ಬಿಗಿದರೂ ಬೆಂಚು ಅಲುಗಾಡುತ್ತಿತ್ತು. ಚಿಕ್ಕ ವಿದ್ಯಾರ್ಥಿಯೊಬ್ಬ ಮಡಿಸಿದ ಕಾಗದವನ್ನು ಒಂದು ಕಾಲಿನ ಕೆಳಗೆ ಇಟ್ಟನು. ಅದನ್ನು ತೆಗೆಯುವಷ್ಟರಲ್ಲಿ ಬೆಂಚು ಮೊದಲ ಬಾರಿಗೆ ಸ್ಥಿರವಾಗಿ ನಿಂತಿದ್ದನ್ನು ಆಶಾ ಗಮನಿಸಿದಳು.",
+          "ಇಬ್ಬರೂ ಕಾಲುಗಳ ಅಳತೆ ನೋಡಿದಾಗ ಕೆಳಗಿನ ಕಲ್ಲು ಸಮವಾಗಿಲ್ಲವೆಂದು ತಿಳಿಯಿತು. ತೆಳ್ಳನೆಯ ಮರದ ತುಂಡನ್ನು ಅಳವಡಿಸಿ ಬೆಂಚು ಕದಲುವುದಿಲ್ಲವೆಂದು ಪರಿಶೀಲಿಸಿದರು.",
+          "ದುರಸ್ತಿ ಪುಸ್ತಕದಲ್ಲಿ ಆಶಾ ಇಬ್ಬರ ಹೆಸರನ್ನೂ ಅವನು ಕಂಡುಕೊಂಡ ಸಂಗತಿಯನ್ನೂ ಬರೆದಳು. ಮುಂದಿನ ಬಾರಿ ಬೆಂಚು ಅಲುಗಾಡಿದಾಗ ಉಸ್ತುವಾರಿ ತಿರುಪು ಬಿಗಿಸುವ ಮೊದಲು ನೆಲ ನೋಡಿದರು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "bus-stop-shade",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "Shade at the Bus Stop",
+        "paragraphs": [
+          "Every afternoon a bus stop filled with people, but only two could stand in the shade. Kavya always arrived early enough to claim it. One day she noticed a man with a walking stick waiting in the sun while she and a friend read their phones.",
+          "She offered him her place. The next week, instead of leaving it to chance, Kavya asked the neighborhood shop for an old bench. The owner could spare one if she and her friends would carry it out and move it back at closing.",
+          "They did. By the time the first bus came, everyone knew why that bench was there. There was still little shade, but the people who needed a seat could find one."
+        ]
+      },
+      "hi": {
+        "title": "बस स्टॉप की छाँव",
+        "paragraphs": [
+          "हर दोपहर बस स्टॉप पर भीड़ होती थी, लेकिन छाँव में केवल दो लोग खड़े हो सकते थे। काव्या जल्दी पहुँचकर जगह पा लेती थी। एक दिन उसने देखा कि छड़ी वाले एक बुज़ुर्ग धूप में थे जबकि वह और उसकी सहेली फ़ोन देख रही थीं।",
+          "उसने उन्हें अपनी जगह दे दी। अगले सप्ताह उसने पास की दुकान से पुरानी बेंच माँगी। दुकानदार बेंच दे सकता था, बशर्ते बच्चे उसे बाहर लाएँ और बंद होने पर वापस रखें।",
+          "उन्होंने ऐसा ही किया। पहली बस आने तक लोगों को पता चल गया था कि बेंच क्यों रखी गई है। छाँव अब भी कम थी, लेकिन जिन्हें बैठने की ज़रूरत थी उन्हें जगह मिल गई।"
+        ]
+      },
+      "kn": {
+        "title": "ಬಸ್ ನಿಲ್ದಾಣದ ನೆರಳು",
+        "paragraphs": [
+          "ಪ್ರತಿ ಮಧ್ಯಾಹ್ನ ಬಸ್ ನಿಲ್ದಾಣದಲ್ಲಿ ಜನ ಸೇರುತ್ತಿದ್ದರು. ನೆರಳಲ್ಲಿ ಇಬ್ಬರಿಗೆ ಮಾತ್ರ ಜಾಗವಿತ್ತು. ಕಾವ್ಯ ಬೇಗ ಬಂದು ಅಲ್ಲಿ ನಿಲ್ಲುತ್ತಿದ್ದಳು. ಒಂದು ದಿನ ತಾನು ಗೆಳತಿಯೊಂದಿಗೆ ಮೊಬೈಲ್ ನೋಡುತ್ತಿದ್ದಾಗ ಕೋಲು ಹಿಡಿದ ಹಿರಿಯರೊಬ್ಬರು ಬಿಸಿಲಲ್ಲಿ ಕಾಯುತ್ತಿರುವುದನ್ನು ಗಮನಿಸಿದಳು.",
+          "ಅವಳು ತನ್ನ ಜಾಗವನ್ನು ಅವರಿಗೆ ಕೊಟ್ಟಳು. ಮುಂದಿನ ವಾರ ಪಕ್ಕದ ಅಂಗಡಿಯಲ್ಲಿ ಹಳೆಯ ಬೆಂಚು ಕೇಳಿದಳು. ಅದನ್ನು ಹೊರಗೆ ತಂದು ಅಂಗಡಿ ಮುಚ್ಚುವಾಗ ಒಳಗಿಡುವುದಾದರೆ ಕೊಡುತ್ತೇನೆ ಎಂದು ಮಾಲೀಕರು ಹೇಳಿದರು.",
+          "ಅವರು ಹಾಗೆಯೇ ಮಾಡಿದರು. ಮೊದಲ ಬಸ್ ಬರುವಷ್ಟರಲ್ಲಿ ಬೆಂಚು ಏಕೆ ಬಂದಿದೆ ಎಂದು ಜನರಿಗೆ ಗೊತ್ತಾಯಿತು. ನೆರಳು ಇನ್ನೂ ಕಡಿಮೆಯೇ ಇತ್ತು. ಆದರೆ ಕುಳಿತುಕೊಳ್ಳಬೇಕಿದ್ದವರಿಗೆ ಆಸನ ಸಿಕ್ಕಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "two-maps",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "Two Maps for One Walk",
+        "paragraphs": [
+          "Meera drew a map of the quickest walk to school. When a new classmate wanted to use it, she assumed they would arrive together. He took longer because the shortcut involved steep steps and he was using crutches.",
+          "The next day Meera asked him to show her the route he used. It passed a ramp, a drinking-water tap, and a crossing with a longer signal. She drew those details on a second map, with his help.",
+          "Both maps went on the classroom wall. One marked the shortest walk. The other made it easier for more people to reach school comfortably. The question they wanted the map to answer had changed."
+        ]
+      },
+      "hi": {
+        "title": "एक रास्ते के दो नक्शे",
+        "paragraphs": [
+          "मीरा ने स्कूल तक के सबसे छोटे पैदल रास्ते का नक्शा बनाया। एक नए सहपाठी ने उसे लेना चाहा तो मीरा को लगा वे साथ पहुँचेंगे। लेकिन छोटी राह में खड़ी सीढ़ियाँ थीं और वह बैसाखी इस्तेमाल कर रहा था, इसलिए उसे अधिक समय लगा।",
+          "अगले दिन मीरा ने उससे उसका रास्ता दिखाने को कहा। उस राह पर ढलान, पीने के पानी का नल और देर तक हरी बत्ती वाला चौराहा था। उसकी मदद से मीरा ने दूसरे नक्शे में ये बातें लिखीं।",
+          "दोनों नक्शे कक्षा की दीवार पर लगे। एक सबसे छोटी राह बताता था। दूसरे से अधिक लोग आराम से स्कूल पहुँच सकते थे। अब नक्शे से पूछा जाने वाला सवाल बदल गया था।"
+        ]
+      },
+      "kn": {
+        "title": "ಒಂದು ದಾರಿಗೆ ಎರಡು ನಕ್ಷೆಗಳು",
+        "paragraphs": [
+          "ಮೀರಾ ಶಾಲೆಗೆ ಹೋಗುವ ಅತಿ ಚಿಕ್ಕ ದಾರಿಯ ನಕ್ಷೆ ಬಿಡಿಸಿದಳು. ಹೊಸ ಸಹಪಾಠಿಯೊಬ್ಬ ಅದನ್ನು ಬಳಸಲು ಕೇಳಿದಾಗ ಇಬ್ಬರೂ ಒಟ್ಟಿಗೆ ತಲುಪುತ್ತೇವೆ ಎಂದುಕೊಂಡಳು. ಆದರೆ ಆ ದಾರಿಯಲ್ಲಿ ಕಡಿದಾದ ಮೆಟ್ಟಿಲುಗಳಿದ್ದವು. ಊರುಗೋಲು ಬಳಸುತ್ತಿದ್ದ ಅವನಿಗೆ ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಯಿತು.",
+          "ಮರುದಿನ ಅವನು ಬಳಸುವ ದಾರಿಯನ್ನು ತೋರಿಸಲು ಮೀರಾ ಕೇಳಿದಳು. ಅಲ್ಲಿ ಇಳಿಜಾರು ದಾರಿ, ಕುಡಿಯುವ ನೀರಿನ ಕೊಳಾಯಿ ಮತ್ತು ಹೆಚ್ಚು ಹೊತ್ತು ಹಸಿರು ದೀಪ ಇರುವ ರಸ್ತೆ ದಾಟುವ ಜಾಗವಿದ್ದವು. ಅವನ ನೆರವಿನಿಂದ ಇನ್ನೊಂದು ನಕ್ಷೆ ಬಿಡಿಸಿದಳು.",
+          "ಎರಡೂ ನಕ್ಷೆಗಳನ್ನು ತರಗತಿಯಲ್ಲಿ ಹಾಕಿದರು. ಒಂದು ಚಿಕ್ಕ ದಾರಿ ತೋರಿಸುತ್ತಿತ್ತು. ಇನ್ನೊಂದು ಹೆಚ್ಚು ಜನರು ಆರಾಮವಾಗಿ ಶಾಲೆ ತಲುಪಲು ನೆರವಾಯಿತು. ನಕ್ಷೆ ಉತ್ತರಿಸಬೇಕಾದ ಪ್ರಶ್ನೆಯೇ ಬದಲಾಗಿತ್ತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "borrowed-umbrella",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Borrowed Umbrella",
+        "paragraphs": [
+          "Rain started just as Saanvi left class. Omar lent her his umbrella. When the wind turned it inside out, she folded it carefully and feared returning it damaged. She could have left it anonymously by his door.",
+          "Instead she told him what happened and offered to repair it. Omar showed her a loose rib that had been weak for weeks. They found a repair stall that could fix it with a small pin.",
+          "A week later they put the umbrella back by the door with two others for anyone to borrow. Telling the truth had made space for more trust than hiding the damage would have."
+        ]
+      },
+      "hi": {
+        "title": "उधार की छतरी",
+        "paragraphs": [
+          "सान्वी कक्षा से निकली तभी बारिश हुई। उमर ने उसे छतरी दी। हवा से छतरी उलट गई तो उसने उसे सावधानी से मोड़ा। वह टूटी छतरी लौटाने से डर रही थी और उसे चुपचाप दरवाज़े पर छोड़ सकती थी।",
+          "इसके बजाय उसने उमर को सच बताया और मरम्मत का प्रस्ताव रखा। उमर ने एक ढीली तीली दिखाई जो पहले से कमज़ोर थी। मरम्मत वाले ने छोटा पिन लगाकर उसे ठीक कर दिया।",
+          "एक सप्ताह बाद उन्होंने उसे दो और छतरियों के साथ दरवाज़े के पास रख दिया ताकि कोई भी ले सके। सच बताने से भरोसे के लिए जगह बनी। नुकसान छिपाने से ऐसा नहीं होता।"
+        ]
+      },
+      "kn": {
+        "title": "ಎರವಲು ಕೊಡೆ",
+        "paragraphs": [
+          "ಸಾನ್ವಿ ತರಗತಿಯಿಂದ ಹೊರಬಂದಾಗ ಮಳೆ ಶುರುವಾಯಿತು. ಒಮರ್ ತನ್ನ ಕೊಡೆ ಕೊಟ್ಟನು. ಗಾಳಿಗೆ ಕೊಡೆ ಒಳಹೊರಗಾದಾಗ ಅವಳು ಅದನ್ನು ಜೋಪಾನವಾಗಿ ಮಡಿಸಿದಳು. ಹಾಳಾದ ಕೊಡೆ ಹಿಂದಿರುಗಿಸಲು ಹೆದರಿದಳು. ಬಾಗಿಲ ಬಳಿ ಗುಟ್ಟಾಗಿ ಬಿಡಬಹುದಿತ್ತು.",
+          "ಬದಲಿಗೆ ನಡೆದದ್ದನ್ನು ಹೇಳಿ ದುರಸ್ತಿ ಮಾಡಿಸುವುದಾಗಿ ತಿಳಿಸಿದಳು. ಒಮರ್ ಮೊದಲೇ ಸಡಿಲವಾಗಿದ್ದ ಕಡ್ಡಿಯನ್ನು ತೋರಿಸಿದನು. ದುರಸ್ತಿಯವರು ಚಿಕ್ಕ ಪಿನ್ನಿನಿಂದ ಅದನ್ನು ಸರಿಪಡಿಸಿದರು.",
+          "ಒಂದು ವಾರದ ನಂತರ ಇನ್ನೆರಡು ಕೊಡೆಗಳೊಂದಿಗೆ ಅದನ್ನೂ ಯಾರಾದರೂ ಎರವಲು ಪಡೆಯಲು ಬಾಗಿಲ ಬಳಿ ಇಟ್ಟರು. ಹಾನಿ ಮುಚ್ಚಿಡುವುದಕ್ಕಿಂತ ನಿಜ ಹೇಳಿದ್ದು ಹೆಚ್ಚಿನ ನಂಬಿಕೆಗೆ ಅವಕಾಶ ಮಾಡಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "chalk-line",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Chalk Line",
+        "paragraphs": [
+          "Deepak drew a line on the playground to divide it for two games. Little players kept running over it. He thought they were ignoring him until one asked what the line meant. They had arrived after the rules were announced.",
+          "Deepak stopped the game for a minute. He explained the lines and asked what part was hard to see. Together they added colored corners and pointed out a safe place to wait for their turn.",
+          "That afternoon the games ran more smoothly. The chalk had been visible all along. What the younger players needed was a chance to understand it."
+        ]
+      },
+      "hi": {
+        "title": "चॉक की रेखा",
+        "paragraphs": [
+          "दीपक ने दो खेलों के लिए मैदान में चॉक की रेखा खींची। छोटे खिलाड़ी उसे बार-बार पार कर रहे थे। दीपक ने समझा कि वे उसे अनदेखा कर रहे हैं। फिर एक बच्चे ने पूछा कि रेखा का मतलब क्या है। नियम बताते समय वे वहाँ थे ही नहीं।",
+          "दीपक ने खेल एक मिनट रोका। उसने रेखाएँ समझाईं और पूछा कि क्या साफ़ नहीं दिख रहा था। सबने कोनों पर रंग लगाए और बारी के लिए सुरक्षित जगह तय की।",
+          "उस दोपहर दोनों खेल आराम से चले। चॉक पहले भी दिख रही थी। छोटे खिलाड़ियों को उसका मतलब समझने का अवसर चाहिए था।"
+        ]
+      },
+      "kn": {
+        "title": "ಸೀಮೆ ಗೆರೆ",
+        "paragraphs": [
+          "ಎರಡು ಆಟಗಳಿಗೆ ಮೈದಾನ ಹಂಚಲು ದೀಪಕ್ ಚಾಕಿನಿಂದ ಗೆರೆ ಎಳೆದನು. ಚಿಕ್ಕ ಆಟಗಾರರು ಪದೇ ಪದೇ ಅದನ್ನು ದಾಟುತ್ತಿದ್ದರು. ತನ್ನ ಮಾತನ್ನು ಲೆಕ್ಕಿಸಿಲ್ಲವೆಂದುಕೊಂಡನು. ಆಗ ಒಂದು ಮಗು ಗೆರೆಯ ಅರ್ಥವೇನು ಎಂದು ಕೇಳಿತು. ನಿಯಮ ಹೇಳುವಾಗ ಅವರು ಅಲ್ಲಿರಲಿಲ್ಲ.",
+          "ದೀಪಕ್ ಒಂದು ನಿಮಿಷ ಆಟ ನಿಲ್ಲಿಸಿದನು. ಗೆರೆಗಳ ಅರ್ಥ ತಿಳಿಸಿ ಯಾವ ಭಾಗ ಕಾಣಿಸುವುದಿಲ್ಲವೆಂದು ಕೇಳಿದನು. ಎಲ್ಲರೂ ಮೂಲೆಗಳಿಗೆ ಬಣ್ಣ ಹಾಕಿ ಸರದಿಗೆ ಕಾಯಲು ಸುರಕ್ಷಿತ ಜಾಗ ಆರಿಸಿದರು.",
+          "ಆ ಮಧ್ಯಾಹ್ನ ಎರಡೂ ಆಟಗಳು ಚೆನ್ನಾಗಿ ನಡೆದವು. ಗೆರೆ ಹಿಂದೆಯೂ ಕಾಣುತ್ತಿತ್ತು. ಚಿಕ್ಕ ಆಟಗಾರರಿಗೆ ಅದರ ಅರ್ಥ ತಿಳಿಯುವ ಅವಕಾಶ ಬೇಕಿತ್ತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "rice-pan",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Last Bowl of Rice",
+        "paragraphs": [
+          "At the community lunch, only one bowl of rice remained. Anil reached for it and saw that two people were still in line. The volunteer said another pot was on the stove but needed ten minutes. The last bowl could feed one person immediately.",
+          "Anil asked whether they wanted to wait. One had a bus to catch. They divided the rice and gave that person the larger portion. When the second pot was ready, everyone who had stayed had enough.",
+          "The volunteer wrote down when the next pot should start cooking. Sharing fixed that moment. Changing the schedule helped the people who would come the following week."
+        ]
+      },
+      "hi": {
+        "title": "चावल का आख़िरी कटोरा",
+        "paragraphs": [
+          "सामुदायिक भोजन में चावल का एक कटोरा बचा था। अनिल ने हाथ बढ़ाया तो दो लोग अभी भी कतार में थे। स्वयंसेवक ने बताया कि नया चावल पक रहा है, लेकिन दस मिनट लगेंगे। बचा कटोरा एक व्यक्ति के लिए पर्याप्त था।",
+          "अनिल ने पूछा कि क्या वे रुक सकते हैं। एक व्यक्ति को बस पकड़नी थी। उन्होंने चावल बाँटा और उसे थोड़ा ज़्यादा दिया। दूसरा बर्तन तैयार हुआ तो रुके सभी लोगों को भोजन मिला।",
+          "स्वयंसेवक ने लिख लिया कि अगली बार दूसरा बर्तन कब चढ़ाना है। बाँटने से उस पल की दिक्कत दूर हुई। समय बदलने से अगले सप्ताह आने वालों को मदद मिली।"
+        ]
+      },
+      "kn": {
+        "title": "ಅನ್ನದ ಕೊನೆಯ ಬಟ್ಟಲು",
+        "paragraphs": [
+          "ಸಮುದಾಯದ ಊಟದಲ್ಲಿ ಒಂದು ಬಟ್ಟಲು ಅನ್ನ ಉಳಿದಿತ್ತು. ಅನಿಲ್ ಕೈ ಚಾಚಿದಾಗ ಇನ್ನೂ ಇಬ್ಬರು ಸಾಲಲ್ಲಿರುವುದು ಕಂಡಿತು. ಹೊಸ ಅನ್ನ ಒಲೆಯಲ್ಲಿದೆ, ಆದರೆ ಹತ್ತು ನಿಮಿಷ ಬೇಕೆಂದು ಸ್ವಯಂಸೇವಕ ಹೇಳಿದರು. ಇದ್ದ ಅನ್ನ ಒಬ್ಬರಿಗೆ ಸಾಕಿತ್ತು.",
+          "ಅವರು ಕಾಯಬಹುದೇ ಎಂದು ಅನಿಲ್ ಕೇಳಿದನು. ಒಬ್ಬರಿಗೆ ಬಸ್ ಹಿಡಿಯಬೇಕಿತ್ತು. ಅನ್ನವನ್ನು ಹಂಚಿ ಅವರಿಗೆ ಸ್ವಲ್ಪ ಹೆಚ್ಚಾಗಿ ಕೊಟ್ಟರು. ಎರಡನೇ ಪಾತ್ರೆ ಸಿದ್ಧವಾದಾಗ ಕಾದಿದ್ದ ಎಲ್ಲರಿಗೂ ಊಟ ಸಿಕ್ಕಿತು.",
+          "ಮುಂದಿನ ಬಾರಿ ಎರಡನೇ ಪಾತ್ರೆಯನ್ನು ಯಾವಾಗ ಒಲೆಗೆ ಇಡಬೇಕು ಎಂದು ಸ್ವಯಂಸೇವಕ ಬರೆದಿಟ್ಟರು. ಹಂಚಿಕೊಂಡಿದ್ದು ಆ ಕ್ಷಣಕ್ಕೆ ನೆರವಾಯಿತು. ಸಮಯ ಬದಲಿಸಿದ್ದು ಮುಂದಿನ ವಾರ ಬರುವವರಿಗೆ ನೆರವಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "seed-label",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Seed Label",
+        "paragraphs": [
+          "Nisha sowed three rows of seeds for a school project. One label fell in the rain. She could have guessed what was planted in that row and written it in her report. Instead she marked that row as unknown.",
+          "When the seedlings grew, a classmate recognized the shape of their leaves and showed Nisha how to compare them with the other rows. They added that observation and the date to the report.",
+          "Their teacher could see exactly what they knew and what they had inferred. The missing label became the best part of the project because it showed how they handled uncertainty."
+        ]
+      },
+      "hi": {
+        "title": "बीज की पर्ची",
+        "paragraphs": [
+          "निशा ने स्कूल परियोजना के लिए तीन कतारों में बीज बोए। बारिश में एक नाम की पर्ची गिर गई। वह उस कतार के बीज का अंदाज़ लगा सकती थी। इसके बजाय उसने रिपोर्ट में लिखा कि वह कतार अभी पहचानी नहीं गई है।",
+          "पौधे उगे तो एक सहपाठी ने पत्तों का आकार पहचाना और दूसरी कतारों से तुलना करना सिखाया। उन्होंने अवलोकन और तारीख दोनों दर्ज किए।",
+          "शिक्षक देख सके कि किस बात का प्रमाण था और कौन-सा अनुमान था। खोई पर्ची परियोजना का सबसे अच्छा हिस्सा बनी क्योंकि उससे पता चला कि बच्चों ने अनिश्चितता को कैसे संभाला।"
+        ]
+      },
+      "kn": {
+        "title": "ಬೀಜದ ಚೀಟಿ",
+        "paragraphs": [
+          "ನಿಶಾ ಶಾಲೆಯ ಯೋಜನೆಗಾಗಿ ಮೂರು ಸಾಲುಗಳಲ್ಲಿ ಬೀಜ ಬಿತ್ತಿದಳು. ಮಳೆಗೆ ಒಂದು ಹೆಸರಿನ ಚೀಟಿ ಬಿದ್ದುಹೋಯಿತು. ಆ ಸಾಲಿನ ಬೀಜವನ್ನು ಊಹಿಸಬಹುದಿತ್ತು. ಬದಲಿಗೆ ಆ ಸಾಲು ಇನ್ನೂ ಗುರುತಿಸಲಾಗಿಲ್ಲ ಎಂದು ವರದಿಯಲ್ಲಿ ಬರೆದಳು.",
+          "ಸಸಿಗಳು ಬೆಳೆದಾಗ ಸಹಪಾಠಿಯೊಬ್ಬ ಎಲೆಗಳ ಆಕಾರ ಗುರುತಿಸಿ ಉಳಿದ ಸಾಲುಗಳೊಂದಿಗೆ ಹೋಲಿಸಲು ತೋರಿಸಿದನು. ಕಂಡ ಸಂಗತಿ ಮತ್ತು ದಿನಾಂಕ ಎರಡನ್ನೂ ಅವರು ದಾಖಲಿಸಿದರು.",
+          "ಯಾವುದು ಖಚಿತವಾಗಿತ್ತು ಮತ್ತು ಯಾವುದನ್ನು ಊಹಿಸಿದ್ದರು ಎಂದು ಶಿಕ್ಷಕರಿಗೆ ತಿಳಿಯಿತು. ಕಾಣೆಯಾದ ಚೀಟಿಯೇ ಯೋಜನೆಯ ಉತ್ತಮ ಭಾಗವಾಯಿತು. ಖಚಿತತೆ ಇಲ್ಲದಾಗ ಅವರು ಏನು ಮಾಡಿದರು ಎಂಬುದು ಅದರಿಂದ ತಿಳಿಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "quiet-team",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Quiet Teammate",
+        "paragraphs": [
+          "A group was building a cardboard bridge. Sameer kept pitching ideas and the quietest teammate, Fatima, kept sketching. When their first bridge sagged, Sameer finally asked what she had been drawing.",
+          "Fatima showed him a folded triangle with a few notes about where the weight went. The group tried her sketch on a small piece of cardboard before rebuilding the bridge. It held more coins than their first design.",
+          "At their next meeting, every person had one minute to show a sketch before anyone voted. Fatima had not suddenly become louder. The group had learned to make it easier for her work to be seen."
+        ]
+      },
+      "hi": {
+        "title": "चुप रहने वाली साथी",
+        "paragraphs": [
+          "एक समूह गत्ते का पुल बना रहा था। समीर लगातार सुझाव दे रहा था और सबसे शांत साथी फ़ातिमा चित्र बनाती रही। पहला पुल झुका तो समीर ने पूछा कि वह क्या बना रही थी।",
+          "फ़ातिमा ने मुड़ा हुआ त्रिकोण दिखाया और बताया कि भार कहाँ पड़ता है। नए पुल से पहले समूह ने छोटे गत्ते पर उसका तरीका आज़माया। उसमें पहले वाले से ज़्यादा सिक्के टिके।",
+          "अगली बैठक में मतदान से पहले सबको अपना चित्र दिखाने के लिए एक मिनट मिला। फ़ातिमा अचानक ज़्यादा बोलने नहीं लगी थी। समूह ने उसके काम को देखना आसान बनाया था।"
+        ]
+      },
+      "kn": {
+        "title": "ಮೌನದ ಸಹಪಾಠಿ",
+        "paragraphs": [
+          "ಒಂದು ತಂಡ ರಟ್ಟಿನ ಸೇತುವೆ ಮಾಡುತ್ತಿತ್ತು. ಸಮೀರ್ ಸಲಹೆ ನೀಡುತ್ತಲೇ ಇದ್ದನು. ಶಾಂತವಾಗಿದ್ದ ಫಾತಿಮಾ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಿದ್ದಳು. ಮೊದಲ ಸೇತುವೆ ಬಾಗಿದಾಗ ಅವಳು ಏನು ಬಿಡಿಸುತ್ತಿದ್ದಾಳೆ ಎಂದು ಸಮೀರ್ ಕೇಳಿದನು.",
+          "ಫಾತಿಮಾ ಮಡಿಸಿದ ತ್ರಿಕೋನ ತೋರಿಸಿ ಭಾರ ಎಲ್ಲಿ ಬೀಳುತ್ತದೆ ಎಂದು ವಿವರಿಸಿದಳು. ಹೊಸ ಸೇತುವೆ ಮಾಡುವ ಮೊದಲು ಚಿಕ್ಕ ರಟ್ಟಿನ ಮೇಲೆ ಅವಳ ವಿಧಾನ ಪರೀಕ್ಷಿಸಿದರು. ಮೊದಲಿನ ವಿನ್ಯಾಸಕ್ಕಿಂತ ಹೆಚ್ಚು ನಾಣ್ಯಗಳನ್ನು ಅದು ತಡೆದುಕೊಂಡಿತು.",
+          "ಮುಂದಿನ ಸಭೆಯಲ್ಲಿ ಮತ ಹಾಕುವ ಮೊದಲು ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮ ಚಿತ್ರ ತೋರಿಸಲು ಒಂದು ನಿಮಿಷ ಪಡೆದರು. ಫಾತಿಮಾ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಜೋರಾಗಿ ಮಾತನಾಡಲು ಶುರುಮಾಡಿರಲಿಲ್ಲ. ಅವಳ ಕೆಲಸ ಕಾಣುವಂತೆ ತಂಡದವರು ವಿಧಾನ ಬದಲಿಸಿದ್ದರು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "cracked-cup",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Cracked Cup",
+        "paragraphs": [
+          "One cup in Priya’s kitchen had a crack. It leaked when she filled it, so she set it aside. Her grandmother suggested keeping it by the sink, where they could collect vegetable scraps for the compost pot.",
+          "At first Priya forgot and threw the scraps away. Her grandmother moved the cup next to the cutting board, where it was easy to use. Before long the rest of the family was using it too.",
+          "The cup had failed at carrying a drink. In a different place with a different job, it helped a routine everyone had meant to start. The small change in where it sat mattered as much as the cup itself."
+        ]
+      },
+      "hi": {
+        "title": "दरार वाला कप",
+        "paragraphs": [
+          "प्रिया की रसोई के एक कप में दरार थी। पानी भरते ही वह टपकने लगा, तो उसने उसे अलग रख दिया। दादी ने कहा कि उसमें खाद के लिए सब्ज़ियों के छिलके इकट्ठे कर सकते हैं।",
+          "पहले प्रिया भूल जाती और छिलके फेंक देती। दादी ने कप काटने वाले तख़्त के पास रख दिया जहाँ इस्तेमाल आसान था। कुछ दिनों में परिवार के बाकी लोग भी उसे इस्तेमाल करने लगे।",
+          "कप पेय रखने के काम में विफल था। दूसरी जगह और दूसरे काम में उसने एक अच्छी आदत शुरू करवाने में मदद की। उसे कहाँ रखा गया, यह भी उतना ही महत्वपूर्ण था।"
+        ]
+      },
+      "kn": {
+        "title": "ಬಿರುಕು ಬಿಟ್ಟ ಕಪ್",
+        "paragraphs": [
+          "ಪ್ರಿಯಾಳ ಅಡುಗೆಮನೆಯ ಕಪ್ ಒಂದರಲ್ಲಿ ಬಿರುಕು ಇತ್ತು. ನೀರು ಹಾಕಿದಾಗ ಸೋರುತ್ತಿದ್ದುದರಿಂದ ಅವಳು ಅದನ್ನು ಬದಿಗಿಟ್ಟಳು. ಕಾಂಪೋಸ್ಟ್‌ಗೆ ತರಕಾರಿ ಸಿಪ್ಪೆ ಸೇರಿಸಲು ಅದನ್ನು ಬಳಸಬಹುದು ಎಂದು ಅಜ್ಜಿ ಹೇಳಿದರು.",
+          "ಮೊದಲು ಪ್ರಿಯಾ ಮರೆತು ಸಿಪ್ಪೆ ಎಸೆಯುತ್ತಿದ್ದಳು. ಅಜ್ಜಿ ಕಪ್ ಅನ್ನು ತರಕಾರಿ ಕತ್ತರಿಸುವ ಮಣೆಯ ಪಕ್ಕಕ್ಕೆ ಸರಿಸಿದರು. ಅಲ್ಲಿ ಬಳಸುವುದು ಸುಲಭವಾದ್ದರಿಂದ ಮನೆಯ ಉಳಿದವರೂ ಬಳಸತೊಡಗಿದರು.",
+          "ಪಾನೀಯ ಹಿಡಿಯಲು ಕಪ್ ಉಪಯೋಗವಾಗಲಿಲ್ಲ. ಬೇರೆ ಜಾಗದಲ್ಲಿ ಬೇರೆ ಕೆಲಸಕ್ಕೆ ಅದು ಎಲ್ಲರೂ ಆರಂಭಿಸಬೇಕೆಂದಿದ್ದ ಅಭ್ಯಾಸಕ್ಕೆ ನೆರವಾಯಿತು. ಕಪ್ ಇದ್ದ ಜಾಗವೂ ಕಪ್‌ನಷ್ಟೇ ಮುಖ್ಯವಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "midnight-lamp",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Lamp on the Landing",
+        "paragraphs": [
+          "The building’s stairway bulb went out. Ritu used her phone light and went upstairs. Her neighbor Vani, who carried groceries in both hands, could not do the same. Ritu noticed her waiting below and went down to light the steps.",
+          "The next evening the bulb was still out. Ritu reported it to the caretaker and asked when it could be replaced. With permission they set a small battery lantern on the landing until the repair was done.",
+          "Helping Vani got one person upstairs. Reporting the bulb made the stairs easier for everyone else as well. Both things were worth doing."
+        ]
+      },
+      "hi": {
+        "title": "सीढ़ी पर रखा दीपक",
+        "paragraphs": [
+          "इमारत की सीढ़ी का बल्ब बुझ गया। रितु फ़ोन की रोशनी में ऊपर चली गई। पड़ोसन वाणी के दोनों हाथों में सामान था और वे ऐसा नहीं कर सकती थीं। रितु ने उन्हें नीचे इंतज़ार करते देखा और रोशनी दिखाने लौट आई।",
+          "अगली शाम बल्ब अब भी बंद था। रितु ने देखभाल करने वाले को बताया और पूछा कि वह कब बदलेगा। अनुमति लेकर उन्होंने मरम्मत तक सीढ़ी पर बैटरी की छोटी बत्ती रखी।",
+          "वाणी की मदद से एक व्यक्ति ऊपर पहुँच गया। बल्ब की ख़बर देने से बाकी सबके लिए रास्ता आसान हुआ। दोनों काम उपयोगी थे।"
+        ]
+      },
+      "kn": {
+        "title": "ಮೆಟ್ಟಿಲಿನ ದೀಪ",
+        "paragraphs": [
+          "ಕಟ್ಟಡದ ಮೆಟ್ಟಿಲಿನ ಬಲ್ಬ್ ಆರಿಹೋಯಿತು. ರಿತು ಫೋನ್ ಬೆಳಕಿನಲ್ಲಿ ಮೇಲೆ ಹೋದಳು. ನೆರೆಯ ವಾಣಿಯ ಎರಡೂ ಕೈಗಳಲ್ಲಿ ಸಾಮಾನು ಇತ್ತು. ಹಾಗೆ ಹೋಗಲಾಗದೆ ಕೆಳಗೆ ಕಾಯುತ್ತಿದ್ದವರನ್ನು ಕಂಡ ರಿತು ಮೆಟ್ಟಿಲಿಗೆ ಬೆಳಕು ತೋರಿಸಲು ಮರಳಿದಳು.",
+          "ಮರುದಿನವೂ ಬಲ್ಬ್ ಆರಿತ್ತು. ರಿತು ಉಸ್ತುವಾರಿ ವ್ಯಕ್ತಿಗೆ ತಿಳಿಸಿ ಯಾವಾಗ ಬದಲಿಸುತ್ತೀರಿ ಎಂದು ಕೇಳಿದಳು. ಅನುಮತಿ ಪಡೆದು ದುರಸ್ತಿ ಆಗುವವರೆಗೆ ಮೆಟ್ಟಿಲಿನ ನಡುವೆ ಚಿಕ್ಕ ಬ್ಯಾಟರಿ ದೀಪವನ್ನಿಟ್ಟರು.",
+          "ವಾಣಿಗೆ ನೆರವಾದಾಗ ಒಬ್ಬರು ಮೇಲೆ ತಲುಪಿದರು. ಬಲ್ಬ್ ಬಗ್ಗೆ ತಿಳಿಸಿದಾಗ ಉಳಿದವರಿಗೂ ದಾರಿ ಸುಲಭವಾಯಿತು. ಎರಡೂ ಕೆಲಸಗಳು ಮಾಡಲು ಯೋಗ್ಯವಾಗಿದ್ದವು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "empty-tin",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Empty Pencil Tin",
+        "paragraphs": [
+          "At the art table there was a tin marked spare pencils. By Friday it was empty. Joseph had borrowed a pencil on Monday and forgotten to put it back. Several other students had done the same.",
+          "He returned his pencil and suggested adding a place to set pencils at the end of each class. His teacher put a shallow tray beside the door. Students could leave their pencils there while putting away their books.",
+          "The tin was full the next Friday. One reminder and an easier place to return things helped more than accusing everyone of being careless."
+        ]
+      },
+      "hi": {
+        "title": "खाली पेंसिल डिब्बा",
+        "paragraphs": [
+          "चित्रकला की मेज़ पर अतिरिक्त पेंसिल का डिब्बा था। शुक्रवार तक वह खाली हो गया। जोसेफ़ ने सोमवार को पेंसिल ली थी और लौटाना भूल गया। कुछ और छात्रों के साथ भी ऐसा हुआ था।",
+          "वह पेंसिल वापस लाया और कक्षा के अंत में उन्हें रखने की आसान जगह सुझाई। शिक्षक ने दरवाज़े के पास एक खुली थाली रख दी। बच्चे किताबें रखते समय पेंसिल वहाँ छोड़ सकते थे।",
+          "अगले शुक्रवार डिब्बा भरा था। सबको लापरवाह कहने से बेहतर काम एक याद और सामान लौटाने की आसान जगह ने किया।"
+        ]
+      },
+      "kn": {
+        "title": "ಖಾಲಿ ಪೆನ್ಸಿಲ್ ಡಬ್ಬಿ",
+        "paragraphs": [
+          "ಚಿತ್ರಕಲೆ ಮೇಜಿನ ಮೇಲೆ ಹೆಚ್ಚುವರಿ ಪೆನ್ಸಿಲ್‌ಗಳ ಡಬ್ಬಿ ಇತ್ತು. ಶುಕ್ರವಾರಕ್ಕೆ ಅದು ಖಾಲಿಯಾಗಿತ್ತು. ಸೋಮವಾರ ಪೆನ್ಸಿಲ್ ತೆಗೆದುಕೊಂಡಿದ್ದ ಜೋಸೆಫ್ ಹಿಂದಿರುಗಿಸಲು ಮರೆತಿದ್ದನು. ಇನ್ನೂ ಕೆಲವು ಮಕ್ಕಳಿಗೂ ಹಾಗೆಯೇ ಆಗಿತ್ತು.",
+          "ಜೋಸೆಫ್ ತನ್ನ ಪೆನ್ಸಿಲ್ ಹಿಂದಿರುಗಿಸಿ ತರಗತಿ ಮುಗಿದಾಗ ಪೆನ್ಸಿಲ್ ಇಡಲು ಸುಲಭ ಜಾಗ ಕೇಳಿದನು. ಶಿಕ್ಷಕರು ಬಾಗಿಲ ಹತ್ತಿರ ತೆರೆದ ತಟ್ಟೆ ಇಟ್ಟರು. ಪುಸ್ತಕಗಳನ್ನು ಎತ್ತಿಡುವಾಗ ಮಕ್ಕಳು ಅದರಲ್ಲಿ ಪೆನ್ಸಿಲ್ ಇಡಬಹುದಿತ್ತು.",
+          "ಮುಂದಿನ ಶುಕ್ರವಾರ ಡಬ್ಬಿ ತುಂಬಿತ್ತು. ಎಲ್ಲರನ್ನೂ ಅಜಾಗರೂಕರೆಂದು ದೂರುವುದಕ್ಕಿಂತ ನೆನಪಿಸುವುದು ಮತ್ತು ಹಿಂದಿರುಗಿಸಲು ಸುಲಭ ಜಾಗ ಮಾಡಿದ್ದು ಹೆಚ್ಚು ನೆರವಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "garden-gate",
+    "category": "moral",
+    "translations": {
+      "en": {
+        "title": "The Garden Gate",
+        "paragraphs": [
+          "Isha was proud of the garden her apartment group had planted. The gate stuck badly, and only taller people could lift it enough to enter. She offered to carry the younger children through, but one said he wanted to come in without waiting for her.",
+          "Isha asked him to show where the latch caught. They told the caretaker and held the gate while he adjusted it. The next afternoon the youngest child opened it himself and called the others in.",
+          "The garden already belonged to everyone on paper. Fixing the gate made that promise feel real."
+        ]
+      },
+      "hi": {
+        "title": "बगीचे का फाटक",
+        "paragraphs": [
+          "ईशा को अपने मोहल्ले के लगाए बगीचे पर गर्व था। फाटक अटकता था और ऊँचे लोग ही उसे उठाकर खोल पाते थे। ईशा ने छोटे बच्चों को अंदर ले जाने की बात कही। एक बच्चे ने कहा कि वह बिना उसका इंतज़ार किए अंदर जाना चाहता है।",
+          "ईशा ने बच्चे से दिखाने को कहा कि कुंडी कहाँ अटकती है। उन्होंने देखभाल करने वाले को बताया और मरम्मत के समय फाटक थाम लिया। अगली दोपहर सबसे छोटे बच्चे ने खुद फाटक खोला और सबको अंदर बुलाया।",
+          "बगीचा कागज़ पर पहले भी सबका था। फाटक ठीक होने पर वह बात सच में महसूस हुई।"
+        ]
+      },
+      "kn": {
+        "title": "ತೋಟದ ಗೇಟು",
+        "paragraphs": [
+          "ತಮ್ಮ ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ನವರು ಬೆಳೆಸಿದ ತೋಟದ ಬಗ್ಗೆ ಈಶಾಗೆ ಹೆಮ್ಮೆ ಇತ್ತು. ಗೇಟು ಸಿಕ್ಕಿಕೊಳ್ಳುತ್ತಿತ್ತು. ಎತ್ತರದವರು ಮಾತ್ರ ಅದನ್ನು ಎತ್ತಿ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿತ್ತು. ಚಿಕ್ಕ ಮಕ್ಕಳನ್ನು ಒಳಗೆ ಕರೆದುಕೊಂಡು ಹೋಗುತ್ತೇನೆ ಎಂದಾಗ ಒಬ್ಬನು ಅವಳಿಗಾಗಿ ಕಾಯದೆ ಒಳಗೆ ಹೋಗಬೇಕು ಎಂದನು.",
+          "ಚಿಲಕ ಎಲ್ಲಿ ಸಿಕ್ಕುತ್ತದೆ ಎಂದು ತೋರಿಸಲು ಈಶಾ ಕೇಳಿದಳು. ಅವರು ಉಸ್ತುವಾರಿ ವ್ಯಕ್ತಿಗೆ ತಿಳಿಸಿ ದುರಸ್ತಿ ಮಾಡುವಾಗ ಗೇಟನ್ನು ಹಿಡಿದರು. ಮರುದಿನ ಅತಿ ಚಿಕ್ಕ ಮಗು ತಾನೇ ಗೇಟು ತೆರೆದು ಉಳಿದವರನ್ನು ಒಳಗೆ ಕರೆಯಿತು.",
+          "ಕಾಗದದಲ್ಲಿ ತೋಟ ಮೊದಲೇ ಎಲ್ಲರದ್ದಾಗಿತ್ತು. ಗೇಟನ್ನು ಸರಿಪಡಿಸಿದಾಗ ಆ ಮಾತು ಅನುಭವಕ್ಕೂ ಬಂತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "sudama-rice",
+    "category": "krishna",
+    "source": "Śrīmad Bhāgavatam 10.80–81",
+    "translations": {
+      "en": {
+        "title": "Sudama’s Small Gift",
+        "paragraphs": [
+          "Sudama set out for Dvaraka to see Krishna, his old friend from school. His household had little to spare, so his wife wrapped a handful of flattened rice in cloth. He carried it through the streets of the royal city, wondering what use a king could have for such a gift.",
+          "When Krishna heard who had come, he hurried to meet Sudama and welcomed him warmly. They talked about their days as students. Sudama held the bundle close, embarrassed to offer it, but Krishna noticed it and ate the rice with delight.",
+          "On the way home, Sudama thought less about what he had brought and more about how he had been received. In this traditional account, he returned to find his household’s hardship relieved. The small bundle mattered because one friend had thought of another."
+        ]
+      },
+      "hi": {
+        "title": "सुदामा की छोटी भेंट",
+        "paragraphs": [
+          "सुदामा अपने बचपन के मित्र कृष्ण से मिलने द्वारका चले। घर में देने को बहुत कम था, इसलिए उनकी पत्नी ने थोड़े से चिवड़े को कपड़े में बाँध दिया। राजमहल की ओर बढ़ते हुए सुदामा सोच रहे थे कि इतनी छोटी भेंट राजा को कैसे देंगे।",
+          "कृष्ण को पता चला कि सुदामा आए हैं, तो वे स्वयं उनसे मिलने दौड़े। दोनों ने साथ पढ़ने के दिनों को याद किया। सुदामा अपनी पोटली दिखाने में झिझक रहे थे। कृष्ण ने उसे देखा और चिवड़ा बड़े प्रेम से खाया।",
+          "लौटते समय सुदामा को अपनी भेंट से अधिक मित्र का स्वागत याद आया। कथा में जब वे घर पहुँचे, तब उनके परिवार की कठिनाई दूर हो चुकी थी। उस छोटी पोटली का मूल्य उसमें रखे चिवड़े से नहीं, मित्रता से आया था।"
+        ]
+      },
+      "kn": {
+        "title": "ಸುದಾಮನ ಪುಟ್ಟ ಉಡುಗೊರೆ",
+        "paragraphs": [
+          "ಸುದಾಮನು ತನ್ನ ಬಾಲ್ಯದ ಗೆಳೆಯ ಕೃಷ್ಣನನ್ನು ನೋಡಲು ದ್ವಾರಕೆಗೆ ಹೊರಟನು. ಮನೆಯಲ್ಲಿ ಹೆಚ್ಚೇನೂ ಇರಲಿಲ್ಲ. ಅವನ ಹೆಂಡತಿ ಸ್ವಲ್ಪ ಅವಲಕ್ಕಿಯನ್ನು ಬಟ್ಟೆಯಲ್ಲಿ ಕಟ್ಟಿ ಕೊಟ್ಟಳು. ಅರಮನೆಯ ಕಡೆ ನಡೆಯುತ್ತಾ, ರಾಜನಿಗೆ ಇಷ್ಟು ಚಿಕ್ಕ ಕೊಡುಗೆಯನ್ನು ಹೇಗೆ ನೀಡಲಿ ಎಂದು ಸುದಾಮ ಯೋಚಿಸಿದನು.",
+          "ಸುದಾಮ ಬಂದಿದ್ದಾನೆಂದು ಕೇಳಿದ ಕೂಡಲೇ ಕೃಷ್ಣ ಅವನನ್ನು ಸ್ವಾಗತಿಸಲು ಓಡಿಬಂದನು. ಇಬ್ಬರೂ ಒಟ್ಟಿಗೆ ಓದುತ್ತಿದ್ದ ದಿನಗಳನ್ನು ನೆನಪಿಸಿಕೊಂಡರು. ಸುದಾಮ ಗಂಟನ್ನು ಕೊಡಲು ಹಿಂಜರಿದನು. ಅದನ್ನು ಗಮನಿಸಿದ ಕೃಷ್ಣ ಸಂತೋಷದಿಂದ ಅವಲಕ್ಕಿ ತಿಂದನು.",
+          "ಮನೆಗೆ ಮರಳುವಾಗ ಸುದಾಮನಿಗೆ ತನ್ನ ಉಡುಗೊರೆಗಿಂತ ಸ್ನೇಹಿತನ ಆತಿಥ್ಯವೇ ಹೆಚ್ಚು ನೆನಪಾಯಿತು. ಕಥೆಯಲ್ಲಿ ಅವನು ಮನೆ ತಲುಪಿದಾಗ ಕುಟುಂಬದ ಕಷ್ಟ ದೂರವಾಗಿತ್ತು. ಆ ಪುಟ್ಟ ಗಂಟಿಗೆ ಬೆಲೆ ಬಂದದ್ದು ಅದರೊಳಗಿನ ಅವಲಕ್ಕಿಯಿಂದಲ್ಲ, ಗೆಳೆತನದಿಂದ."
+        ]
+      }
+    }
+  },
+  {
+    "id": "govardhana-shelter",
+    "category": "krishna",
+    "source": "Śrīmad Bhāgavatam 10.24–25",
+    "translations": {
+      "en": {
+        "title": "Shelter Beneath Govardhana",
+        "paragraphs": [
+          "Krishna asked the people of Vraja to honor Govardhana Hill, the land and pastures that sustained their cattle. When the villagers followed his suggestion, Indra grew angry. Rain fell in sheets, and their usual shelters could no longer keep everyone dry.",
+          "In the story, Krishna lifted the hill and held it above the villagers. People came underneath with their cattle and gathered close. For seven days they waited together. The very hill they had thanked for its grass became their refuge from the rain.",
+          "When the storm ended, Krishna set Govardhana back in its place. The villagers went home. The episode invites listeners to remember the places they depend on and the people who share shelter when trouble comes."
+        ]
+      },
+      "hi": {
+        "title": "गोवर्धन की छाँव",
+        "paragraphs": [
+          "कृष्ण ने व्रज के लोगों से कहा कि गोवर्धन पर्वत का सम्मान करें। उसी की धरती और घास उनके पशुओं का पालन करती थी। गाँव वालों ने उनकी बात मानी तो इंद्र नाराज़ हुए। तेज़ वर्षा में साधारण छप्पर सबको बचाने के लिए कम पड़ गए।",
+          "कथा में कृष्ण ने गोवर्धन को उठा लिया। लोग अपने पशुओं को साथ लेकर पर्वत के नीचे आ गए। सात दिन तक सब वहीं साथ रहे। जिस पर्वत को उन्होंने घास के लिए धन्यवाद दिया था, वही अब उनका आश्रय बन गया।",
+          "वर्षा थमने पर कृष्ण ने पर्वत वापस रख दिया और गाँव वाले घर लौटे। यह कथा उन जगहों की याद दिलाती है जिन पर हम निर्भर रहते हैं और उन लोगों की भी जो मुसीबत में अपना आश्रय बाँटते हैं।"
+        ]
+      },
+      "kn": {
+        "title": "ಗೋವರ್ಧನದ ಆಸರೆ",
+        "paragraphs": [
+          "ವ್ರಜದ ಜನರ ಜಾನುವಾರುಗಳಿಗೆ ಗೋವರ್ಧನ ಬೆಟ್ಟದ ಹುಲ್ಲು ಆಹಾರವಾಗಿತ್ತು. ಆ ಬೆಟ್ಟವನ್ನು ಗೌರವಿಸೋಣ ಎಂದು ಕೃಷ್ಣ ಹೇಳಿದನು. ಊರಿನವರು ಅವನ ಮಾತು ಕೇಳಿದಾಗ ಇಂದ್ರ ಕೋಪಗೊಂಡನು. ಧಾರಾಕಾರ ಮಳೆ ಸುರಿಯಿತು. ಎಲ್ಲರನ್ನೂ ಕಾಪಾಡಲು ಮನೆಯ ಛಾವಣಿಗಳು ಸಾಲಲಿಲ್ಲ.",
+          "ಕಥೆಯಲ್ಲಿ ಕೃಷ್ಣ ಬೆಟ್ಟವನ್ನೇ ಎತ್ತಿ ಹಿಡಿದನು. ಜನರು ದನಕರುಗಳನ್ನು ಕರೆದುಕೊಂಡು ಅದರ ಅಡಿಗೆ ಬಂದರು. ಏಳು ದಿನಗಳ ಕಾಲ ಎಲ್ಲರೂ ಅಲ್ಲೇ ಒಟ್ಟಿಗೆ ಇದ್ದರು. ಹುಲ್ಲಿಗಾಗಿ ಅವರು ಕೃತಜ್ಞತೆ ಸಲ್ಲಿಸಿದ ಬೆಟ್ಟವೇ ಈಗ ಅವರಿಗೆ ಆಶ್ರಯವಾಯಿತು.",
+          "ಮಳೆ ನಿಂತ ಮೇಲೆ ಕೃಷ್ಣ ಬೆಟ್ಟವನ್ನು ಮತ್ತೆ ಅದರ ಜಾಗದಲ್ಲಿಟ್ಟನು. ಜನರು ಮನೆಗೆ ಹೋದರು. ನಾವು ಅವಲಂಬಿಸುವ ನೆಲವನ್ನೂ ಕಷ್ಟದಲ್ಲಿ ಆಸರೆ ಹಂಚಿಕೊಳ್ಳುವ ಜನರನ್ನೂ ಈ ಕಥೆ ನೆನಪಿಸುತ್ತದೆ."
+        ]
+      }
+    }
+  },
+  {
+    "id": "yashoda-sky",
+    "category": "krishna",
+    "source": "Śrīmad Bhāgavatam 10.8",
+    "translations": {
+      "en": {
+        "title": "The Sky in Krishna’s Mouth",
+        "paragraphs": [
+          "The children told Yashoda that Krishna had eaten dirt. Like any worried parent, she asked him what had happened. Krishna said he had eaten no dirt and invited her to look inside his mouth. She expected to see an ordinary child with muddy lips.",
+          "Instead, the story says she saw the earth, the sky, and the whole universe. There was even a likeness of the scene in which she stood. For a moment, everything she thought she understood about the little boy seemed much larger.",
+          "Then her familiar affection returned. He was still the child she cared for, and she held him close. The story keeps those two feelings together, the wonder of seeing something vast and the warmth of looking after someone small."
+        ]
+      },
+      "hi": {
+        "title": "कृष्ण के मुख में आकाश",
+        "paragraphs": [
+          "बच्चों ने यशोदा से कहा कि कृष्ण ने मिट्टी खाई है। चिंतित यशोदा ने उनसे पूछा कि क्या हुआ। कृष्ण ने कहा कि उन्होंने मिट्टी नहीं खाई और माँ से अपना मुँह देखने को कहा। यशोदा को लगा कि उन्हें बस मिट्टी लगी हुई दिखाई देगी।",
+          "कथा के अनुसार उन्होंने वहाँ धरती, आकाश और पूरा ब्रह्मांड देखा। उसमें वे स्वयं भी दिखाई दीं, उसी क्षण कृष्ण के सामने खड़ी हुईं। एक पल के लिए जिस बालक को वे अच्छी तरह जानती थीं, उसका रूप उनकी समझ से बहुत बड़ा हो गया।",
+          "फिर उनका परिचित वात्सल्य लौट आया। कृष्ण वही नन्हे बालक थे जिनकी वे देखभाल करती थीं। यशोदा ने उन्हें अपने पास कर लिया। इस कथा में विशाल संसार का आश्चर्य और एक बच्चे के लिए माँ का स्नेह साथ रहते हैं।"
+        ]
+      },
+      "kn": {
+        "title": "ಕೃಷ್ಣನ ಬಾಯಲ್ಲಿನ ಆಕಾಶ",
+        "paragraphs": [
+          "ಕೃಷ್ಣ ಮಣ್ಣು ತಿಂದಿದ್ದಾನೆ ಎಂದು ಮಕ್ಕಳು ಯಶೋದೆಗೆ ಹೇಳಿದರು. ಚಿಂತೆಯಾದ ಯಶೋದೆ ಏನಾಯಿತೆಂದು ಕೇಳಿದಳು. ಕೃಷ್ಣ ತಾನು ಮಣ್ಣು ತಿಂದಿಲ್ಲವೆಂದು ಹೇಳಿ ಬಾಯಿ ತೆರೆದು ತೋರಿಸಿದನು. ತುಟಿಗೆ ಅಂಟಿದ ಮಣ್ಣು ಕಾಣಬಹುದು ಎಂದು ಯಶೋದೆ ಭಾವಿಸಿದಳು.",
+          "ಆದರೆ ಕಥೆಯ ಪ್ರಕಾರ ಅವಳಿಗೆ ಭೂಮಿ, ಆಕಾಶ ಮತ್ತು ಇಡೀ ವಿಶ್ವವೇ ಕಾಣಿಸಿತು. ಕೃಷ್ಣನ ಮುಂದೆ ನಿಂತ ತನ್ನ ರೂಪವನ್ನೂ ಅವಳು ಕಂಡಳು. ಚೆನ್ನಾಗಿ ಗೊತ್ತಿದೆ ಎಂದುಕೊಂಡ ಆ ಪುಟ್ಟ ಮಗುವಿನ ರೂಪ ಕ್ಷಣಕಾಲ ಅವಳ ಕಲ್ಪನೆಗಿಂತ ದೊಡ್ಡದಾಯಿತು.",
+          "ಮತ್ತೆ ಅವಳಿಗೆ ತನ್ನ ಮಗುವಿನ ಮೇಲಿನ ಸಹಜ ಪ್ರೀತಿ ತುಂಬಿಬಂತು. ಅವನು ಅವಳು ಸಾಕುತ್ತಿದ್ದ ಅದೇ ಪುಟ್ಟ ಕೃಷ್ಣ. ಯಶೋದೆ ಅವನನ್ನು ಹತ್ತಿರಕ್ಕೆ ಎಳೆದುಕೊಂಡಳು. ಈ ಕಥೆಯಲ್ಲಿ ವಿಶಾಲ ವಿಶ್ವದ ವಿಸ್ಮಯವೂ ಮಗುವಿನ ಮೇಲಿನ ತಾಯಿಯ ಮಮತೆಯೂ ಒಟ್ಟಿಗೆ ಇವೆ."
+        ]
+      }
+    }
+  },
+  {
+    "id": "kaliya-yamuna",
+    "category": "krishna",
+    "source": "Śrīmad Bhāgavatam 10.16",
+    "translations": {
+      "en": {
+        "title": "Kaliya and the River",
+        "paragraphs": [
+          "A stretch of the Yamuna had become dangerous in the story of Kaliya, a many-headed serpent. Its waters could no longer be approached safely. Krishna entered the river, and the people on the bank watched with alarm when they could no longer see him.",
+          "Krishna emerged and danced on the serpent’s hoods until Kaliya ceased to fight. The serpent’s wives pleaded for mercy. Krishna spared Kaliya and told him to leave the river with his family. The people could approach the water again.",
+          "The story could have ended with a victory alone. Instead, it remembers a plea for mercy and a way to end the danger without destroying the one who caused it."
+        ]
+      },
+      "hi": {
+        "title": "कालिय और यमुना",
+        "paragraphs": [
+          "कालिय की कथा में यमुना का एक हिस्सा खतरनाक हो गया था। कई फनों वाला नाग कालिय वहाँ रहता था और लोग उस पानी के पास सुरक्षित नहीं जा सकते थे। कृष्ण नदी में उतरे। जब वे दिखाई देने बंद हुए तो किनारे पर खड़े लोग घबरा गए।",
+          "कृष्ण फिर दिखाई दिए और नाग के फनों पर नाचने लगे। अंत में कालिय ने लड़ना छोड़ दिया। नाग की पत्नियों ने दया माँगी। कृष्ण ने कालिय को जीवनदान दिया और परिवार के साथ नदी छोड़ने को कहा। लोग फिर पानी के पास जा सके।",
+          "यह कथा विजय पर ही समाप्त हो सकती थी। पर इसमें दया की विनती भी याद रखी गई है और खतरे को दूर करने का ऐसा उपाय भी जिसमें उसे पैदा करने वाले का विनाश ज़रूरी नहीं था।"
+        ]
+      },
+      "kn": {
+        "title": "ಕಾಳಿಯ ಮತ್ತು ಯಮುನೆ",
+        "paragraphs": [
+          "ಕಾಳಿಯನ ಕಥೆಯಲ್ಲಿ ಯಮುನಾ ನದಿಯ ಒಂದು ಭಾಗ ಅಪಾಯಕಾರಿಯಾಗಿತ್ತು. ಅನೇಕ ಹೆಡೆಗಳ ಕಾಳಿಯ ಎಂಬ ಸರ್ಪ ಅಲ್ಲಿ ವಾಸಿಸುತ್ತಿತ್ತು. ಜನರು ನೀರಿನ ಬಳಿ ಸುರಕ್ಷಿತವಾಗಿ ಹೋಗಲಾಗುತ್ತಿರಲಿಲ್ಲ. ಕೃಷ್ಣ ನದಿಗೆ ಇಳಿದನು. ಅವನು ಕಾಣದಾದಾಗ ದಡದಲ್ಲಿದ್ದ ಜನರಿಗೆ ಆತಂಕವಾಯಿತು.",
+          "ಕೃಷ್ಣ ಮತ್ತೆ ಕಾಣಿಸಿಕೊಂಡು ಸರ್ಪದ ಹೆಡೆಗಳ ಮೇಲೆ ಕುಣಿದನು. ಕೊನೆಗೆ ಕಾಳಿಯ ಹೋರಾಟ ನಿಲ್ಲಿಸಿದನು. ಅವನ ಪತ್ನಿಯರು ದಯೆ ತೋರಲು ಬೇಡಿದರು. ಕೃಷ್ಣ ಕಾಳಿಯನನ್ನು ಉಳಿಸಿ ಕುಟುಂಬದೊಂದಿಗೆ ನದಿ ಬಿಟ್ಟು ಹೋಗುವಂತೆ ಹೇಳಿದನು. ಜನರು ಮತ್ತೆ ನೀರಿನ ಹತ್ತಿರ ಹೋಗುವಂತಾಯಿತು.",
+          "ಕಥೆ ಕೇವಲ ಗೆಲುವಿನಲ್ಲೇ ಮುಗಿಯಬಹುದಿತ್ತು. ಆದರೆ ಅದು ದಯೆಯ ಬೇಡಿಕೆಯನ್ನೂ ಅಪಾಯ ತಂದವನನ್ನೇ ನಾಶಮಾಡದೆ ಅಪಾಯವನ್ನು ಕೊನೆಗೊಳಿಸಿದ ರೀತಿಯನ್ನೂ ನೆನಪಿಸುತ್ತದೆ."
+        ]
+      }
+    }
+  },
+  {
+    "id": "damodara-rope",
+    "category": "krishna",
+    "source": "Śrīmad Bhāgavatam 10.9–10",
+    "translations": {
+      "en": {
+        "title": "The Rope That Wouldn’t Reach",
+        "paragraphs": [
+          "One morning, after Krishna had broken a pot, Yashoda tried to tie him to a wooden mortar. The rope fell short, so she fetched another piece and added it. Again it fell short. The people watching saw her work and the child beside her.",
+          "Yashoda kept trying. The story says that when Krishna saw how tired she had become, he let her bind him. Later he pulled the mortar between two trees, which fell. The story connects that fall with the release of two beings who had been bound in the trees.",
+          "Listeners often remember the first scene best. The mother was doing ordinary work in a busy home. The child finally stood still for her. A small domestic moment became the center of a much larger story."
+        ]
+      },
+      "hi": {
+        "title": "न पहुँचने वाली रस्सी",
+        "paragraphs": [
+          "एक सुबह कृष्ण ने एक मटका तोड़ दिया। यशोदा ने उन्हें लकड़ी की ओखली से बाँधना चाहा। रस्सी छोटी पड़ गई, इसलिए उन्होंने दूसरी रस्सी जोड़ दी। फिर भी वह कम पड़ी। पास खड़े लोग यशोदा को कोशिश करते देखते रहे।",
+          "यशोदा ने प्रयास जारी रखा। कथा में कृष्ण ने उनकी थकान देखी और आखिर उन्हें स्वयं को बाँधने दिया। बाद में कृष्ण ओखली को दो पेड़ों के बीच ले गए और पेड़ गिर गए। कथा में इन पेड़ों में बँधे दो प्राणियों को मुक्ति मिली।",
+          "कई श्रोताओं को सबसे ज़्यादा पहला दृश्य याद रहता है। घर के रोज़ के काम में लगी माँ और उसके लिए आखिर ठहर जाने वाला बालक। घर का एक छोटा-सा पल बहुत बड़ी कथा का केंद्र बन गया।"
+        ]
+      },
+      "kn": {
+        "title": "ಸಾಲದ ಹಗ್ಗ",
+        "paragraphs": [
+          "ಒಂದು ಬೆಳಗ್ಗೆ ಕೃಷ್ಣ ಮಡಕೆ ಒಡೆದನು. ಯಶೋದೆ ಅವನನ್ನು ಮರದ ಒರಳಿಗೆ ಕಟ್ಟಲು ಮುಂದಾದಳು. ಹಗ್ಗ ಸಾಲಲಿಲ್ಲ. ಇನ್ನೊಂದು ತುಂಡು ಸೇರಿಸಿದರೂ ಅದು ಚಿಕ್ಕದಾಗಿಯೇ ಉಳಿಯಿತು. ಸುತ್ತಲಿದ್ದವರು ಅವಳ ಪ್ರಯತ್ನವನ್ನು ನೋಡುತ್ತಿದ್ದರು.",
+          "ಯಶೋದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಳು. ಅವಳು ದಣಿದಿರುವುದನ್ನು ಕಂಡ ಕೃಷ್ಣ ಕೊನೆಗೆ ಅವಳಿಗೆ ತನ್ನನ್ನು ಕಟ್ಟಲು ಬಿಟ್ಟನೆಂದು ಕಥೆ ಹೇಳುತ್ತದೆ. ಆಮೇಲೆ ಅವನು ಒರಳನ್ನು ಎರಡು ಮರಗಳ ನಡುವೆ ಎಳೆದಾಗ ಮರಗಳು ಉರುಳಿದವು. ಆ ಮರಗಳಲ್ಲಿ ಬಂಧಿತರಾಗಿದ್ದ ಇಬ್ಬರಿಗೆ ಬಿಡುಗಡೆಯಾಯಿತು.",
+          "ಹಲವರಿಗೆ ಮೊದಲು ನೆನಪಾಗುವುದು ಮನೆಯ ಆ ದೃಶ್ಯವೇ. ದಿನದ ಕೆಲಸದಲ್ಲಿ ನಿರತಳಾಗಿದ್ದ ತಾಯಿ ಮತ್ತು ಅವಳಿಗಾಗಿ ಕೊನೆಗೆ ಸುಮ್ಮನೆ ನಿಂತ ಮಗು. ಮನೆಯ ಒಂದು ಪುಟ್ಟ ಘಟನೆ ದೊಡ್ಡ ಕಥೆಯ ಕೇಂದ್ರವಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "arjuna-focus",
+    "category": "epic",
+    "source": "Mahābhārata, Ādi Parva",
+    "translations": {
+      "en": {
+        "title": "What Arjuna Saw",
+        "paragraphs": [
+          "Drona placed a wooden bird in a tree and called his pupils one by one. Each was to draw his bow and wait. Before any arrow could fly, the teacher asked what the pupil could see.",
+          "The answers included the tree, the bird, and the people nearby. When Arjuna’s turn came, Drona asked the same questions. Arjuna’s attention was on the bird alone, and finally on its head. Drona gave the word, and the arrow struck its mark.",
+          "The other students had described the scene accurately. Arjuna had practiced narrowing his attention to what the moment required. There are times to look at the whole tree and times to look at one branch."
+        ]
+      },
+      "hi": {
+        "title": "अर्जुन को क्या दिखाई दिया",
+        "paragraphs": [
+          "द्रोण ने एक पेड़ पर लकड़ी की चिड़िया रखी और शिष्यों को बारी-बारी बुलाया। हर शिष्य को धनुष खींचकर रुकना था। तीर चलाने से पहले गुरु पूछते कि सामने क्या दिखाई दे रहा है।",
+          "किसी ने पेड़ देखा, किसी ने चिड़िया और आसपास खड़े लोगों को भी देखा। अर्जुन की बारी आई तो द्रोण ने वही सवाल किए। अर्जुन ने पहले केवल चिड़िया और फिर केवल उसका सिर बताया। संकेत मिलने पर उसका तीर निशाने पर लगा।",
+          "बाकी शिष्यों ने जो देखा था, ठीक बताया था। अर्जुन ने उस क्षण ज़रूरी चीज़ पर ध्यान टिकाने का अभ्यास किया था। कभी पूरे पेड़ को देखना उपयोगी है और कभी उसकी एक शाखा पर ध्यान देना।"
+        ]
+      },
+      "kn": {
+        "title": "ಅರ್ಜುನನಿಗೆ ಕಂಡದ್ದು",
+        "paragraphs": [
+          "ದ್ರೋಣರು ಮರದ ಮೇಲೆ ಮರದಿಂದ ಮಾಡಿದ ಹಕ್ಕಿಯನ್ನು ಇಟ್ಟು ಶಿಷ್ಯರನ್ನು ಒಬ್ಬೊಬ್ಬರಾಗಿ ಕರೆದರು. ಪ್ರತಿಯೊಬ್ಬರೂ ಬಿಲ್ಲು ಎಳೆದು ಕಾಯಬೇಕಿತ್ತು. ಬಾಣ ಬಿಡುವ ಮೊದಲು ಅವರಿಗೆ ಏನು ಕಾಣುತ್ತಿದೆ ಎಂದು ಗುರು ಕೇಳಿದರು.",
+          "ಕೆಲವರಿಗೆ ಮರ, ಹಕ್ಕಿ ಮತ್ತು ಸುತ್ತಲಿನ ಜನರೂ ಕಾಣಿಸಿದರು. ಅರ್ಜುನನ ಸರದಿ ಬಂದಾಗ ದ್ರೋಣರು ಅದೇ ಪ್ರಶ್ನೆ ಕೇಳಿದರು. ಅರ್ಜುನ ಮೊದಲು ಹಕ್ಕಿಯನ್ನಷ್ಟೇ, ನಂತರ ಅದರ ತಲೆಯನ್ನಷ್ಟೇ ನೋಡುತ್ತಿದ್ದನು. ಗುರು ಸೂಚನೆ ನೀಡಿದಾಗ ಬಾಣ ಗುರಿ ತಲುಪಿತು.",
+          "ಉಳಿದವರು ತಮಗೆ ಕಂಡದ್ದನ್ನು ಸರಿಯಾಗಿಯೇ ಹೇಳಿದರು. ಅರ್ಜುನ ಆ ಕ್ಷಣಕ್ಕೆ ಬೇಕಾದದ್ದರ ಮೇಲೆ ಗಮನ ಇಡಲು ಅಭ್ಯಾಸ ಮಾಡಿದ್ದನು. ಕೆಲವೊಮ್ಮೆ ಇಡೀ ಮರ ನೋಡಬೇಕು. ಕೆಲವೊಮ್ಮೆ ಒಂದು ಕೊಂಬೆಯ ಮೇಲೆ ಗಮನ ಸಾಕು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "yaksha-lake",
+    "category": "epic",
+    "source": "Mahābhārata, Vana Parva",
+    "translations": {
+      "en": {
+        "title": "The Question at the Lake",
+        "paragraphs": [
+          "During their exile, the Pandava brothers grew thirsty. At a lake, an unseen voice warned that its questions must be answered before anyone drank. Four brothers ignored the warning and fell. When Yudhishthira arrived, he put his thirst aside and listened.",
+          "After he answered the questions, the guardian offered to restore one brother. Yudhishthira chose Nakula. He reasoned that Kunti still had a son in him and that Madri should have a surviving son too.",
+          "The guardian was pleased by his fairness and restored all the brothers. Yudhishthira could have chosen the ally he most needed. He remembered someone whose interests were easy to overlook."
+        ]
+      },
+      "hi": {
+        "title": "झील का प्रश्न",
+        "paragraphs": [
+          "वनवास के दौरान पांडवों को प्यास लगी। एक झील पर अनसुनी आवाज़ ने चेताया कि पानी पीने से पहले उसके प्रश्नों का उत्तर देना होगा। चार भाइयों ने चेतावनी नहीं मानी और गिर पड़े। युधिष्ठिर आए तो उन्होंने प्यास को रोककर बात सुनी।",
+          "प्रश्नों के उत्तर के बाद यक्ष ने कहा कि एक भाई को जीवित कर सकते हैं। युधिष्ठिर ने नकुल को चुना। उनका विचार था कि कुंती का एक पुत्र वे स्वयं हैं और माद्री का एक पुत्र भी जीवित रहना चाहिए।",
+          "यक्ष इस न्यायपूर्ण सोच से प्रसन्न हुआ और सभी भाइयों को लौटा दिया। युधिष्ठिर अपने लिए सबसे उपयोगी भाई चुन सकते थे। उन्होंने उस व्यक्ति का हित याद रखा जिसे भूल जाना आसान था।"
+        ]
+      },
+      "kn": {
+        "title": "ಸರೋವರದ ಪ್ರಶ್ನೆ",
+        "paragraphs": [
+          "ವನವಾಸದಲ್ಲಿ ಪಾಂಡವರಿಗೆ ಬಾಯಾರಿಕೆಯಾಯಿತು. ಸರೋವರವೊಂದರಲ್ಲಿ ನೀರು ಕುಡಿಯುವ ಮೊದಲು ತನ್ನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಬೇಕೆಂದು ಕಾಣದ ಧ್ವನಿ ಎಚ್ಚರಿಸಿತು. ನಾಲ್ವರು ಸಹೋದರರು ಮಾತು ಕೇಳದೆ ಬಿದ್ದುಹೋದರು. ಯುಧಿಷ್ಠಿರ ಬಂದಾಗ ತನ್ನ ಬಾಯಾರಿಕೆಯನ್ನು ಮರೆತು ಪ್ರಶ್ನೆ ಕೇಳಿದನು.",
+          "ಉತ್ತರಗಳನ್ನು ಕೇಳಿದ ಯಕ್ಷ ಒಬ್ಬ ಸಹೋದರನನ್ನು ಬದುಕಿಸಬಹುದೆಂದನು. ಯುಧಿಷ್ಠಿರ ನಕುಲನನ್ನು ಆರಿಸಿದನು. ಕುಂತಿಗೆ ತಾನೊಬ್ಬ ಮಗ ಉಳಿದಿದ್ದಾನೆ. ಮಾದ್ರಿಗೂ ಒಬ್ಬ ಮಗ ಉಳಿಯಬೇಕು ಎಂದು ಹೇಳಿದನು.",
+          "ಅವನ ನ್ಯಾಯಬುದ್ಧಿಯಿಂದ ಸಂತೋಷಗೊಂಡ ಯಕ್ಷ ಎಲ್ಲ ಸಹೋದರರನ್ನೂ ಬದುಕಿಸಿದನು. ಯುಧಿಷ್ಠಿರ ತನಗೆ ಹೆಚ್ಚು ನೆರವಾಗುವವನನ್ನು ಆರಿಸಬಹುದಿತ್ತು. ಆದರೆ ಸುಲಭವಾಗಿ ಮರೆಯಬಹುದಾದ ಮತ್ತೊಬ್ಬರ ಹಿತವನ್ನು ನೆನಪಿಸಿಕೊಂಡನು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "krishna-choice",
+    "category": "epic",
+    "source": "Mahābhārata, Udyoga Parva",
+    "translations": {
+      "en": {
+        "title": "A Choice Before the War",
+        "paragraphs": [
+          "Arjuna and Duryodhana both went to ask Krishna for help before the war. Krishna offered a choice. On one side stood his army. On the other side stood Krishna himself, who would take no weapon and would not fight.",
+          "Arjuna chose Krishna. Duryodhana was pleased to have the army. Each left thinking he had received the better part of the offer. Krishna later guided Arjuna’s chariot.",
+          "Counting soldiers made one choice easy to measure. Arjuna valued judgment and companionship when difficult decisions came. The two men answered the same question by thinking about different needs."
+        ]
+      },
+      "hi": {
+        "title": "युद्ध से पहले का चुनाव",
+        "paragraphs": [
+          "युद्ध से पहले अर्जुन और दुर्योधन दोनों कृष्ण से सहायता माँगने पहुँचे। कृष्ण ने दो विकल्प दिए। एक ओर उनकी सेना थी। दूसरी ओर वे स्वयं थे, लेकिन वे कोई शस्त्र नहीं उठाएँगे और युद्ध नहीं करेंगे।",
+          "अर्जुन ने कृष्ण को चुना। दुर्योधन सेना पाकर प्रसन्न हुआ। दोनों को लगा कि उन्हें अपनी पसंद की बेहतर चीज़ मिली। बाद में कृष्ण ने अर्जुन का रथ संभाला।",
+          "सेना को गिनना आसान था। अर्जुन को कठिन निर्णयों के समय समझ और साथ की ज़रूरत दिखाई दी। एक ही चुनाव के सामने खड़े दोनों व्यक्तियों की ज़रूरतें अलग थीं।"
+        ]
+      },
+      "kn": {
+        "title": "ಯುದ್ಧದ ಮುಂಚಿನ ಆಯ್ಕೆ",
+        "paragraphs": [
+          "ಯುದ್ಧಕ್ಕೂ ಮುನ್ನ ಅರ್ಜುನ ಮತ್ತು ದುರ್ಯೋಧನ ಇಬ್ಬರೂ ಕೃಷ್ಣನ ನೆರವು ಕೋರಿದರು. ಕೃಷ್ಣ ಎರಡು ಆಯ್ಕೆಗಳನ್ನು ಕೊಟ್ಟನು. ಒಂದೆಡೆ ತನ್ನ ಸೇನೆ. ಇನ್ನೊಂದೆಡೆ ತಾನೇ, ಆದರೆ ಆಯುಧ ಹಿಡಿಯುವುದಿಲ್ಲ ಮತ್ತು ಹೋರಾಡುವುದಿಲ್ಲ ಎಂದನು.",
+          "ಅರ್ಜುನ ಕೃಷ್ಣನನ್ನು ಆರಿಸಿದನು. ಸೇನೆ ಸಿಕ್ಕಿದ್ದಕ್ಕೆ ದುರ್ಯೋಧನ ಸಂತೋಷಪಟ್ಟನು. ಇಬ್ಬರಿಗೂ ತಮಗೆ ಬೇಕಾದ ಉತ್ತಮ ಆಯ್ಕೆ ಸಿಕ್ಕಿತೆನಿಸಿತು. ನಂತರ ಕೃಷ್ಣ ಅರ್ಜುನನ ರಥವನ್ನು ನಡೆಸಿದನು.",
+          "ಸೈನಿಕರನ್ನು ಎಣಿಸುವುದು ಸುಲಭ. ಕಷ್ಟದ ನಿರ್ಧಾರಗಳ ಸಮಯದಲ್ಲಿ ವಿವೇಕದ ಮಾತು ಮತ್ತು ಸಂಗಾತಿಯ ಅಗತ್ಯ ಅರ್ಜುನನಿಗೆ ಕಂಡಿತು. ಒಂದೇ ಪ್ರಶ್ನೆಗೆ ಇಬ್ಬರೂ ತಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಉತ್ತರಿಸಿದರು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "bhima-tail",
+    "category": "epic",
+    "source": "Mahābhārata, Vana Parva",
+    "translations": {
+      "en": {
+        "title": "Bhima and the Tail",
+        "paragraphs": [
+          "On a mountain path, Bhima found an old monkey lying across the way. The monkey asked Bhima to move his tail aside himself. Bhima was proud of his strength and expected to do it with one hand.",
+          "The tail would not move. He tried again more carefully and obtained the same result. Bhima dropped his proud tone and asked who the monkey truly was. The monkey revealed himself as Hanuman, his elder brother through the wind god.",
+          "The path had interrupted Bhima for a few minutes. His request for help turned the delay into a meeting he could remember. Strength had brought him far, and humility helped him take the next step."
+        ]
+      },
+      "hi": {
+        "title": "भीम और पूँछ",
+        "paragraphs": [
+          "पहाड़ी रास्ते पर भीम को एक बूढ़ा वानर लेटा मिला। वानर ने कहा कि भीम स्वयं उसकी पूँछ रास्ते से हटा दें। अपने बल पर भरोसा रखने वाले भीम को लगा कि एक हाथ से काम हो जाएगा।",
+          "पूँछ हिली तक नहीं। भीम ने फिर ध्यान से प्रयास किया, पर परिणाम वही रहा। उन्होंने अपना अभिमान छोड़कर पूछा कि वह वानर वास्तव में कौन है। वानर ने हनुमान के रूप में अपना परिचय दिया। वायु देव के कारण वे भीम के बड़े भाई थे।",
+          "रास्ता कुछ देर के लिए रुका था। मदद माँगने पर वही देरी यादगार भेंट बन गई। बल भीम को वहाँ तक लाया था, और विनम्रता ने आगे का रास्ता दिखाया।"
+        ]
+      },
+      "kn": {
+        "title": "ಭೀಮ ಮತ್ತು ಬಾಲ",
+        "paragraphs": [
+          "ಬೆಟ್ಟದ ದಾರಿಯಲ್ಲಿ ಭೀಮನಿಗೆ ಒಂದು ವಯಸ್ಸಾದ ಕೋತಿ ಅಡ್ಡಲಾಗಿ ಮಲಗಿರುವುದು ಕಂಡಿತು. ತನ್ನ ಬಾಲವನ್ನು ಭೀಮನೇ ಸರಿಸಲಿ ಎಂದು ಕೋತಿ ಹೇಳಿತು. ಬಲದ ಮೇಲೆ ಹೆಮ್ಮೆ ಇದ್ದ ಭೀಮ ಒಂದು ಕೈಯಲ್ಲೇ ಅದನ್ನು ಸರಿಸಬಹುದೆಂದುಕೊಂಡನು.",
+          "ಬಾಲ ಕದಲಲೇ ಇಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದರೂ ಫಲ ಅದೇ. ಭೀಮ ಹೆಮ್ಮೆಯ ಮಾತು ಬಿಟ್ಟು, ನೀನು ನಿಜವಾಗಿ ಯಾರು ಎಂದು ಕೇಳಿದನು. ಕೋತಿ ತಾನು ಹನುಮಂತನೆಂದೂ ವಾಯುದೇವನ ಮೂಲಕ ಭೀಮನ ಅಣ್ಣನೆಂದೂ ತಿಳಿಸಿತು.",
+          "ದಾರಿಯಲ್ಲಿ ಆದ ಪುಟ್ಟ ವಿಳಂಬ ಸಹಾಯ ಕೇಳಿದ ಮೇಲೆ ನೆನಪಿಡುವ ಭೇಟಿಯಾಯಿತು. ಭೀಮನ ಬಲ ಅವನನ್ನು ಅಲ್ಲಿಯವರೆಗೆ ತಂದಿತ್ತು. ಮುಂದಿನ ಹೆಜ್ಜೆಗೆ ವಿನಯ ನೆರವಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "savitri-walk",
+    "category": "epic",
+    "source": "Mahābhārata, Vana Parva",
+    "translations": {
+      "en": {
+        "title": "Savitri’s Long Walk",
+        "paragraphs": [
+          "When Yama came for Satyavan, Savitri followed him. The path grew long, and Yama told her to turn back. She kept walking beside him and spoke respectfully about goodness and the obligations people have to each other.",
+          "Pleased by her words, Yama offered several boons while withholding Satyavan’s life. Savitri asked for blessings for the families she loved. One of her requests depended on a future with Satyavan, a future that could exist only if he lived.",
+          "Yama recognized the force of her request and restored Satyavan. Savitri’s part in the story was a long conversation sustained by patience. She listened closely enough to see what the promises meant together."
+        ]
+      },
+      "hi": {
+        "title": "सावित्री की लंबी राह",
+        "paragraphs": [
+          "यम सत्यवान को लेने आए तो सावित्री उनके पीछे चल दीं। रास्ता लंबा था और यम ने उन्हें लौटने को कहा। सावित्री साथ चलती रहीं और अच्छे आचरण तथा एक-दूसरे के प्रति कर्तव्य पर सम्मान से बात करती रहीं।",
+          "यम ने प्रसन्न होकर कई वर देने की बात कही, पर सत्यवान के जीवन का वर छोड़ दिया। सावित्री ने अपने प्रिय परिवारों के लिए आशीर्वाद माँगा। एक वर की पूर्ति सत्यवान के साथ उनके भविष्य पर निर्भर थी। वह भविष्य सत्यवान के जीवित रहने पर ही संभव था।",
+          "यम ने उनकी बात का अर्थ समझा और सत्यवान का जीवन लौटा दिया। सावित्री ने धैर्य से संवाद जारी रखा था। उन्होंने ध्यान से सुना और समझा कि सारे वचनों का साथ में क्या अर्थ होगा।"
+        ]
+      },
+      "kn": {
+        "title": "ಸಾವಿತ್ರಿಯ ಉದ್ದದ ನಡೆ",
+        "paragraphs": [
+          "ಸತ್ಯವಾನನನ್ನು ಕರೆದೊಯ್ಯಲು ಯಮ ಬಂದಾಗ ಸಾವಿತ್ರಿ ಅವನ ಹಿಂದೆ ನಡೆದಳು. ದಾರಿ ಉದ್ದವಾಯಿತು. ಹಿಂದಿರುಗು ಎಂದು ಯಮ ಹೇಳಿದರೂ ಅವಳು ಜೊತೆಯಲ್ಲಿ ನಡೆದು ಒಳ್ಳೆಯ ನಡೆ ಮತ್ತು ಪರಸ್ಪರ ಕರ್ತವ್ಯಗಳ ಬಗ್ಗೆ ಗೌರವದಿಂದ ಮಾತನಾಡಿದಳು.",
+          "ಅವಳ ಮಾತಿಗೆ ಸಂತೋಷಪಟ್ಟ ಯಮ ಸತ್ಯವಾನನ ಜೀವವನ್ನು ಹೊರತುಪಡಿಸಿ ಕೆಲವು ವರಗಳನ್ನು ಕೊಟ್ಟನು. ಸಾವಿತ್ರಿ ತನ್ನ ಪ್ರೀತಿಯ ಕುಟುಂಬಗಳಿಗಾಗಿ ವರಗಳನ್ನು ಕೇಳಿದಳು. ಅವಳು ಕೇಳಿದ ಒಂದು ವರ ಸತ್ಯವಾನನೊಡನೆಯ ಭವಿಷ್ಯವನ್ನು ಅವಲಂಬಿಸಿತ್ತು. ಸತ್ಯವಾನ ಬದುಕಿದ್ದಾಗ ಮಾತ್ರ ಅದು ಸಾಧ್ಯವಾಗುತ್ತಿತ್ತು.",
+          "ಅವಳ ಮಾತಿನ ಅರ್ಥ ತಿಳಿದ ಯಮ ಸತ್ಯವಾನನ ಜೀವವನ್ನು ಹಿಂದಿರುಗಿಸಿದನು. ಸಾವಿತ್ರಿ ತಾಳ್ಮೆಯಿಂದ ಮಾತುಕತೆ ಮುಂದುವರಿಸಿದಳು. ಎಲ್ಲ ಮಾತುಗಳನ್ನೂ ಒಟ್ಟಿಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅವಳು ಗಮನದಿಂದ ಕೇಳಿದ್ದಳು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "gajendra-lotus",
+    "category": "purana",
+    "source": "Śrīmad Bhāgavatam 8.2–4",
+    "translations": {
+      "en": {
+        "title": "Gajendra’s Lotus",
+        "paragraphs": [
+          "Gajendra, a great elephant, led his herd to a lake. He waded in among the lotus flowers. A crocodile caught his leg. The other elephants tried to draw him out, but the struggle went on until Gajendra’s strength gave way.",
+          "Gajendra reached for a lotus and called upon the divine for help. In the account, Vishnu came to the lake and freed him from the crocodile. The elephant’s offering was a flower from the very water in which he was trapped.",
+          "The story remembers a creature accustomed to relying on his strength who found the courage to ask for help. The lake was still the same lake. What changed was what Gajendra could do with the help he received."
+        ]
+      },
+      "hi": {
+        "title": "गजेंद्र का कमल",
+        "paragraphs": [
+          "विशाल हाथी गजेंद्र अपने झुंड के साथ एक झील पहुँचा। वह कमलों के बीच पानी में उतरा। एक मगरमच्छ ने उसका पैर पकड़ लिया। बाकी हाथियों ने उसे खींचने की कोशिश की, पर संघर्ष इतना लंबा चला कि उसकी ताकत कम पड़ गई।",
+          "गजेंद्र ने एक कमल उठाया और भगवान को सहायता के लिए पुकारा। कथा में विष्णु झील पर आए और उसे मगरमच्छ से छुड़ाया। गजेंद्र ने उसी पानी से एक फूल भेंट किया जिसमें वह फँसा था।",
+          "कथा में अपनी ताकत पर भरोसा करने वाला जीव मदद माँगने का साहस करता है। झील वही थी। सहायता मिलने पर उसकी स्थिति बदल गई।"
+        ]
+      },
+      "kn": {
+        "title": "ಗಜೇಂದ್ರನ ಕಮಲ",
+        "paragraphs": [
+          "ದೊಡ್ಡ ಆನೆ ಗಜೇಂದ್ರ ತನ್ನ ಹಿಂಡನ್ನು ಸರೋವರಕ್ಕೆ ಕರೆದುಕೊಂಡು ಹೋದನು. ಕಮಲಗಳ ನಡುವೆ ನೀರಿಗೆ ಇಳಿದಾಗ ಮೊಸಳೆಯೊಂದು ಅವನ ಕಾಲು ಹಿಡಿಯಿತು. ಉಳಿದ ಆನೆಗಳು ಅವನನ್ನು ಎಳೆಯಲು ಪ್ರಯತ್ನಿಸಿದವು. ಹೋರಾಟ ಮುಂದುವರಿದು ಗಜೇಂದ್ರನ ಬಲ ಕುಂದಿತು.",
+          "ಗಜೇಂದ್ರ ಕಮಲವೊಂದನ್ನು ಹಿಡಿದು ದೇವರನ್ನು ನೆರವಿಗೆ ಕರೆದನು. ಕಥೆಯಲ್ಲಿ ವಿಷ್ಣು ಬಂದು ಅವನನ್ನು ಮೊಸಳೆಯಿಂದ ಬಿಡಿಸಿದನು. ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡ ಅದೇ ನೀರಿನಲ್ಲಿ ಬೆಳೆದ ಹೂವೇ ಗಜೇಂದ್ರನ ಅರ್ಪಣೆಯಾಯಿತು.",
+          "ತನ್ನ ಬಲವನ್ನೇ ನಂಬುತ್ತಿದ್ದ ಜೀವ ನೆರವು ಕೇಳುವ ಧೈರ್ಯ ತೋರಿದ ಕಥೆ ಇದು. ಸರೋವರ ಅದೇ ಆಗಿತ್ತು. ನೆರವು ದೊರೆತಾಗ ಗಜೇಂದ್ರನ ಸ್ಥಿತಿ ಬದಲಾಯಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "dhruva-forest",
+    "category": "purana",
+    "source": "Śrīmad Bhāgavatam 4.8–12",
+    "translations": {
+      "en": {
+        "title": "Dhruva in the Forest",
+        "paragraphs": [
+          "Young Dhruva left the palace feeling that his place in the family had been denied him. In the forest he met the sage Narada, who helped him turn his hurt into a steady practice of devotion. What he had come to demand began to change.",
+          "In the story, Vishnu appeared before Dhruva. By then the boy found that the palace honor he had wanted was no longer the only thing he valued. The meeting itself had become more important than the comparison that had sent him there.",
+          "Dhruva is associated in the tradition with a steadfast place in the heavens. His journey began with wanting to be seen and ended with discovering something he could hold steady for himself."
+        ]
+      },
+      "hi": {
+        "title": "वन में ध्रुव",
+        "paragraphs": [
+          "बालक ध्रुव को लगा कि परिवार में उनका स्थान उनसे छीन लिया गया है। वे महल छोड़कर वन चले गए। वहाँ ऋषि नारद मिले, जिन्होंने उनके दुख को नियमित भक्ति में लगाने का मार्ग दिखाया। ध्रुव की माँग धीरे-धीरे बदलने लगी।",
+          "कथा में विष्णु ध्रुव के सामने प्रकट हुए। तब तक बालक समझ चुका था कि महल का सम्मान ही उसके लिए सब कुछ नहीं है। जिनसे मिलने आया था, वह भेंट उस तुलना से अधिक मूल्यवान हो गई जिसने उसे घर छोड़ने पर मजबूर किया था।",
+          "परंपरा में ध्रुव का नाम आकाश में एक अटल स्थान से जुड़ा है। उसकी यात्रा दूसरों की नज़र में स्थान पाने से शुरू हुई और अपने भीतर स्थिरता पाने पर पहुँची।"
+        ]
+      },
+      "kn": {
+        "title": "ಕಾಡಿನಲ್ಲಿ ಧ್ರುವ",
+        "paragraphs": [
+          "ಕುಟುಂಬದಲ್ಲಿ ತನಗೆ ಸಿಗಬೇಕಾದ ಸ್ಥಾನ ಸಿಗಲಿಲ್ಲವೆಂದು ಬಾಲಕ ಧ್ರುವನಿಗೆ ನೋವಾಯಿತು. ಅವನು ಅರಮನೆ ಬಿಟ್ಟು ಕಾಡಿಗೆ ಹೋದನು. ಅಲ್ಲಿ ಋಷಿ ನಾರದರು ಅವನ ದುಃಖವನ್ನು ಭಕ್ತಿಯ ಅಭ್ಯಾಸದ ಕಡೆಗೆ ತಿರುಗಿಸಲು ನೆರವಾದರು. ಧ್ರುವ ಬಯಸಿದ್ದದ್ದೂ ನಿಧಾನವಾಗಿ ಬದಲಾಯಿತು.",
+          "ಕಥೆಯಲ್ಲಿ ವಿಷ್ಣು ಧ್ರುವನ ಮುಂದೆ ಕಾಣಿಸಿಕೊಂಡನು. ಆಗ ಅರಮನೆಯಲ್ಲಿ ಸಿಗುವ ಗೌರವವೊಂದೇ ತನಗೆ ಮುಖ್ಯವಲ್ಲವೆಂದು ಬಾಲಕ ಅರಿತಿದ್ದನು. ಮನೆಯಿಂದ ಹೊರಡಲು ಕಾರಣವಾದ ಹೋಲಿಕೆಗಿಂತ ಈ ಭೇಟಿಯೇ ಅವನಿಗೆ ಅಮೂಲ್ಯವಾಯಿತು.",
+          "ಪರಂಪರೆಯಲ್ಲಿ ಧ್ರುವನ ಹೆಸರು ಆಕಾಶದ ಅಚಲ ಸ್ಥಾನಕ್ಕೆ ಸಂಬಂಧಿಸಿದೆ. ಇತರರು ತನ್ನನ್ನು ಗುರುತಿಸಲಿ ಎಂದು ಆರಂಭಿಸಿದ ಅವನ ಪಯಣ, ತನ್ನೊಳಗೆ ಸ್ಥಿರತೆಯನ್ನು ಕಂಡುಕೊಳ್ಳುವ ಕಡೆ ಸಾಗಿತು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "prahlada-pillar",
+    "category": "purana",
+    "source": "Śrīmad Bhāgavatam 7.5–8",
+    "translations": {
+      "en": {
+        "title": "Prahlada and the Pillar",
+        "paragraphs": [
+          "Prahlada held to his devotion to Vishnu even when his father, Hiranyakashipu, demanded that everyone obey him alone. The boy spoke calmly. His father asked whether Vishnu was present in a pillar in the hall, and Prahlada affirmed that the divine was everywhere.",
+          "Hiranyakashipu struck the pillar. In the story Narasimha, a form with human and lion features, emerged. An unusual set of conditions that the king believed made him invulnerable did not protect him. Prahlada was spared.",
+          "The story is often told for the boy’s steadiness. Power filled the room and demanded a different answer. Prahlada answered with what he sincerely believed."
+        ]
+      },
+      "hi": {
+        "title": "प्रह्लाद और खंभा",
+        "paragraphs": [
+          "प्रह्लाद विष्णु की भक्ति करते रहे, जबकि उनके पिता हिरण्यकशिपु चाहते थे कि सब केवल उनकी आज्ञा मानें। बालक ने शांत भाव से बात की। पिता ने पूछा कि क्या विष्णु सभा के एक खंभे में भी हैं। प्रह्लाद ने कहा कि भगवान हर जगह हैं।",
+          "हिरण्यकशिपु ने खंभे पर प्रहार किया। कथा में उससे नरसिंह प्रकट हुए, जिनका रूप मनुष्य और सिंह का था। जिन विशेष शर्तों को राजा अपनी सुरक्षा समझता था, वे उसे बचा नहीं सकीं। प्रह्लाद बच गए।",
+          "इस कथा में बालक की दृढ़ता याद रखी जाती है। सभा में सत्ता का दबाव था, फिर भी प्रह्लाद ने वही उत्तर दिया जिस पर उन्हें सच्चा विश्वास था।"
+        ]
+      },
+      "kn": {
+        "title": "ಪ್ರಹ್ಲಾದ ಮತ್ತು ಕಂಬ",
+        "paragraphs": [
+          "ತಂದೆ ಹಿರಣ್ಯಕಶಿಪು ಎಲ್ಲರೂ ತನ್ನನ್ನೇ ಪಾಲಿಸಬೇಕೆಂದು ಒತ್ತಾಯಿಸಿದಾಗಲೂ ಪ್ರಹ್ಲಾದ ವಿಷ್ಣುವಿನ ಭಕ್ತಿಯನ್ನು ಬಿಡಲಿಲ್ಲ. ಅವನು ಶಾಂತವಾಗಿ ಮಾತನಾಡಿದನು. ಸಭೆಯ ಕಂಬದಲ್ಲೂ ವಿಷ್ಣು ಇದ್ದಾನೆಯೇ ಎಂದು ತಂದೆ ಕೇಳಿದನು. ದೇವರು ಎಲ್ಲೆಡೆಯೂ ಇದ್ದಾನೆಂದು ಪ್ರಹ್ಲಾದ ಹೇಳಿದನು.",
+          "ಹಿರಣ್ಯಕಶಿಪು ಕಂಬಕ್ಕೆ ಹೊಡೆದನು. ಕಥೆಯಲ್ಲಿ ನರಸಿಂಹನು ಮನುಷ್ಯ ಮತ್ತು ಸಿಂಹದ ರೂಪದಲ್ಲಿ ಹೊರಬಂದನು. ತನ್ನನ್ನು ಯಾರೂ ಸೋಲಿಸಲಾರರು ಎಂದು ರಾಜ ನಂಬಿದ್ದ ವಂಚನೆಯಿಲ್ಲದ ವರದ ಷರತ್ತುಗಳೂ ಅವನನ್ನು ಉಳಿಸಲಿಲ್ಲ. ಪ್ರಹ್ಲಾದ ಉಳಿದನು.",
+          "ಈ ಕಥೆ ಬಾಲಕನ ಸ್ಥಿರ ನಂಬಿಕೆಯನ್ನು ನೆನಪಿಸುತ್ತದೆ. ಸಭೆಯಲ್ಲಿ ಅಧಿಕಾರ ಬೇರೆ ಉತ್ತರವನ್ನು ಕೇಳುತ್ತಿತ್ತು. ಪ್ರಹ್ಲಾದ ತಾನು ನಿಜವಾಗಿ ನಂಬಿದ್ದದ್ದನ್ನೇ ಹೇಳಿದನು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "ocean-churning",
+    "category": "purana",
+    "source": "Śrīmad Bhāgavatam 8.6–8",
+    "translations": {
+      "en": {
+        "title": "Churning the Ocean",
+        "paragraphs": [
+          "The devas and asuras wanted the nectar hidden in the ocean of milk. They used Mount Mandara as a churning rod and the serpent Vasuki as a rope. When the mountain began to sink, Vishnu in the form of a tortoise supported it.",
+          "They pulled together, but the first great thing to emerge was poison. Shiva took it upon himself to protect others. Only after that danger was met did further treasures and, eventually, the nectar appear.",
+          "The work had required people to cooperate despite different interests. It also demanded care when something unwanted came out first. Great undertakings can change the order in which we have to solve our problems."
+        ]
+      },
+      "hi": {
+        "title": "समुद्र मंथन",
+        "paragraphs": [
+          "देवता और असुर दूध के समुद्र में छिपा अमृत चाहते थे। उन्होंने मंदर पर्वत को मथानी और वासुकि नाग को रस्सी बनाया। पर्वत डूबने लगा तो विष्णु ने कछुए का रूप लेकर उसे सहारा दिया।",
+          "दोनों पक्षों ने साथ खींचा। लेकिन पहले अमृत की जगह विष निकला। दूसरों की रक्षा के लिए शिव ने उसे अपने ऊपर लिया। उस संकट को संभालने के बाद और रत्न निकले, और अंत में अमृत भी आया।",
+          "काम के लिए अलग हित रखने वालों को सहयोग करना पड़ा। पहले निकली अनचाही चीज़ का भी ध्यान रखना पड़ा। बड़े काम कभी-कभी बदल देते हैं कि हमें समस्याएँ किस क्रम में सुलझानी हैं।"
+        ]
+      },
+      "kn": {
+        "title": "ಸಮುದ್ರ ಮಂಥನ",
+        "paragraphs": [
+          "ದೇವತೆಗಳು ಮತ್ತು ಅಸುರರು ಹಾಲಿನ ಸಾಗರದಲ್ಲಿ ಅಡಗಿದ್ದ ಅಮೃತವನ್ನು ಬಯಸಿದರು. ಮಂದರ ಪರ್ವತವನ್ನು ಕಡೆಗೋಲಾಗಿಯೂ ವಾಸುಕಿ ಸರ್ಪವನ್ನು ಹಗ್ಗವಾಗಿಯೂ ಬಳಸಿದರು. ಪರ್ವತ ಮುಳುಗತೊಡಗಿದಾಗ ವಿಷ್ಣು ಆಮೆಯ ರೂಪದಲ್ಲಿ ಅದಕ್ಕೆ ಆಸರೆಯಾದನು.",
+          "ಎರಡೂ ಕಡೆ ಒಟ್ಟಿಗೆ ಎಳೆದವು. ಮೊದಲು ಅಮೃತದ ಬದಲು ವಿಷ ಹೊರಬಂತು. ಉಳಿದವರನ್ನು ಕಾಪಾಡಲು ಶಿವ ವಿಷವನ್ನು ತಾನೇ ಸ್ವೀಕರಿಸಿದನು. ಆ ಅಪಾಯವನ್ನು ಎದುರಿಸಿದ ನಂತರ ಇನ್ನಷ್ಟು ಸಂಪತ್ತು ಮತ್ತು ಕೊನೆಗೆ ಅಮೃತ ಹೊರಬಂದವು.",
+          "ಬೇರೆ ಬೇರೆ ಹಿತ ಹೊಂದಿದ್ದವರು ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡಬೇಕಾಯಿತು. ಮೊದಲು ಬಂದ ಅನಿರೀಕ್ಷಿತ ಅಪಾಯವನ್ನೂ ನಿಭಾಯಿಸಬೇಕಾಯಿತು. ದೊಡ್ಡ ಕೆಲಸಗಳಲ್ಲಿ ಸಮಸ್ಯೆಗಳನ್ನು ಯಾವ ಕ್ರಮದಲ್ಲಿ ಬಗೆಹರಿಸಬೇಕು ಎಂಬುದೇ ಬದಲಾಗಬಹುದು."
+        ]
+      }
+    }
+  },
+  {
+    "id": "matsya-fish",
+    "category": "purana",
+    "source": "Śrīmad Bhāgavatam 8.24",
+    "translations": {
+      "en": {
+        "title": "The Fish and the Boat",
+        "paragraphs": [
+          "A small fish came into King Satyavrata’s hands and asked him for protection. He placed it in a vessel. It soon outgrew the vessel, then larger waters, until he realized that the fish was no ordinary creature.",
+          "In the account, it revealed itself as Matsya, a form of Vishnu, and warned of a flood. Satyavrata gathered seeds and went into a boat with the sages. Matsya guided the boat across the rising waters.",
+          "The great journey began with care for one little creature. When the danger came, preparation meant carrying what could grow again. The boat sheltered both people and the possibility of a future harvest."
+        ]
+      },
+      "hi": {
+        "title": "मछली और नाव",
+        "paragraphs": [
+          "राजा सत्यव्रत के हाथों में एक छोटी मछली आई और उसने रक्षा माँगी। राजा ने उसे एक बर्तन में रखा। जल्द ही वह बर्तन और फिर बड़े जलाशयों से भी बड़ी हो गई। राजा समझ गए कि वह साधारण मछली नहीं है।",
+          "कथा में मछली ने विष्णु के मत्स्य रूप के तौर पर अपना परिचय दिया और बाढ़ की चेतावनी दी। सत्यव्रत ने बीज जमा किए और ऋषियों के साथ नाव में गए। बढ़ते पानी में मत्स्य ने नाव को राह दिखाई।",
+          "बड़ी यात्रा एक नन्हे जीव की देखभाल से शुरू हुई थी। संकट आने पर तैयारी का अर्थ था वह चीज़ बचाना जो फिर उग सके। नाव ने लोगों को और आने वाली फ़सल की संभावना को आश्रय दिया।"
+        ]
+      },
+      "kn": {
+        "title": "ಮೀನು ಮತ್ತು ದೋಣಿ",
+        "paragraphs": [
+          "ಸತ್ಯವ್ರತ ರಾಜನ ಕೈಗೆ ಚಿಕ್ಕ ಮೀನು ಬಂದು ರಕ್ಷಣೆ ಕೇಳಿತು. ಅವನು ಅದನ್ನು ಒಂದು ಪಾತ್ರೆಯಲ್ಲಿ ಇಟ್ಟನು. ಬೇಗನೆ ಅದು ಪಾತ್ರೆಗೂ ನಂತರ ದೊಡ್ಡ ನೀರಿನ ಜಾಗಗಳಿಗೂ ಮೀರಿದಷ್ಟು ಬೆಳೆಯಿತು. ಇದು ಸಾಮಾನ್ಯ ಮೀನು ಅಲ್ಲವೆಂದು ರಾಜನಿಗೆ ತಿಳಿಯಿತು.",
+          "ಕಥೆಯಲ್ಲಿ ಮೀನು ತಾನು ವಿಷ್ಣುವಿನ ಮತ್ಸ್ಯ ರೂಪವೆಂದು ತಿಳಿಸಿ ಪ್ರವಾಹದ ಎಚ್ಚರಿಕೆ ನೀಡಿತು. ಸತ್ಯವ್ರತ ಬೀಜಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಋಷಿಗಳೊಂದಿಗೆ ದೋಣಿಯೇರಿದನು. ಏರುತ್ತಿದ್ದ ನೀರಿನಲ್ಲಿ ಮತ್ಸ್ಯ ದೋಣಿಗೆ ದಾರಿ ತೋರಿತು.",
+          "ಒಂದು ಚಿಕ್ಕ ಜೀವದ ಆರೈಕೆಯಿಂದ ದೊಡ್ಡ ಪಯಣ ಆರಂಭವಾಯಿತು. ಅಪಾಯ ಬಂದಾಗ ಮತ್ತೆ ಬೆಳೆಯಬಹುದಾದುದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದೇ ಸಿದ್ಧತೆಯಾಗಿತ್ತು. ದೋಣಿ ಜನರಿಗೂ ಮುಂದೆ ಬೆಳೆಯುವ ಬೆಳೆಯ ಸಾಧ್ಯತೆಗೂ ಆಸರೆಯಾಯಿತು."
+        ]
+      }
+    }
+  }
+]
