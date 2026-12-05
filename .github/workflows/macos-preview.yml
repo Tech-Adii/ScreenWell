@@ -16,7 +16,7 @@ jobs:
         include:
           - runner: macos-15
             arch: arm64
-          - runner: macos-26-intel
+          - runner: macos-15-intel
             arch: x64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
@@ -37,6 +37,7 @@ jobs:
         run: npx electron-builder --mac dmg zip --${{ matrix.arch }} --config.mac.identity=- --config.mac.hardenedRuntime=false --publish never
       - run: node scripts/verify-mac.mjs ${{ matrix.arch }}
       - name: Launch the app from the disk image
+        timeout-minutes: 7
         run: |
           version="$(node -p "require('./package.json').version")"
           image="release/ScreenWell-${version}-mac-${SCREENWELL_MAC_ARCH}.dmg"
@@ -55,6 +56,7 @@ jobs:
           cmp "$app/Contents/Resources/app.asar" "$staged/ScreenWell.app/Contents/Resources/app.asar"
           node scripts/mac-smoke.mjs "$SCREENWELL_MAC_ARCH" "$app"
       - name: Build and test the Mac installer
+        timeout-minutes: 10
         run: |
           version="$(node -p "require('./package.json').version")"
           base="release/ScreenWell-${version}-mac-${SCREENWELL_MAC_ARCH}"

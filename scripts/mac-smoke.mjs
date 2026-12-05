@@ -15,15 +15,18 @@ const app = await electron.launch({
   env: { ...process.env, SCREENWELL_DATA_DIR: profile.path },
   timeout: 60000,
 });
+console.log(`Launched ScreenWell from ${bundle}.`);
 try {
   const page = await app.firstWindow({ timeout: 30000 });
   page.setDefaultTimeout(15000);
   await page.waitForFunction(() => !!window.screenwell);
+  console.log('Found the ScreenWell window.');
   if ((await page.evaluate(() => window.screenwell.platform)) !== 'darwin')
     throw new Error('Wrong runtime platform');
   await page.context().setOffline(true);
   await page.reload();
   await page.waitForFunction(() => !!window.screenwell);
+  console.log('Reloaded ScreenWell offline.');
   await page.evaluate(async () => {
     const s = await window.screenwell.snapshot();
     await window.screenwell.settings({

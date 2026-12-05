@@ -1,0 +1,59 @@
+name: Build and test Windows Setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run assets
+      - name: Prepare the installer compiler
+        shell: pwsh
+        run: |
+          $compiler = node --input-type=module -e "import { getMakeNsisPath } from 'app-builder-lib/out/toolsets/windows.js'; console.log((await getMakeNsisPath()).path);"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the NSIS compiler.' }
+          $compiler = $compiler | Select-Object -Last 1
+          if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) { throw 'Missing NSIS compiler.' }
+          "SCREENWELL_MAKENSIS=$compiler" >> $env:GITHUB_ENV
+      - run: npm run dist:setup
+      - name: Verify installation, offline playback and uninstallation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $record = Get-Content release/INSTALLER-VALIDATION.json -Raw | ConvertFrom-Json
+          $setup = (Resolve-Path -LiteralPath (Join-Path release $record.artifact)).Path
+          if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne $record.sha256) {
+            throw 'The installer does not match the validation record.'
+          }
+          $location = Join-Path $env:RUNNER_TEMP 'ScreenWell-Install-Check'
+          $install = Start-Process -FilePath $setup -ArgumentList '/S', "/D=$location" -Wait -PassThru -WindowStyle Hidden
+          if ($install.ExitCode -ne 0) { throw "Setup exited with $($install.ExitCode)." }
+          $installedArchive = (Get-FileHash -LiteralPath (Join-Path $location 'resources/app.asar')).Hash
+          $packedArchive = (Get-FileHash -LiteralPath 'release/win-unpacked/resources/app.asar').Hash
+          if ($installedArchive -ne $packedArchive) { throw 'Installed application archive differs.' }
+          node scripts/smoke.mjs (Join-Path $location 'ScreenWell.exe')
+          $uninstall = Start-Process -FilePath (Join-Path $location 'Uninstall ScreenWell.exe') -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path -LiteralPath (Join-Path $location 'ScreenWell.exe'))) {
+            throw 'The installed executable was not removed.'
+          }
+          "$($record.sha256)  $($record.artifact)" | Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScreenWell-windows-x64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            release/ScreenWell-*-Setup.exe
+            release/SHA256SUMS.txt

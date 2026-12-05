@@ -1,8 +1,8 @@
 {
   "the-clockmaker": {
     "en": {
-      "file": "the-clockmaker.ogg",
-      "seconds": 128
+      "file": "en/the-clockmaker.ogg",
+      "seconds": 122
     },
     "hi": {
       "file": "hi/the-clockmaker.ogg",
@@ -15,8 +15,8 @@
   },
   "the-library-window": {
     "en": {
-      "file": "the-library-window.ogg",
-      "seconds": 139
+      "file": "en/the-library-window.ogg",
+      "seconds": 122
     },
     "hi": {
       "file": "hi/the-library-window.ogg",
@@ -29,8 +29,8 @@
   },
   "the-spare-key": {
     "en": {
-      "file": "the-spare-key.ogg",
-      "seconds": 151
+      "file": "en/the-spare-key.ogg",
+      "seconds": 122
     },
     "hi": {
       "file": "hi/the-spare-key.ogg",

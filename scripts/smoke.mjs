@@ -49,7 +49,7 @@ try {
   }
   const sessionId = await page.evaluate(async () => (await window.screenwell.snapshot()).study.id);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await page.getByRole('button', { name: 'Open study tutorial' }).click();
+  await page.getByRole('button', { name: 'Open study tutorial' }).press('Enter');
   const guide = page.getByRole('complementary', { name: /^Tutorial step/ });
   for (const title of [
     'Read your session timer',
@@ -57,10 +57,10 @@ try {
     'Review your reminders and checks',
   ]) {
     await expect(guide.getByRole('heading', { name: title })).toBeVisible();
-    await guide.getByRole('button', { name: 'Next' }).click();
+    await guide.getByRole('button', { name: 'Next' }).press('Enter');
   }
   await expect(guide.getByRole('heading', { name: 'See what comes next' })).toBeVisible();
-  await guide.getByRole('button', { name: 'Finish tutorial' }).click();
+  await guide.getByRole('button', { name: 'Finish tutorial' }).press('Enter');
   const afterGuide = await page.evaluate(() => window.screenwell.snapshot());
   expect(afterGuide.study).toMatchObject({ id: sessionId, status: 'running' });
   expect(afterGuide.privacy.cameraOn).toBe(false);

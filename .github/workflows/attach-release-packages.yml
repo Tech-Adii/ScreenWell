@@ -3,6 +3,10 @@ name: Attach tested release packages
 on:
   workflow_dispatch:
     inputs:
+      windows_run:
+        description: Successful Build and test Windows Setup run ID
+        required: true
+        type: string
       linux_run:
         description: Successful Build and test Linux packages run ID
         required: true
@@ -24,28 +28,32 @@ jobs:
       - name: Verify and attach platform installers to the release draft
         env:
           GH_TOKEN: ${{ github.token }}
+          WINDOWS_RUN: ${{ inputs.windows_run }}
           LINUX_RUN: ${{ inputs.linux_run }}
           MAC_RUN: ${{ inputs.mac_run }}
         run: |
           version="$(jq -er .version package.json)"
           tag="v$version"
-          for run in "$LINUX_RUN" "$MAC_RUN"; do
+          for run in "$WINDOWS_RUN" "$LINUX_RUN" "$MAC_RUN"; do
             [[ "$run" =~ ^[0-9]+$ ]]
           done
           verify_run() {
             gh run view "$1" --json headSha,conclusion,workflowName |
               jq -e --arg sha "$GITHUB_SHA" --arg name "$2" '.headSha == $sha and .conclusion == "success" and .workflowName == $name'
           }
+          verify_run "$WINDOWS_RUN" 'Build and test Windows Setup'
           verify_run "$LINUX_RUN" 'Build and test Linux packages'
           verify_run "$MAC_RUN" 'Build Mac previews'
           gh release view "$tag" --json targetCommitish,isDraft |
             jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha and .isDraft'
 
           assets="$RUNNER_TEMP/screenwell-assets"
+          gh run download "$WINDOWS_RUN" --name ScreenWell-windows-x64 --dir "$assets"
           gh run download "$LINUX_RUN" --name ScreenWell-linux-x64 --dir "$assets"
           gh run download "$MAC_RUN" --pattern 'ScreenWell-mac-*-preview' --dir "$RUNNER_TEMP/mac"
           (
             cd "$assets"
+            sha256sum --check SHA256SUMS.txt
             sha256sum --check LINUX-SHA256SUMS.txt
           )
           for arch in arm64 x64; do
@@ -62,4 +70,4 @@ jobs:
               cat disk-image.sha256 "MAC-PKG-${arch}.sha256" >> "$assets/MAC-SHA256SUMS.txt"
             )
           done
-          gh release upload "$tag" "$assets"/ScreenWell-"$version"-* "$assets/LINUX-SHA256SUMS.txt" "$assets/MAC-SHA256SUMS.txt"
+          gh release upload "$tag" "$assets"/ScreenWell-"$version"-* "$assets/"*SHA256SUMS.txt --clobber

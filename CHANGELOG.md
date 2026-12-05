@@ -2,7 +2,7 @@
 
 ## 1.20.0 — Multilingual story breaks
 
-- Open Stories from the sidebar to browse 30 stories narrated in English, Hindi and Kannada. All 90 recordings and transcripts are available offline.
+- Open Stories from the sidebar to browse 30 stories narrated in English, Hindi and Kannada. All 90 recordings have gentler narration and consistent volume. Audio and transcripts are available offline.
 - Choose a moral story, a Krishna story, a Mahabharata retelling, a Purana retelling or a random selection.
 - Choose how to spend a scheduled break. Step away, rest your eyes, start a guided stretch or listen to a story.
 
