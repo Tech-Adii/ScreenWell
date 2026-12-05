@@ -65,8 +65,10 @@ export function RoutinePlayer({
   }, [index, paused, done]);
   useEffect(() => {
     if (!data.settings.voice || done || paused) return;
-    return speakOffline(`${current.name}. ${current.steps.join(' ')}`, setStatus);
-  }, [index, done, paused, data.settings.voice]);
+    return speakOffline(`${current.name}. ${current.steps.join(' ')}`, setStatus, {
+      voiceURI: data.settings.voiceURI,
+    });
+  }, [index, done, paused, data.settings.voice, data.settings.voiceURI]);
   const cue =
     metrics.present && metrics.posture !== null && ['chin', 'tilt'].includes(current.motion);
   return (

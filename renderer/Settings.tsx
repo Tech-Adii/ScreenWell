@@ -4,6 +4,7 @@ import { playReminderSound } from './reminderSound';
 import { Toggle } from './components';
 import { AppearanceStudio, appearanceKeys } from './AppearanceStudio';
 import { speakOffline, stopSpeech } from './speech';
+import { useOfflineVoices } from './useOfflineVoices';
 import { useEffect } from 'react';
 export default function Settings({
   settings,
@@ -17,6 +18,7 @@ export default function Settings({
   const [s, set] = useState(settings);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const voices = useOfflineVoices('en');
   useEffect(() => () => stopSpeech(), []);
   useEffect(() => {
     if (!s.voice) stopSpeech();
@@ -27,7 +29,7 @@ export default function Settings({
     try {
       const keys = appearanceOnly
         ? appearanceKeys
-        : ([...appearanceKeys, 'startAtLogin', 'sound', 'voice', 'autoDelay'] as const);
+        : ([...appearanceKeys, 'startAtLogin', 'sound', 'voice', 'voiceURI', 'autoDelay'] as const);
       const changes = Object.fromEntries(keys.map((key) => [key, s[key]]));
       await save({ ...settings, ...changes });
       setStatus(appearanceOnly ? 'Your colours and motion are ready.' : 'Preferences saved.');
@@ -97,7 +99,10 @@ export default function Settings({
           <button
             className="secondary"
             onClick={() =>
-              void playReminderSound().catch(() => setStatus('Couldn’t play the reminder sound.'))
+              void playReminderSound().then(
+                () => setStatus('Playing the reminder chime.'),
+                () => setStatus('Couldn’t play the chime. Check your audio output.'),
+              )
             }
           >
             Preview chime
@@ -108,6 +113,22 @@ export default function Settings({
             checked={s.voice}
             onChange={(v) => update('voice', v)}
           />
+          {s.voice && (
+            <label>
+              Guidance voice
+              <select
+                value={s.voiceURI ?? ''}
+                onChange={(e) => update('voiceURI', e.target.value || null)}
+              >
+                <option value="">Device default</option>
+                {voices.map((voice) => (
+                  <option key={voice.voiceURI} value={voice.voiceURI}>
+                    {voice.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="voice-controls">
             <button
               className="secondary"
@@ -116,6 +137,7 @@ export default function Settings({
                 speakOffline(
                   'Please sit straight in a comfortable position. Relax your shoulders. Time for a gentle screen break.',
                   setStatus,
+                  { voiceURI: s.voiceURI },
                 )
               }
             >

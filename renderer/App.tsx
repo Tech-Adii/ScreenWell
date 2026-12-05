@@ -41,7 +41,7 @@ import { useVision } from './useVision';
 import { defaults } from '../shared/defaults';
 import { GuidedBreak } from './Breaks';
 import { ReminderCard } from './Reminders';
-import { isFocused, isQuiet } from '../engine/scheduler';
+import { isFocused } from '../engine/scheduler';
 import Settings from './Settings';
 import Breathing from './Breathing';
 import CommandMenu, { QuickCommand } from './CommandMenu';
@@ -112,24 +112,35 @@ export default function App() {
   const [routine, setRoutine] = useState<{ id: string; items: Exercise[]; breakId?: string } | null>(null);
   const bootAt = useRef(Date.now());
   const lastAccepted = useRef(0);
-  const lastSound = useRef('');
   const studyCameraAttempt = useRef('');
   const studyCameraOwned = useRef(false);
   useEffect(
     () =>
-      window.screenwell.onSpeak((text) => {
-        if (text === null) stopSpeech();
-        else speakOffline(text, setToast);
+      window.screenwell.onReminderChime(() => {
+        void playReminderSound().catch(() => setToast('Could not play the reminder chime.'));
       }),
     [],
   );
+  useEffect(
+    () =>
+      window.screenwell.onSpeak((text) => {
+        if (text === null) stopSpeech();
+        else speakOffline(text, setToast, { voiceURI: data?.settings.voiceURI });
+      }),
+    [data?.settings.voiceURI],
+  );
   useEffect(() => {
-    if (!data?.settings.voice || !data.engine.pending) {
-      stopSpeech();
-      return;
-    }
-    return speakOffline(reminderSpeech(data.engine.pending), setToast);
-  }, [data?.engine.pending?.id, data?.settings.voice]);
+    if (!data?.settings.voice || !data.engine.pending) return;
+    let cancel: (() => void) | undefined;
+    const message = reminderSpeech(data.engine.pending);
+    const timer = setTimeout(() => {
+      cancel = speakOffline(message, setToast, { voiceURI: data.settings.voiceURI });
+    }, data.settings.sound ? 740 : 0);
+    return () => {
+      clearTimeout(timer);
+      cancel?.();
+    };
+  }, [data?.engine.pending?.id, data?.settings.voice, data?.settings.voiceURI]);
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     let last = 0;
@@ -179,11 +190,6 @@ export default function App() {
         });
       } else if (accepted.detail === 'stretch') setPage('Move & reset');
       else if (accepted.detail === 'posture') setPage('Camera');
-    }
-    if (data.engine.pending && data.engine.pending.id !== lastSound.current) {
-      lastSound.current = data.engine.pending.id;
-      if (data.settings.sound && !isQuiet(data.settings, Date.now()))
-        void playReminderSound().catch(() => {});
     }
   }, [data]);
   const activeRest = currentStudyRest(data?.study ?? null, now);

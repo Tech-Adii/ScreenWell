@@ -207,9 +207,13 @@ export default function Camera({
                 : 'Calibrate comfortable posture'}
             </button>
             <small className="block muted">
-              Sit comfortably straight with face and shoulders in view. Keep your camera position
-              consistent. Hold still for four seconds. Unstable or incomplete views won’t be saved.
+              Sit comfortably straight with both shoulders and your face in view. Look where you
+              normally look while studying and hold for four seconds. Recalibrate if you move the
+              camera or change your seat.
             </small>
+            {data.settings.baseline && data.settings.baseline.imageDepth === undefined && (
+              <small className="block muted">Calibrate again to use the improved posture measurements.</small>
+            )}
           </section>
         </div>
       </div>

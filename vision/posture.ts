@@ -51,8 +51,14 @@ export class PostureFilter {
       'tilt',
       'lean',
       'headPitch',
+      'correctedDepth',
+      'imageDepth',
+      'shoulderYaw',
     ] as const) {
-      if (raw[key] === undefined) continue;
+      if (raw[key] === undefined) {
+        this.filters.delete(key);
+        continue;
+      }
       let filter = this.filters.get(key);
       if (!filter) {
         filter = new ScalarFilter();
@@ -60,41 +66,9 @@ export class PostureFilter {
       }
       current[key] = filter.update(raw[key]!, now);
     }
-    const evaluated = scorePosture(current, base);
-    const relaxed: Baseline = {
-      ...current,
-      tilt: base.tilt + (current.tilt - base.tilt) * 1.25,
-      lean: base.lean + (current.lean - base.lean) * 1.25,
-      headOffset: base.headOffset + (current.headOffset - base.headOffset) * 1.25,
-      neckLength:
-        current.neckLength === undefined
-          ? undefined
-          : (base.neckLength ?? current.neckLength) +
-            (current.neckLength - (base.neckLength ?? current.neckLength)) * 1.25,
-      shoulderSlope:
-        current.shoulderSlope === undefined
-          ? undefined
-          : (base.shoulderSlope ?? 0) + (current.shoulderSlope - (base.shoulderSlope ?? 0)) * 1.25,
-      headPitch:
-        current.headPitch === undefined
-          ? undefined
-          : (base.headPitch ?? 0) + (current.headPitch - (base.headPitch ?? 0)) * 1.25,
-    };
-    const release = scorePosture(relaxed, base);
-    for (const issue of evaluated.issues) this.active.add(issue);
-    for (const issue of this.active) if (!release.issues.includes(issue)) this.active.delete(issue);
-    const weights: Record<string, number> = {
-      'head tilt': 18,
-      leaning: 18,
-      'shoulder drop': 24,
-      'forward head': 24,
-      'head angle': 18,
-      'uneven shoulders': 15,
-    };
-    return {
-      score: Math.max(0, 100 - [...this.active].reduce((n, i) => n + (weights[i] ?? 0), 0)),
-      issues: [...this.active],
-    };
+    const result = scorePosture(current, base, this.active);
+    this.active = new Set(result.issues);
+    return result;
   }
 }
 export class ProximityFilter {

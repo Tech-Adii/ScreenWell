@@ -62,7 +62,7 @@ for (const [name, hash] of Object.entries(expected))
 await writeFile('assets/public/models/manifest.json', JSON.stringify(expected, null, 2));
 // A short, quiet chime synthesized at build time; no runtime synthesis or downloads.
 const rate = 22050,
-  count = (rate * 0.65) | 0,
+  count = (rate * 0.72) | 0,
   wav = Buffer.alloc(44 + count * 2);
 wav.write('RIFF');
 wav.writeUInt32LE(36 + count * 2, 4);
@@ -78,10 +78,17 @@ wav.write('data', 36);
 wav.writeUInt32LE(count * 2, 40);
 for (let i = 0; i < count; i++) {
   const t = i / rate;
-  const gain = Math.min(t * 40, 1) * Math.exp(-t * 7) * 0.12;
+  const elapsed = t < 0.22 ? t : t - 0.22;
+  const frequency = t < 0.22 ? 660 : 880;
+  const gain =
+    Math.min(elapsed * 70, 1) *
+    Math.exp(-elapsed * 8) *
+    Math.min((t < 0.22 ? 0.22 - t : 0.72 - t) * 60, 1) *
+    (t < 0.22 ? 0.34 : 0.29);
   wav.writeInt16LE(
     Math.round(
-      (Math.sin(t * 2 * Math.PI * 660) + 0.4 * Math.sin(t * 2 * Math.PI * 880)) * gain * 32767,
+      (Math.sin(elapsed * 2 * Math.PI * frequency) +
+        0.18 * Math.sin(elapsed * 4 * Math.PI * frequency)) * gain * 32767,
     ),
     44 + i * 2,
   );

@@ -394,8 +394,10 @@ export function useVision(
                     : 'Step-away detection is active.'
                 : !result.baseline
                   ? 'Keep your shoulders in view for posture checks.'
-                  : !latest.current.baseline
+                : latest.current.baseline?.model !== latest.current.visionMode
                     ? 'Sit comfortably straight, then calibrate your posture.'
+                    : result.score === null
+                      ? 'Turn your shoulders back toward the camera to resume posture scoring.'
                     : result.issues.length
                       ? result.issues.includes('head tilt')
                         ? 'Gently bring your head toward your comfortable centre.'

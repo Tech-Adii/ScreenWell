@@ -61,7 +61,7 @@ export function measurePosture(
   )
     return null;
   const [nose, earL, earR, l, r] = [pose[0], pose[7], pose[8], pose[11], pose[12]];
-  const width = Math.abs(l.x - r.x) * aspect;
+  const width = Math.hypot((l.x - r.x) * aspect, l.y - r.y);
   if (width < 0.06) return null;
   const eyeL = face[33],
     eyeR = face[263];
@@ -79,6 +79,13 @@ export function measurePosture(
     validWorld && worldWidth > 0.1 && worldWidth < 0.9
       ? (world[7].z! + world[8].z! - (world[11].z! + world[12].z!)) / 2 / worldWidth
       : null;
+  const imageDepth = ((earL.z! + earR.z! - l.z! - r.z!) * aspect) / (2 * width);
+  const shoulderX = validWorld ? world[12].x - world[11].x : 0;
+  const shoulderZ = validWorld ? world[12].z! - world[11].z! : 0;
+  const yaw = Math.atan2(shoulderZ * Math.sign(shoulderX), Math.abs(shoulderX));
+  const headSide = depth !== null
+    ? (world[7].x + world[8].x - world[11].x - world[12].x) / (2 * worldWidth)
+    : 0;
   return {
     faceSize: faceSize(face),
     headOffset: depth ?? ((nose.z ?? 0) - ((earL.z ?? 0) + (earR.z ?? 0)) / 2) / width,
@@ -91,56 +98,66 @@ export function measurePosture(
     shoulderSlope: (Math.atan2(r.y - l.y, Math.abs(r.x - l.x) * aspect) * 180) / Math.PI,
     headPitch: head?.pitch,
     worldSpace: depth !== null,
+    correctedDepth: depth === null ? undefined : depth * Math.cos(yaw) - headSide * Math.sin(yaw),
+    shoulderYaw: depth === null ? undefined : (yaw * 180) / Math.PI,
+    imageDepth,
   };
 }
 export function scorePosture(
   current: Baseline | null,
   baseline: Baseline | null,
+  active: ReadonlySet<string> = new Set(),
 ): { score: number | null; issues: string[] } {
   if (!current || !baseline || baseline.faceSize <= 0) return { score: null, issues: [] };
-  const checks: [boolean, string, number][] = [
-    [Math.abs(current.tilt - baseline.tilt) > cfg.tiltDelta, 'head tilt', 18],
-    [Math.abs(current.lean - baseline.lean) > cfg.leanDelta, 'leaning', 18],
-    [
-      current.neckLength !== undefined && baseline.neckLength !== undefined
-        ? current.neckLength < baseline.neckLength * 0.78
-        : current.shoulderY - baseline.shoulderY > cfg.shoulderDrop,
-      'shoulder drop',
-      24,
-    ],
-    [
-      (current.worldSpace && baseline.worldSpace) || !baseline.version
-        ? baseline.headOffset - current.headOffset > cfg.forwardHeadDelta
-        : false,
-      'forward head',
-      24,
-    ],
-    [
-      current.headPitch !== undefined &&
-        baseline.headPitch !== undefined &&
-        Math.abs(current.headPitch - baseline.headPitch) > 16,
-      'head angle',
-      18,
-    ],
-    [
-      current.shoulderSlope !== undefined &&
-        baseline.shoulderSlope !== undefined &&
-        Math.abs(current.shoulderSlope - baseline.shoulderSlope) > 10,
-      'uneven shoulders',
-      15,
-    ],
-    // Proximity is a separate, face-only measurement in version 2.
-    [
-      !baseline.version && current.faceSize / baseline.faceSize > cfg.faceSizeRatio,
-      'sitting close',
-      24,
-    ],
-  ];
-  const issues = checks.filter(([bad]) => bad);
-  return {
-    score: Math.max(0, 100 - issues.reduce((n, c) => n + c[2], 0)),
-    issues: issues.map((c) => c[1]),
+  const delta = (value?: number, reference?: number) =>
+    value === undefined || reference === undefined ? 0 : value - reference;
+  const yawChange = Math.abs(delta(current.shoulderYaw, baseline.shoulderYaw));
+  if (yawChange > 28) return { score: null, issues: [] };
+
+  const neck =
+    current.neckLength !== undefined && baseline.neckLength !== undefined
+      ? (baseline.neckLength - current.neckLength) / Math.max(0.08, baseline.neckLength * 0.22)
+      : baseline.version
+        ? 0
+        : (current.shoulderY - baseline.shoulderY) / cfg.shoulderDrop;
+  const pitch = Math.abs(delta(current.headPitch, baseline.headPitch)) / 22;
+  const worldDepth = current.worldSpace && baseline.worldSpace;
+  const forward = worldDepth
+    ? (current.correctedDepth !== undefined && baseline.correctedDepth !== undefined
+        ? baseline.correctedDepth - current.correctedDepth
+        : baseline.headOffset - current.headOffset) / cfg.forwardHeadDelta
+    : baseline.version
+      ? // In image space, depth alone is too noisy to establish forward movement.
+        Math.min(-delta(current.imageDepth, baseline.imageDepth) / 0.23, Math.max(neck, pitch))
+      : (baseline.headOffset - current.headOffset) / cfg.forwardHeadDelta;
+  const issues: string[] = [];
+  const penalty = (name: string, severity: number) => {
+    const threshold = active.has(name) ? 0.8 : 1;
+    if (severity < threshold) return 0;
+    issues.push(name);
+    return Math.min(35, 21 + Math.round(Math.max(0, severity - 1) * 10));
   };
+  // Correlated signals describe the same posture change. Count their largest deviation once.
+  const side = Math.max(
+    penalty('head tilt', Math.abs(current.tilt - baseline.tilt) / cfg.tiltDelta),
+    penalty('leaning', Math.abs(current.lean - baseline.lean) / cfg.leanDelta),
+    penalty(
+      'uneven shoulders',
+      Math.abs(delta(current.shoulderSlope, baseline.shoulderSlope)) / 12,
+    ),
+  );
+  const forwardGroup = Math.max(
+    penalty(baseline.version ? 'slouching' : 'shoulder drop', neck),
+    penalty('forward head', forward),
+    penalty('head angle', pitch),
+  );
+  const close = baseline.version
+    ? 0
+    : penalty(
+        'sitting close',
+        (current.faceSize / baseline.faceSize - 1) / (cfg.faceSizeRatio - 1),
+      );
+  return { score: Math.max(0, 100 - side - forwardGroup - close), issues };
 }
 export function calibratedThreshold(samples: number[]): number | null {
   if (samples.length < cfg.calibrationMinSamples) return null;
@@ -162,6 +179,9 @@ export function medianBaseline(samples: Baseline[]): Baseline | null {
     'neckLength',
     'shoulderSlope',
     'headPitch',
+    'correctedDepth',
+    'imageDepth',
+    'shoulderYaw',
   ] as const;
   return {
     ...samples[0],
@@ -274,10 +294,14 @@ export function calibratePosture(
   model: VisionMode,
   at: number,
 ): Baseline | null {
-  const varies = (key: 'tilt' | 'lean' | 'shoulderSlope' | 'headPitch', limit: number) => {
+  const varies = (
+    key: 'tilt' | 'lean' | 'shoulderSlope' | 'headPitch' | 'shoulderYaw' | 'headOffset',
+    limit: number,
+  ) => {
     const values = samples.map((sample) => sample[key] ?? 0);
     const middle = median(values);
-    return median(values.map((value) => Math.abs(value - middle))) > limit;
+    const deviations = values.map((value) => Math.abs(value - middle)).sort((a, b) => a - b);
+    return deviations[Math.floor(deviations.length * 0.8)] > limit;
   };
   if (
     samples.length < cfg.baselineMinSamples ||
@@ -287,6 +311,8 @@ export function calibratePosture(
     varies('tilt', 3) ||
     varies('lean', 0.04) ||
     varies('shoulderSlope', 3) ||
+    varies('shoulderYaw', 7) ||
+    varies('headOffset', 0.1) ||
     varies('headPitch', 4)
   )
     return null;

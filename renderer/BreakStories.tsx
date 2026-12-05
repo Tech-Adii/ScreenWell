@@ -9,7 +9,8 @@ import {
   type StoryCategory,
   type StoryLanguage,
 } from './storyLibrary';
-import { stopSpeech } from './speech';
+import { speakOffline, stopSpeech } from './speech';
+import { useOfflineVoices } from './useOfflineVoices';
 
 type Story = ReturnType<typeof storiesFor>[number];
 const noStories: Story[] = [];
@@ -18,22 +19,32 @@ export default function BreakStories({ remainingMs }: { remainingMs?: number }) 
   const timed = remainingMs !== undefined;
   const headingId = useId();
   const player = useRef<HTMLAudioElement>(null);
+  const cancelSpeech = useRef<(() => void) | undefined>(undefined);
   const [language, setLanguage] = useState<StoryLanguage | ''>(timed ? '' : 'en');
   const [category, setCategory] = useState<StoryCategory>('any');
   const [selectedId, setSelectedId] = useState('');
   const [playing, setPlaying] = useState(false);
   const [status, setStatus] = useState('');
+  const [voiceURI, setVoiceURI] = useState('');
+  const [rate, setRate] = useState(1);
+  const [volume, setVolume] = useState(0.9);
+  const voices = useOfflineVoices(language || 'en');
+  const alternateVoice = voices.find((voice) => voice.voiceURI === voiceURI);
   const stories = useMemo(
     () => (language ? storiesFor(language, category) : noStories),
     [language, category],
   );
   const selected = stories.find((story) => story.id === selectedId);
-  const fits = (story: Story) => remainingMs === undefined || storyFits(story.seconds, remainingMs);
+  const fits = (story: Story) =>
+    remainingMs === undefined || storyFits(story.seconds / rate, remainingMs);
   const playable = stories.filter(fits);
 
   useEffect(() => {
     const audio = player.current;
-    return () => audio?.pause();
+    return () => {
+      audio?.pause();
+      cancelSpeech.current?.();
+    };
   }, []);
 
   const play = async (story: Story) => {
@@ -44,9 +55,24 @@ export default function BreakStories({ remainingMs }: { remainingMs?: number }) 
     setStatus('');
     setPlaying(true);
     stopSpeech();
+    if (alternateVoice && language) {
+      const sections = story.paragraphs.flatMap(
+        (paragraph) => paragraph.match(/[^.!?।]+[.!?।]?/g) ?? [paragraph],
+      );
+      cancelSpeech.current = speakOffline([story.title, ...sections], setStatus, {
+        voiceURI: alternateVoice.voiceURI,
+        language,
+        rate: rate * 0.94,
+        volume,
+        onFinish: () => setPlaying(false),
+      });
+      return;
+    }
+    cancelSpeech.current = undefined;
     if (audio.src === src) audio.currentTime = 0;
     else audio.src = src;
-    audio.volume = 0.78;
+    audio.volume = volume;
+    audio.playbackRate = rate;
     try {
       await audio.play();
     } catch (error) {
@@ -86,6 +112,7 @@ export default function BreakStories({ remainingMs }: { remainingMs?: number }) 
             disabled={playing}
             onChange={(event) => {
               setLanguage(event.target.value as StoryLanguage | '');
+              setVoiceURI('');
               setSelectedId('');
               setStatus('');
             }}
@@ -149,8 +176,12 @@ export default function BreakStories({ remainingMs }: { remainingMs?: number }) 
           className="secondary"
           disabled={!playing && (!selected || !fits(selected))}
           onClick={() => {
-            if (playing) player.current?.pause();
-            else if (selected) void play(selected);
+            if (playing) {
+              cancelSpeech.current?.();
+              cancelSpeech.current = undefined;
+              player.current?.pause();
+              setStatus('Narration stopped.');
+            } else if (selected) void play(selected);
           }}
         >
           {playing ? (
@@ -167,6 +198,50 @@ export default function BreakStories({ remainingMs }: { remainingMs?: number }) 
           {selected.source && <p className="muted">Retelling from {selected.source}</p>}
         </div>
       )}
+      <details className="break-story-transcript">
+        <summary>Narration settings</summary>
+        <div className="break-story-controls">
+          <label>
+            Narrator
+            <select
+              value={voiceURI}
+              disabled={playing}
+              onChange={(e) => setVoiceURI(e.target.value)}
+            >
+              <option value="">ScreenWell recording</option>
+              {voices.map((voice) => (
+                <option key={voice.voiceURI} value={voice.voiceURI}>
+                  {voice.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Speed
+            <select
+              value={rate}
+              disabled={playing}
+              onChange={(e) => setRate(Number(e.target.value))}
+            >
+              <option value={0.9}>Relaxed</option>
+              <option value={1}>Natural</option>
+              <option value={1.1}>Brisk</option>
+            </select>
+          </label>
+          <label>
+            Volume
+            <input
+              type="range"
+              min={0.1}
+              max={1}
+              step={0.05}
+              value={volume}
+              disabled={playing}
+              onChange={(e) => setVolume(Number(e.target.value))}
+            />
+          </label>
+        </div>
+      </details>
       <audio
         ref={player}
         preload="none"

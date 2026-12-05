@@ -10,6 +10,9 @@ export interface Baseline {
   neckLength?: number;
   shoulderSlope?: number;
   headPitch?: number;
+  correctedDepth?: number;
+  imageDepth?: number;
+  shoulderYaw?: number;
   worldSpace?: boolean;
   model?: VisionMode;
   calibratedAt?: number;
@@ -74,6 +77,7 @@ export interface Settings {
   startAtLogin: boolean;
   sound: boolean;
   voice: boolean;
+  voiceURI: string | null;
   autoDelay: boolean;
   waterGoal: number;
   waterInterval: number;
@@ -292,6 +296,7 @@ export interface ScreenWellAPI {
   checkNotifications(): Promise<Snapshot>;
   speak(text: string | null): Promise<void>;
   onSpeak(callback: (text: string | null) => void): () => void;
+  onReminderChime(callback: () => void): () => void;
   plan(action: PlanAction): Promise<Snapshot>;
   deskChecklist(action: ChecklistAction): Promise<Snapshot>;
   startStudy(config: StudyConfig): Promise<Snapshot>;

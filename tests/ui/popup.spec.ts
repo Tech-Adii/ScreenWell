@@ -6,7 +6,7 @@ import path from 'node:path';
 import { Store } from '../../data/store';
 import { defaults } from '../../shared/defaults';
 const require = createRequire(import.meta.url);
-test('a background reminder stays dismissible without taking focus', async () => {
+test('a background reminder plays one chime and stays dismissible without taking focus', async () => {
   const data = await mkdtemp(path.join(tmpdir(), 'screenwell-popup-'));
   const store = new Store(path.join(data, 'screenwell.sqlite'));
   store.set('settings', {
@@ -28,6 +28,18 @@ test('a background reminder stays dismissible without taking focus', async () =>
   try {
     const page = await app.firstWindow();
     await page.getByRole('heading', { name: /Popup test/ }).waitFor();
+    const audible = await app.evaluateHandle(({ BrowserWindow }) => {
+      const events = { starts: 0, stops: 0 };
+      const contents = BrowserWindow.getAllWindows()[0].webContents;
+      contents.on('media-started-playing', () => {
+        events.starts++;
+      });
+      contents.on('media-paused', () => {
+        events.stops++;
+      });
+      return events;
+    });
+    await page.context().setOffline(true);
     await page.evaluate(() => window.screenwell.demo(true));
     const mainId = await app.evaluate(({ BrowserWindow }) => {
       const win = BrowserWindow.getAllWindows()[0];
@@ -38,6 +50,8 @@ test('a background reminder stays dismissible without taking focus', async () =>
     await page.evaluate(() => window.screenwell.demoReminder('break'));
     const popup = await popupPromise;
     await expect(popup.getByRole('button', { name: 'Do it now', exact: true })).toBeVisible();
+    await expect.poll(() => audible.evaluate((events) => events.starts)).toBe(1);
+    await expect.poll(() => audible.evaluate((events) => events.stops)).toBe(1);
     const pendingId = await popup.evaluate(
       async () => (await window.screenwell.snapshot()).engine.pending?.id,
     );
@@ -61,6 +75,9 @@ test('a background reminder stays dismissible without taking focus', async () =>
     expect(state.engine.pending).toBeNull();
     expect(state.engine.disabledToday.break).toBeTruthy();
     await app.evaluate(({ BrowserWindow }, id) => BrowserWindow.fromId(id)?.show(), mainId);
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Preview chime' }).click();
+    await expect.poll(() => audible.evaluate((events) => events.starts)).toBe(2);
   } finally {
     await app.close();
   }

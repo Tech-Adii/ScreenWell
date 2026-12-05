@@ -13,6 +13,11 @@ const api: ScreenWellAPI = {
     ipcRenderer.on('speak', listener);
     return () => ipcRenderer.removeListener('speak', listener);
   },
+  onReminderChime: (cb) => {
+    const listener = () => cb();
+    ipcRenderer.on('reminder-chime', listener);
+    return () => ipcRenderer.removeListener('reminder-chime', listener);
+  },
   checkNotifications: () => invoke('check-notifications'),
   plan: (action) => invoke('plan', action),
   deskChecklist: (action) => invoke('desk-checklist', action),

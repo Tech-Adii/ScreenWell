@@ -17,7 +17,6 @@ export const visionConfig = {
   shoulderDrop: 0.1,
   forwardHeadDelta: 0.16,
   faceSizeRatio: 1.3,
-  badPostureScore: 70,
   smoothingMs: 350,
   historyFrames: 5,
   maxTrackingGapMs: 1600,

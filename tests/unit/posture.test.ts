@@ -142,6 +142,34 @@ describe('face-only distance and stable personal calibration', () => {
   });
 });
 describe('posture reliability', () => {
+  it('puts a sustained, clearly tilted head below the reminder threshold and recovers', () => {
+    const filter = new PostureFilter();
+    expect(filter.update({ ...baseline, tilt: 6 }, baseline, 100).score).toBe(100);
+    for (let t = 250; t < 2250; t += 150) filter.update({ ...baseline, tilt: 15 }, baseline, t);
+    expect(filter.update({ ...baseline, tilt: 15 }, baseline, 2250)).toMatchObject({
+      issues: ['head tilt'],
+      score: expect.any(Number),
+    });
+    expect(filter.update({ ...baseline, tilt: 15 }, baseline, 2400).score).toBeLessThan(80);
+    for (let t = 2550; t < 4500; t += 150) filter.update(baseline, baseline, t);
+    expect(filter.update(baseline, baseline, 4500).score).toBe(100);
+  });
+  it('suppresses scoring during a large turn and uses projected depth when available', () => {
+    const reference = { ...baseline, correctedDepth: -0.25, shoulderYaw: 0 };
+    expect(scorePosture({ ...reference, shoulderYaw: 35, lean: 0.4 }, reference).score).toBeNull();
+    expect(scorePosture({ ...reference, headOffset: -0.6 }, reference).score).toBe(100);
+    expect(scorePosture({ ...reference, correctedDepth: -0.5 }, reference).issues).toContain(
+      'forward head',
+    );
+  });
+  it('requires corroboration before using image-only head depth', () => {
+    const reference = { ...baseline, worldSpace: false, imageDepth: -0.2 };
+    const shifted = { ...reference, imageDepth: -0.5 };
+    expect(scorePosture(shifted, reference).score).toBe(100);
+    expect(scorePosture({ ...shifted, neckLength: 0.34 }, reference).issues).toContain(
+      'forward head',
+    );
+  });
   it('alerts strictly below 80 after dwell, regardless of issue labels, and resets at 80', () => {
     const alerts = new VisionAlerts();
     const config = { ...settings, distanceBaseline: null, postureHoldSeconds: 5 };

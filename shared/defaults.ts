@@ -28,6 +28,7 @@ export const defaults: Settings = {
   startAtLogin: false,
   sound: true,
   voice: false,
+  voiceURI: null,
   autoDelay: true,
   waterGoal: 8,
   waterInterval: 60,

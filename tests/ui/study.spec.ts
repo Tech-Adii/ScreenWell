@@ -523,7 +523,7 @@ test('camera permission failure remains usable and unchecked calibrations are re
       [false, true],
       [true, true],
     ]) {
-      await page.getByText('Customize session', { exact: true }).click();
+      await page.getByText('Customize session', { exact: true }).press('Enter');
       if (blinks) await page.getByRole('checkbox', { name: 'Count my blinks' }).click();
       if (posture) await page.getByRole('checkbox', { name: 'Check my posture' }).click();
       await expect(page.getByRole('button', { name: 'Start session', exact: true })).toBeDisabled();

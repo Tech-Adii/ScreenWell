@@ -49,6 +49,16 @@ try {
   }
   const sessionId = await page.evaluate(async () => (await window.screenwell.snapshot()).study.id);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const audioEvents = await app.evaluateHandle(({ BrowserWindow }) => {
+    const events = { started: false };
+    BrowserWindow.getAllWindows()[0].webContents.once('media-started-playing', () => {
+      events.started = true;
+    });
+    return events;
+  });
+  await page.getByRole('button', { name: 'Preview chime', exact: true }).press('Enter');
+  await expect.poll(() => audioEvents.evaluate((events) => events.started)).toBe(true);
+  await audioEvents.dispose();
   await page.getByRole('button', { name: 'Open study tutorial' }).press('Enter');
   const guide = page.getByRole('complementary', { name: /^Tutorial step/ });
   for (const title of [
@@ -128,6 +138,7 @@ try {
         compactLightAndDark: true,
         offlineReload: true,
         offlineStoryLanguages: ['en', 'hi', 'kn'],
+        reminderChime: true,
         localModels: true,
         cameraOff: true,
         waterLogged: true,

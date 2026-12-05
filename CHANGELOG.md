@@ -1,5 +1,11 @@
 # ScreenWell changelog
 
+## 1.20.1 — Posture and audio fixes
+
+- Improve posture scoring for sustained tilt, slouching, and forward head position. Pause scoring when shoulder rotation makes the comparison unreliable.
+- Play a clearer two-note reminder chime once, including when the app is minimized. Preview the sound in Settings.
+- Remaster the 90 story recordings for clearer speech and steadier volume. Choose an installed offline narrator where available, and set the playback speed and volume in Stories.
+
 ## 1.20.0 — Multilingual story breaks
 
 - Open Stories from the sidebar to browse 30 stories narrated in English, Hindi and Kannada. All 90 recordings have gentler narration and consistent volume. Audio and transcripts are available offline.

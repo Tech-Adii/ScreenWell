@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { Store } from '../data/store';
 import { act, createEngine, intervalMs, setFocus, tick } from '../engine/scheduler';
+import { isQuiet } from '../engine/scheduler';
 import { Settings, Snapshot, reminderTypes } from '../shared/types';
 import { z } from 'zod';
 import { VisionAlerts } from '../engine/vision-alerts';
@@ -99,6 +100,7 @@ let cameraTracking = new CameraTracking();
 let lastVisionPacket = 0;
 let nativeAppearanceKey = '';
 let publishedDay = dayKey();
+let soundedReminder: string | undefined;
 const root = path.resolve(__dirname, '../renderer');
 const iconPath = path.join(root, 'icon.png');
 const desktopDelivery = new DesktopDelivery({
@@ -150,6 +152,12 @@ function emit() {
   updateTaskbar?.(state);
   const s = snapshot();
   for (const w of [win, popup]) if (w && !w.isDestroyed()) w.webContents.send('changed', s);
+  const reminder = s.engine.pending;
+  if (reminder && reminder.id !== soundedReminder && win && !win.isDestroyed()) {
+    soundedReminder = reminder.id;
+    if (s.settings.sound && !isQuiet(s.settings, Date.now()))
+      win.webContents.send('reminder-chime');
+  }
   return s;
 }
 function publishMonitor() {
@@ -433,8 +441,8 @@ async function boot() {
         'Cross-Origin-Opener-Policy': 'same-origin',
         'Cross-Origin-Resource-Policy': 'same-origin',
       });
-      if (ext === '.ogg') {
-        // Chromium reads the end of an Ogg file to determine its duration and support replay.
+      if (ext === '.ogg' || ext === '.wav') {
+        // Chromium uses byte ranges for media duration and replay.
         headers.set('Accept-Ranges', 'bytes');
         const range = request.headers.get('Range');
         if (range) {
@@ -1298,6 +1306,7 @@ const settingsSchema = z.object({
   startAtLogin: z.boolean(),
   sound: z.boolean(),
   voice: z.boolean(),
+  voiceURI: z.string().max(256).nullable().default(null),
   autoDelay: z.boolean(),
   waterGoal: z.number().int().min(1).max(30),
   waterInterval: z.number().min(5).max(240),
@@ -1322,6 +1331,9 @@ const settingsSchema = z.object({
       neckLength: z.number().optional(),
       shoulderSlope: z.number().optional(),
       headPitch: z.number().optional(),
+      correctedDepth: z.number().optional(),
+      imageDepth: z.number().optional(),
+      shoulderYaw: z.number().optional(),
       worldSpace: z.boolean().optional(),
       model: z.enum(['lite', 'full', 'heavy']).optional(),
       calibratedAt: z.number().optional(),
